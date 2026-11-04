@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Catchy Story-Driven Title! - Audience View</title>
+  <title>Matthias Slide Layout Catalog (_template) - Audience View</title>
   <style>
     /* slidecraft/src/css/theme-matthias.css */
 :root {
@@ -777,6 +777,79 @@ body {
   opacity: 0.85;
 }
 
+/* === Layout Catalog Grid Helpers (2-Col, 3-Col, 4-Col, Only-Pic, Chapter) === */
+.mz-layout-header {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.mz-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-col-card {
+  background: #f8f7f4;
+  border: 2px solid #d3d3d3;
+  border-top: 6px solid #0070c0;
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mz-col-card.green {
+  border-top-color: #92d050;
+}
+
+.mz-col-card.amber {
+  border-top-color: #ffc000;
+}
+
+.mz-col-card.teal {
+  border-top-color: #67d0ab;
+}
+
+.mz-col-card.red {
+  border-top-color: #ff0000;
+}
+
+.mz-col-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+}
+
 /* Blackout overlay for projector */
 .blackout-overlay {
   position: fixed;
@@ -1018,53 +1091,53 @@ pre.code-block {
 <body>
   <div id="blackoutOverlay" class="blackout-overlay"></div>
   <div class="deck-container">
-          <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="Opening" data-source-file="talks/_template/slides/01-hook/01-title.md">
+          <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/01-header-title-slide.md">
         <header class="slide-header">
-          <div class="slide-tag">Opening</div>
-          <h1 class="slide-title">Your Provocative Story Title: Walk into a Bar!</h1>
-          <div class="slide-subtitle">Conference / Event Name ? Matthias Zax</div>
+          <div class="slide-tag">1. Title &amp; Bio</div>
+          <h1 class="slide-title">[Layout 01] Header / Title Cover Slide</h1>
+          <div class="slide-subtitle">Full-bleed image + dark lower-third banner</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? FULL-BLEED COVER IMAGE (1280?720)</span>
-  <div class="ph-title">Dramatic, high-energy hero photo or illustration that embodies your talk's central metaphor</div>
-  <div class="ph-search">Search / Prompt: "fiery fist breaking glass", "carpenter looking at futuristic robot", or "Bud Spencer &amp; Terence Hill movie poster"</div>
-  <div class="ph-emotion">Emotion: Immediate curiosity, energy, and a smile before you say your first word</div>
+  <span class="ph-badge">?? LAYOUT 01: FULL-BLEED COVER IMAGE (1280?720)</span>
+  <div class="ph-title">Describe your cover hero image here (e.g., fiery fist breaking glass, carpenter vs. robot, or movie poster metaphor)</div>
+  <div class="ph-search">Search / Prompt: "dramatic wide-angle photo matching the talk's story metaphor, high contrast"</div>
+  <div class="ph-emotion">Target Emotion: Curiosity, excitement, immediate visual hook</div>
 </div>
 
 <div class="mz-lower-banner">
   <div style="font-family: var(--font-display); font-size: 42px; font-weight: 700; font-style: italic; color: #ffffff; line-height: 1.15;">
-    Your Provocative Story Title:<br><span style="color: #ffff00;">Three Heroes Walk into a Bar!</span>
+    Talk Title: <span style="color: #ffff00;">Catchy 5-Word Hook!</span>
   </div>
   <div style="font-family: var(--font-tech); font-size: 20px; font-weight: 700; color: #ffffff; margin-top: 14px;">
-    Event / Conference Name ? ? by Matthias Zax
+    Date ? Conference Name ? ? by Matthias Zax
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">? by Matthias Zax ? Source URL / Image Attribution</span>
-          <span class="footer-counter">? Matthias Zax ? 1 / 7</span>
+          <span class="footer-quote">[Layout 01: Header / Title Cover] ? ? by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 1 / 14</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 14.3%;" title="Progress: 14.3%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 51.4deg, #ffffff 0deg);" title="Slide 1 of 7"></div>
+        <div class="slide-progress-bar" style="width: 7.1%;" title="Progress: 7.1%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 25.7deg, #ffffff 0deg);" title="Slide 1 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="Opening" data-source-file="talks/_template/slides/01-hook/02-problem-contrast.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/02-who-am-i-bio.md">
         <header class="slide-header">
-          <div class="slide-tag">Opening</div>
-          <h1 class="slide-title">Who am I?</h1>
-          <div class="slide-subtitle"></div>
+          <div class="slide-tag">1. Title &amp; Bio</div>
+          <h1 class="slide-title">[Layout 02] Who am I? (Speaker Bio)</h1>
+          <div class="slide-subtitle">Left 5-photo collage + Right bold bio &amp; social handles</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder left-collage">
-  <span class="ph-badge">?? 5-PHOTO PERSONAL COLLAGE (640?720)</span>
-  <div class="ph-title">Left Col: Portrait photo + Hobby / Hiking photo<br>Right Col: 3 stacked photos (Stage speaking, Family/Action, Passionate BBQ Griller at the grill!)</div>
-  <div class="ph-search">Plus small icons on right: Austria map silhouette + Company/Community logo + LinkedIn &amp; X icons</div>
-  <div class="ph-emotion">Emotion: Authentic, approachable, human connection ("Hey, he's one of us?and he loves BBQ!")</div>
+  <span class="ph-badge">?? LAYOUT 02: 5-PHOTO BIO COLLAGE (640?720)</span>
+  <div class="ph-title">Col 1 (x=0, w=315): Portrait (top) + Outdoor/Action (bottom)<br>Col 2 (x=334, w=317): Stage talk (top) + Team/Work (mid) + BBQ Griller (bottom)</div>
+  <div class="ph-search">Plus small floating icons on right: Austria map silhouette + Company/CoP logo + LinkedIn/X icons</div>
+  <div class="ph-emotion">Target Emotion: Personal warmth, credibility, and shared hobbies (BBQ!)</div>
 </div>
 
 <div style="margin-left: 640px; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 32px;">
-  <div class="mz-statement" style="font-size: 40px; margin-bottom: 20px;">
+  <div class="mz-statement" style="font-size: 40px; margin-bottom: 18px;">
     Who am I?
   </div>
   <ul class="mz-keyword-list" style="gap: 12px;">
@@ -1081,170 +1154,422 @@ pre.code-block {
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">LinkedIn: matthias-zax-40520183 ? X/Twitter: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 2 / 7</span>
+          <span class="footer-quote">[Layout 02: Who am I? Bio] ? LinkedIn &amp; X/Twitter</span>
+          <span class="footer-counter">? Matthias Zax ? 2 / 14</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 28.6%;" title="Progress: 28.6%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 102.9deg, #ffffff 0deg);" title="Slide 2 of 7"></div>
+        <div class="slide-progress-bar" style="width: 14.3%;" title="Progress: 14.3%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 51.4deg, #ffffff 0deg);" title="Slide 2 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-3" data-index="2" data-chapter="Opening" data-source-file="talks/_template/slides/01-hook/03-provocative-hook.md">
+      <section class="slide layout-title mz-custom-header" id="slide-3" data-index="2" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/01-chapter-lower-banner.md">
         <header class="slide-header">
-          <div class="slide-tag">Opening</div>
-          <h1 class="slide-title">Should Rudi Switch His Job Now?</h1>
-          <div class="slide-subtitle"></div>
+          <div class="slide-tag">2. Chapter Slides</div>
+          <h1 class="slide-title">[Layout 03] Chapter Slide (Warm Lower Banner)</h1>
+          <div class="slide-subtitle">Full-bleed illustration + warm #82766A lower-third band</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder full-bleed">
+  <span class="ph-badge">?? LAYOUT 03: FULL-BLEED CHAPTER ILLUSTRATION (1280?720)</span>
+  <div class="ph-title">Wide atmospheric illustration introducing the new chapter (e.g., futuristic workshop, robot sketching, or city skyline)</div>
+  <div class="ph-search">Search / Prompt: "wide cinematic illustration representing [chapter topic], warm lighting"</div>
+  <div class="ph-emotion">Target Emotion: Visual breather and anticipation for the next act</div>
+</div>
+
+<div class="mz-lower-banner warm">
+  <div style="font-family: var(--font-display); font-size: 40px; font-weight: 700; color: #000000; background: rgba(255,255,255,0.92); display: inline-block; padding: 10px 24px; border-radius: 4px; max-width: 760px;">
+    Chapter Title (3?4 Words)
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 03: Chapter Slide ? Lower Banner]</span>
+          <span class="footer-counter">? Matthias Zax ? 3 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 21.4%;" title="Progress: 21.4%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 77.1deg, #ffffff 0deg);" title="Slide 3 of 14"></div>
+      </section>
+
+      <section class="slide layout-math-focus mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/02-chapter-mega-dark.md">
+        <header class="slide-header">
+          <div class="slide-tag">2. Chapter Slides</div>
+          <h1 class="slide-title">[Layout 04] Chapter Slide (Dark Mega Hero)</h1>
+          <div class="slide-subtitle">Giant centered headline + short subtitle over dark background</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder full-bleed">
+  <span class="ph-badge">?? LAYOUT 04: DARK CHAPTER BACKDROP PHOTO (1280?720)</span>
+  <div class="ph-title">Dark dramatic photo behind a massive 1-to-3 word chapter title (like "The Hallelujah" or "Motivation &amp; Numbers")</div>
+  <div class="ph-search">Search / Prompt: "dark concert spotlight, glowing lightbulb in the dark, or dramatic storm clouds"</div>
+  <div class="ph-emotion">Target Emotion: High drama, energy peak, big transition moment</div>
+</div>
+
+<div class="mz-center-stage" style="margin-top: 130px;">
+  <div style="font-family: var(--font-display); font-size: 86px; font-weight: 700; color: #ffffff; line-height: 1.05; text-shadow: 0 6px 24px #000000;">
+    The <span style="color: #00ff00;">Big</span> Chapter
+  </div>
+  <div style="font-family: var(--font-display); font-size: 32px; color: #fee600; margin-top: 16px; font-weight: 700;">
+    Short 4-Word Subtitle
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 04: Chapter Slide ? Dark Mega Hero]</span>
+          <span class="footer-counter">? Matthias Zax ? 4 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 28.6%;" title="Progress: 28.6%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 102.9deg, #ffffff 0deg);" title="Slide 4 of 14"></div>
+      </section>
+
+      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/01-statement-and-pic.md">
+        <header class="slide-header">
+          <div class="slide-tag">3. Text &amp; Pic</div>
+          <h1 class="slide-title">[Layout 05] Text &amp; Pic: Big Statement + Right Pic</h1>
+          <div class="slide-subtitle">4?7 word 52pt statement on left + 600?720 right-bleed picture</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">?? RIGHT-BLEED EMOTIONAL IMAGE (600?720)</span>
-  <div class="ph-title">Expressive character or humorous scene reacting to the provocative question on the left</div>
-  <div class="ph-search">Search / Prompt: "Shocked developer looking at laptop screen with hands on head" or "Carpenter holding a laptop and a saw"</div>
-  <div class="ph-emotion">Emotion: Surprise, humor, self-recognition ("I've felt that exact pain!")</div>
+  <span class="ph-badge">?? LAYOUT 05: RIGHT-BLEED PICTURE (600?720)</span>
+  <div class="ph-title">Expressive person, character, or visual metaphor reacting to the big statement on the left</div>
+  <div class="ph-search">Search / Prompt: "surprised engineer looking at screen", "carpenter holding laptop", or "green tree of culture"</div>
+  <div class="ph-emotion">Target Emotion: Humor, empathy, instant visual punch</div>
 </div>
 
 <div class="mz-left-stage">
   <div class="mz-statement" style="font-size: 52px;">
-    Should <span class="accent-blue">Rudi</span><br>switch his job<br>now?!
+    One Catchy<br><span class="accent-green">Statement</span> or<br>Question Here!
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">One big provocative question + one emotional image</span>
-          <span class="footer-counter">? Matthias Zax ? 3 / 7</span>
+          <span class="footer-quote">[Layout 05: Big Statement + Right Pic]</span>
+          <span class="footer-counter">? Matthias Zax ? 5 / 14</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 42.9%;" title="Progress: 42.9%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 154.3deg, #ffffff 0deg);" title="Slide 3 of 7"></div>
+        <div class="slide-progress-bar" style="width: 35.7%;" title="Progress: 35.7%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 128.6deg, #ffffff 0deg);" title="Slide 5 of 14"></div>
       </section>
 
-      <section class="slide layout-math-focus mz-custom-header" id="slide-4" data-index="3" data-chapter="Deep Dive" data-source-file="talks/_template/slides/02-deep-dive/01-core-mechanism.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-6" data-index="5" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/02-keywords-and-pic.md">
         <header class="slide-header">
-          <div class="slide-tag">Deep Dive</div>
-          <h1 class="slide-title">Prompt: Can You Explain What You See?</h1>
-          <div class="slide-subtitle"></div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? DARK ATMOSPHERIC BACKGROUND PHOTO (1280?720)</span>
-  <div class="ph-title">Dark moody stage, chalkboard, or futuristic glow behind the central quote/prompt/formula</div>
-  <div class="ph-search">Search / Prompt: "dark spotlight stage background", "dark chalkboard texture", or "dark glowing neural network"</div>
-  <div class="ph-emotion">Emotion: Drama, focus, leaning in to read the single golden sentence</div>
-</div>
-
-<div class="mz-center-stage" style="margin-top: 120px;">
-  <div class="mz-prompt-card" style="background: rgba(0, 0, 0, 0.88); border: 2px solid #67d0ab;">
-    Prompt: ?Show the exact 1-sentence prompt, famous quote, or core equation here!?
-  </div>
-  <div style="font-family: var(--font-display); font-size: 48px; font-weight: 700; color: #ffff00; margin-top: 28px;">
-    Good Input =&gt; Better Output!
-  </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">Dark Prompt / Quote / Formula Card with white underline rule</span>
-          <span class="footer-counter">? Matthias Zax ? 4 / 7</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 57.1%;" title="Progress: 57.1%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 205.7deg, #ffffff 0deg);" title="Slide 4 of 7"></div>
-      </section>
-
-      <section class="slide layout-single mz-custom-header" id="slide-5" data-index="4" data-chapter="Analysis" data-source-file="talks/_template/slides/03-analysis/01-three-pillars.md">
-        <header class="slide-header">
-          <div class="slide-tag">Analysis</div>
-          <h1 class="slide-title">How Can We Rid of These Vulnerabilities?</h1>
-          <div class="slide-subtitle"></div>
-        </header>
-        <div class="slide-body">
-<div class="mz-center-stage">
-  <div style="font-family: var(--font-display); font-size: 42px; font-weight: 700; color: #ff0000; margin-bottom: 24px;">
-    How can we solve this problem?
-  </div>
-
-  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; margin-bottom: 24px;">
-    <div style="background: #f8f7f4; border: 3px solid #0070c0; border-radius: 8px; padding: 22px 12px; font-family: var(--font-display); font-size: 38px; font-weight: 700;">
-      ?? PILLAR 1
-    </div>
-    <div style="background: #f8f7f4; border: 3px solid #92d050; border-radius: 8px; padding: 22px 12px; font-family: var(--font-display); font-size: 38px; font-weight: 700;">
-      ?? PILLAR 2
-    </div>
-    <div style="background: #f8f7f4; border: 3px solid #ffc000; border-radius: 8px; padding: 22px 12px; font-family: var(--font-display); font-size: 38px; font-weight: 700;">
-      ?? PILLAR 3
-    </div>
-    <div style="background: #f8f7f4; border: 3px solid #67d0ab; border-radius: 8px; padding: 22px 12px; font-family: var(--font-display); font-size: 38px; font-weight: 700;">
-      ?? PILLAR 4
-    </div>
-  </div>
-
-  <div class="mz-img-placeholder" style="width: 100%; height: 190px; padding: 14px;">
-    <span class="ph-badge">?? OPTIONAL ICON / METAPHOR GRAPHIC</span>
-    <div class="ph-title" style="font-size: 18px; margin-bottom: 4px;">4 bold icons or "Four Fists" badges?zero paragraphs on the slide!</div>
-    <div class="ph-search">Search / Prompt: "4 comic punch icons", "4 tool badges", or "timeline icons"</div>
-  </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">Big red question + 3?4 giant 2-word pillars</span>
-          <span class="footer-counter">? Matthias Zax ? 5 / 7</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 71.4%;" title="Progress: 71.4%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 257.1deg, #ffffff 0deg);" title="Slide 5 of 7"></div>
-      </section>
-
-      <section class="slide layout-split-2col mz-custom-header" id="slide-6" data-index="5" data-chapter="Solutions" data-source-file="talks/_template/slides/04-solutions/01-decision-matrix.md">
-        <header class="slide-header">
-          <div class="slide-tag">Solutions</div>
-          <h1 class="slide-title">The Most Important Competence Is CULTURE</h1>
-          <div class="slide-subtitle"></div>
+          <div class="slide-tag">3. Text &amp; Pic</div>
+          <h1 class="slide-title">[Layout 06] Text &amp; Pic: Short Keywords + =&gt; Arrow + Pic</h1>
+          <div class="slide-subtitle">Headline + 3?4 short keywords + bold red =&gt; takeaway + right-bleed picture</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">?? RIGHT-BLEED SOLUTION / METAPHOR IMAGE (600?720)</span>
-  <div class="ph-title">Inspiring visual metaphor (e.g., green growing tree of skills, rocket launch, or team high-five)</div>
-  <div class="ph-search">Search / Prompt: "green tree made of engineering gears and people", "rocket launching from laptop"</div>
-  <div class="ph-emotion">Emotion: Optimism, clarity, "We can do this on Monday morning!"</div>
+  <span class="ph-badge">?? LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600?720)</span>
+  <div class="ph-title">Thematic photo or stacked tool logos on the right half of the slide</div>
+  <div class="ph-search">Search / Prompt: "hacker in hoodie with binary code", "cloud rocket launch", or "stacked tool logos"</div>
+  <div class="ph-emotion">Target Emotion: Clarity, structured progression, curiosity as each bullet clicks in</div>
 </div>
 
 <div class="mz-left-stage">
   <div class="mz-statement" style="font-size: 40px;">
-    The most important<br>competence is <span class="accent-green">CULTURE</span>
+    Short Topic Headline
   </div>
   <ul class="mz-keyword-list" style="margin-top: 24px;">
-    <li>Short Keyword 1</li>
-    <li>Short Keyword 2</li>
-    <li>Short Keyword 3</li>
-    <li class="mz-arrow">=&gt; There is the solution!</li>
+    <li>Keyword Point 1</li>
+    <li>Keyword Point 2</li>
+    <li>Keyword Point 3</li>
+    <li class="mz-arrow">=&gt; Punchy Takeaway!</li>
   </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Max 4 short keyword bullets + =&gt; Takeaway! + Right visual</span>
-          <span class="footer-counter">? Matthias Zax ? 6 / 7</span>
+          <span class="footer-quote">[Layout 06: Short Keywords + =&gt; Takeaway + Right Pic]</span>
+          <span class="footer-counter">? Matthias Zax ? 6 / 14</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 85.7%;" title="Progress: 85.7%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 308.6deg, #ffffff 0deg);" title="Slide 6 of 7"></div>
+        <div class="slide-progress-bar" style="width: 42.9%;" title="Progress: 42.9%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 154.3deg, #ffffff 0deg);" title="Slide 6 of 14"></div>
       </section>
 
-      <section class="slide layout-closing mz-custom-header" id="slide-7" data-index="6" data-chapter="Takeaways" data-source-file="talks/_template/slides/05-takeaways/01-closing.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/03-mega-number-and-pic.md">
         <header class="slide-header">
-          <div class="slide-tag">Takeaways</div>
-          <h1 class="slide-title">Thank you very much!</h1>
-          <div class="slide-subtitle">Questions?</div>
+          <div class="slide-tag">3. Text &amp; Pic</div>
+          <h1 class="slide-title">[Layout 07] Text &amp; Pic: Mega Number / Incident + Pic</h1>
+          <div class="slide-subtitle">Giant 66pt?88pt callout + 2?3 keywords + right-bleed picture</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder right-bleed">
+  <span class="ph-badge">?? LAYOUT 07: CASE STUDY / INCIDENT PHOTO (600?720)</span>
+  <div class="ph-title">Real-world photo of the incident or impact (e.g., airport blue screen of death, Minecraft screenshot, or shocked crowd)</div>
+  <div class="ph-search">Search / Prompt: "airport departure board blue screen error" or "dramatic chart spike photo"</div>
+  <div class="ph-emotion">Target Emotion: Shock, urgency ("Whoa, this really happened!")</div>
+</div>
+
+<div class="mz-left-stage">
+  <div class="mz-mega-number" style="color: #67d0ab;">
+    66pt Hero!
+  </div>
+  <div class="mz-statement" style="font-size: 38px; margin-top: 10px;">
+    Case Study / Metric
+  </div>
+  <ul class="mz-keyword-list" style="margin-top: 22px;">
+    <li>Short Fact 1</li>
+    <li>Short Fact 2</li>
+    <li class="mz-arrow">=&gt; Why It Matters!</li>
+  </ul>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 07: Mega Number / Case Study + Right Pic]</span>
+          <span class="footer-counter">? Matthias Zax ? 7 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 50.0%;" title="Progress: 50.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 7 of 14"></div>
+      </section>
+
+      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/01-two-cols.md">
+        <header class="slide-header">
+          <div class="slide-tag">4. Multi-Column</div>
+          <h1 class="slide-title">[Layout 08] 2 Columns (2-Cols Visual Comparison)</h1>
+          <div class="slide-subtitle">Top title + 2 side-by-side visual placeholders with 2?3 word labels</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Two-Column Comparison Headline
+  </div>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #cc0000;">? Before / Expectation</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
+        <span class="ph-badge">?? LEFT COLUMN IMAGE (500?380)</span>
+        <div class="ph-title" style="font-size: 18px;">Picture or screenshot showing the problem / old way</div>
+        <div class="ph-search">Search / Prompt: "messy tangled cables or chaotic kitchen ticket board"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">? After / Reality</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
+        <span class="ph-badge">?? RIGHT COLUMN IMAGE (500?380)</span>
+        <div class="ph-title" style="font-size: 18px;">Picture or screenshot showing the clean solution / new way</div>
+        <div class="ph-search">Search / Prompt: "clean organized workbench or 3 neat sticky notes"</div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 08: 2 Columns ? Side-by-Side Comparison]</span>
+          <span class="footer-counter">? Matthias Zax ? 8 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 57.1%;" title="Progress: 57.1%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 205.7deg, #ffffff 0deg);" title="Slide 8 of 14"></div>
+      </section>
+
+      <section class="slide layout-3col mz-custom-header" id="slide-9" data-index="8" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/02-three-cols.md">
+        <header class="slide-header">
+          <div class="slide-tag">4. Multi-Column</div>
+          <h1 class="slide-title">[Layout 09] 3 Columns (3-Cols Visual Pillars)</h1>
+          <div class="slide-subtitle">Top title + 3 equal columns with image placeholder and short bold label</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Three Visual Pillars / Tools
+  </div>
+
+  <div class="mz-cols-3">
+    <div class="mz-col-card">
+      <div class="mz-col-title">1. First Pillar</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
+        <span class="ph-badge">?? COL 1 PIC / LOGO</span>
+        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #1</div>
+        <div class="ph-search">Search: "icon / photo 1"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card amber">
+      <div class="mz-col-title">2. Second Pillar</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
+        <span class="ph-badge">?? COL 2 PIC / LOGO</span>
+        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #2</div>
+        <div class="ph-search">Search: "icon / photo 2"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title">3. Third Pillar</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
+        <span class="ph-badge">?? COL 3 PIC / LOGO</span>
+        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #3</div>
+        <div class="ph-search">Search: "icon / photo 3"</div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 09: 3 Columns ? Three Visual Pillars / Icons]</span>
+          <span class="footer-counter">? Matthias Zax ? 9 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 64.3%;" title="Progress: 64.3%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 231.4deg, #ffffff 0deg);" title="Slide 9 of 14"></div>
+      </section>
+
+      <section class="slide layout-single mz-custom-header" id="slide-10" data-index="9" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/03-four-cols.md">
+        <header class="slide-header">
+          <div class="slide-tag">4. Multi-Column</div>
+          <h1 class="slide-title">[Layout 10] 4 Columns (4-Cols / Four Fists)</h1>
+          <div class="slide-subtitle">Red provocative question + 4 side-by-side visual pillar cards</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header" style="color: #ff0000; text-align: center; font-size: 40px;">
+    How can we solve this problem?
+  </div>
+
+  <div class="mz-cols-4">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 1</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
+        <span class="ph-badge">?? PIC 1</span>
+        <div class="ph-title" style="font-size: 15px;">Visual / Icon #1</div>
+        <div class="ph-search">Prompt: "item 1"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 2</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
+        <span class="ph-badge">?? PIC 2</span>
+        <div class="ph-title" style="font-size: 15px;">Visual / Icon #2</div>
+        <div class="ph-search">Prompt: "item 2"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card amber">
+      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 3</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
+        <span class="ph-badge">?? PIC 3</span>
+        <div class="ph-title" style="font-size: 15px;">Visual / Icon #3</div>
+        <div class="ph-search">Prompt: "item 3"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card teal">
+      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 4</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
+        <span class="ph-badge">?? PIC 4</span>
+        <div class="ph-title" style="font-size: 15px;">Visual / Icon #4</div>
+        <div class="ph-search">Prompt: "item 4"</div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 10: 4 Columns ? Four Fists / Timeline Strip]</span>
+          <span class="footer-counter">? Matthias Zax ? 10 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 71.4%;" title="Progress: 71.4%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 257.1deg, #ffffff 0deg);" title="Slide 10 of 14"></div>
+      </section>
+
+      <section class="slide layout-title mz-custom-header" id="slide-11" data-index="10" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/01-only-pic-fullbleed.md">
+        <header class="slide-header">
+          <div class="slide-tag">5. Visual &amp; Quote</div>
+          <h1 class="slide-title">[Layout 11] Only Pic (Full-Bleed 1280?720)</h1>
+          <div class="slide-subtitle">Zero on-slide text ? 100% visual emotion + spoken storytelling</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder full-bleed" style="justify-content: center; padding-top: 0;">
+  <span class="ph-badge">?? LAYOUT 11: ONLY PIC ? FULL-BLEED (1280?720, ZERO TEXT ON SLIDE)</span>
+  <div class="ph-title" style="font-size: 28px;">Full-screen high-impact photograph, comic, meme, or hand-drawn sketch that fills 100% of the projector</div>
+  <div class="ph-search" style="font-size: 16px; margin-top: 8px;">Search / Prompt: "full-screen funny/emotional photo, napkin architecture sketch, or full-screen tool screenshot"</div>
+  <div class="ph-emotion" style="font-size: 18px; margin-top: 12px;">Target Emotion: Pure visual storytelling?every eye in the room is on the picture and on YOU!</div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 11: Only Pic ? Full-Bleed 1280?720]</span>
+          <span class="footer-counter">? Matthias Zax ? 11 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 78.6%;" title="Progress: 78.6%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 282.9deg, #ffffff 0deg);" title="Slide 11 of 14"></div>
+      </section>
+
+      <section class="slide layout-single mz-custom-header" id="slide-12" data-index="11" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/02-only-pic-framed.md">
+        <header class="slide-header">
+          <div class="slide-tag">5. Visual &amp; Quote</div>
+          <h1 class="slide-title">[Layout 12] Only Pic + Short Top Headline</h1>
+          <div class="slide-subtitle">Single 36pt?48pt title at top + large centered screenshot or diagram</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%; align-items: center;">
+  <div class="mz-layout-header" style="font-size: 44px; text-align: center; margin-bottom: 14px;">
+    Short 2?4 Word Title (e.g., <span style="color: #0070c0;">Shift left</span>)
+  </div>
+
+  <div class="mz-img-placeholder" style="width: 100%; flex: 1;">
+    <span class="ph-badge">?? LAYOUT 12: CENTERED DIAGRAM / SCREENSHOT (1104?480)</span>
+    <div class="ph-title">Large centered diagram, architecture graphic, or live-demo fallback screenshot</div>
+    <div class="ph-search">Search / Prompt: "clean horizontal diagram, OWASP / CVE screenshot, or GitHub Dependabot alert"</div>
+    <div class="ph-emotion">Target Emotion: "Aha!" moment?visual proof of what you just explained</div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 12: Short Headline + Centered Pic / Diagram]</span>
+          <span class="footer-counter">? Matthias Zax ? 12 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 85.7%;" title="Progress: 85.7%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 308.6deg, #ffffff 0deg);" title="Slide 12 of 14"></div>
+      </section>
+
+      <section class="slide layout-math-focus mz-custom-header" id="slide-13" data-index="12" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/03-dark-prompt-or-quote.md">
+        <header class="slide-header">
+          <div class="slide-tag">5. Visual &amp; Quote</div>
+          <h1 class="slide-title">[Layout 13] Dark Prompt / Quote / Formula Card</h1>
+          <div class="slide-subtitle">Dark backdrop + bold centered quote/prompt + white underline rule + yellow takeaway</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder full-bleed">
+  <span class="ph-badge">?? LAYOUT 13: DARK MOODY BACKDROP IMAGE (1280?720)</span>
+  <div class="ph-title">Subtle dark background photo behind the central quote, LLM prompt, or single formula</div>
+  <div class="ph-search">Search / Prompt: "dark blackboard texture, subtle glowing particles, or dark theater stage"</div>
+</div>
+
+<div class="mz-center-stage" style="margin-top: 120px;">
+  <div class="mz-prompt-card" style="background: rgba(0, 0, 0, 0.88); border: 2px solid #67d0ab;">
+    ?AI won?t replace humans,<br>BUT humans using AI will.?
+  </div>
+  <div style="font-family: var(--font-display); font-size: 46px; font-weight: 700; color: #ffff00; margin-top: 26px;">
+    Good Prompt =&gt; Better Output!
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">[Layout 13: Dark Prompt / Quote Card]</span>
+          <span class="footer-counter">? Matthias Zax ? 13 / 14</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 92.9%;" title="Progress: 92.9%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 334.3deg, #ffffff 0deg);" title="Slide 13 of 14"></div>
+      </section>
+
+      <section class="slide layout-closing mz-custom-header" id="slide-14" data-index="13" data-chapter="6. Closing" data-source-file="talks/_template/slides/06-closing/01-closing-thank-you.md">
+        <header class="slide-header">
+          <div class="slide-tag">6. Closing</div>
+          <h1 class="slide-title">[Layout 14] Closing / Thank You &amp; Q&amp;A</h1>
+          <div class="slide-subtitle">Huge yellow Thank You + Questions? + QR code / social links + right character pic</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed" style="background: repeating-linear-gradient(-45deg, #161922, #161922 14px, #202430 14px, #202430 28px); color: #ffffff; border-left-color: #fee600;">
-  <span class="ph-badge">?? CLOSING CHARACTER / FUNNY Q&amp;A IMAGE (560?720)</span>
-  <div class="ph-title" style="color: #ffffff;">Friendly robot waving goodbye, or funny dog raising its paw ("Questions?") + QR Code to GitHub repo</div>
-  <div class="ph-search" style="color: #fee600; background: rgba(255,255,255,0.12);">Search / Prompt: "cute robot waving thank you", "funny dog with glasses raising paw for questions" + QR code image</div>
-  <div class="ph-emotion">Emotion: Warm gratitude, applause, and an inviting atmosphere for Q&amp;A</div>
+  <span class="ph-badge">?? LAYOUT 14: CLOSING CHARACTER + QR CODE (560?720)</span>
+  <div class="ph-title" style="color: #ffffff;">Friendly robot waving goodbye or funny dog raising its paw ("Questions?") + QR code to your GitHub repo</div>
+  <div class="ph-search" style="color: #fee600; background: rgba(255,255,255,0.12);">Search / Prompt: "cute robot waving thank you" or "funny dog with glasses raising paw" + QR code</div>
+  <div class="ph-emotion">Target Emotion: Applause, warm gratitude, and lively Q&amp;A</div>
 </div>
 
 <div class="mz-left-stage" style="max-width: 600px;">
   <div style="font-family: var(--font-display); font-size: 62px; font-weight: 700; color: #ffff00; line-height: 1.08;">
     Thank you<br>very much!
   </div>
-  <div style="font-family: var(--font-display); font-size: 34px; font-weight: 700; color: #ffffff; margin-top: 24px;">
+  <div style="font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #ffffff; margin-top: 22px;">
     Questions?
   </div>
-  <div style="font-family: var(--font-tech); font-size: 22px; color: #e7e6e6; line-height: 1.7; margin-top: 24px;">
+  <div style="font-family: var(--font-tech); font-size: 22px; color: #e7e6e6; line-height: 1.7; margin-top: 22px;">
     <strong>GitHub:</strong> Matthias-Zax<br>
     <strong>LinkedIn:</strong> matthias-zax-40520183<br>
     <strong>X / Twitter:</strong> @AgileEngineerByHeart
@@ -1252,11 +1577,11 @@ pre.code-block {
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">LinkedIn: matthias-zax-40520183 ? X/Twitter: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 7 / 7</span>
+          <span class="footer-quote">[Layout 14: Closing &amp; Q&amp;A] ? LinkedIn: matthias-zax-40520183 ? X: @AgileEngineerByHeart</span>
+          <span class="footer-counter">? Matthias Zax ? 14 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 100.0%;" title="Progress: 100.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 7 of 7"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 14 of 14"></div>
       </section>
   </div>
 

@@ -15,14 +15,17 @@ You help developers, architects, and keynote speakers build presentations that c
 
 ## Agent-First Workflow
 
-1. Read the requested talk's `talk.md` and slide Markdown files in chapter and filename order (or scaffold a new talk from [talks/_template/talk.md](../../talks/_template/talk.md)).
-2. Load the [slide-components skill](../skills/slide-components/SKILL.md) for layout and theme assets, and the [speaker-coach skill](../skills/speaker-coach/SKILL.md) for notes and pacing. Load domain skills only when relevant.
-3. For HTML generation, load the [presentation-runtime skill](../skills/presentation-runtime/SKILL.md) and read the native `.html`, `.css`, and `.js` files from the skills' `assets/` folders.
-4. Generate `dist/<talk-name>/audience.html`, `presenter.html`, and `deck.html` directly by inlining the bundled CSS stylesheets, JavaScript controllers, `#slide-master` slide markup (with `data-source-file="talks/<talk-name>/slides/<chapter>/<slide>.md"`), and speaker notes so the output HTML files are 100% self-contained.
-5. Preserve slide order, metadata, mathematical notation, and speaker notes. Keep speaker notes out of the audience and standalone deck; embed them only in the presenter output.
-6. When given a Presenter Mode `slide-edits-*.md` file (`schema: slidecraft-slide-edits/v1`) via `/apply-slide-edits`, load the [apply-slide-edits skill](../skills/apply-slide-edits/SKILL.md), apply all Whole-Slide Comments, Element Changes, and Section Comments to the corresponding Markdown files under `talks/<talk-name>/slides/`, regenerate `dist/<talk-name>/*.html`, and move the processed `slide-edits-*.md` file into a `done/` folder.
-7. Check that all template placeholders are resolved, `presenter.html` includes the 3-column Chapter Browser and Change Mode controls (`E`, `C`, `G`, `M`, `Ctrl+S`, `Export .md`), and the outputs use the same talk-specific synchronization channel.
-8. Report the generated file paths and ask the user to manually check navigation, synchronization, timers, Change Mode, blackout, and layout. Do not run automated browser tests.
+1. When starting a new talk from reference documents or `/start-talk`, load the [start-talk skill](../skills/start-talk/SKILL.md) and follow its interactive two-phase process:
+   - **Phase 1 (Red Line Alignment)**: Read the user's docs, propose 2–3 story metaphors and a slide-by-slide Red Line storyboard mapped to the 14 layouts in [talks/_template/talk.md](../../talks/_template/talk.md) and [matthias_personal_slide_style.md](../../matthias_personal_slide_style.md), and **stop to align with the user** before creating `talks/<talk-name>/talk.md` and `talks/<talk-name>/red-line.md`.
+   - **Phase 2 (Slide-by-Slide Co-Design)**: Walk through the storyboard **one slide at a time**, aligning interactively with the user on the chosen layout (Layouts 01–14), ultra-minimal on-slide words, `.mz-img-placeholder` picture description/search query, and spoken `<!-- note -->` choreography before writing each slide file.
+2. Read the requested talk's `talk.md` and slide Markdown files in chapter and filename order (or pick individual slide layouts from [talks/_template/talk.md](../../talks/_template/talk.md)).
+3. Load the [slide-components skill](../skills/slide-components/SKILL.md) for layout and theme assets, and the [speaker-coach skill](../skills/speaker-coach/SKILL.md) for notes and pacing. Load domain skills only when relevant.
+4. For HTML generation, load the [presentation-runtime skill](../skills/presentation-runtime/SKILL.md) and read the native `.html`, `.css`, and `.js` files from the skills' `assets/` folders.
+5. Generate `dist/<talk-name>/audience.html`, `presenter.html`, and `deck.html` directly by inlining the bundled CSS stylesheets, JavaScript controllers, `#slide-master` slide markup (with `data-source-file="talks/<talk-name>/slides/<chapter>/<slide>.md"`), and speaker notes so the output HTML files are 100% self-contained.
+6. Preserve slide order, metadata, mathematical notation, and speaker notes. Keep speaker notes out of the audience and standalone deck; embed them only in the presenter output.
+7. When given a Presenter Mode `slide-edits-*.md` file (`schema: slidecraft-slide-edits/v1`) via `/apply-slide-edits`, load the [apply-slide-edits skill](../skills/apply-slide-edits/SKILL.md), apply all Whole-Slide Comments, Element Changes, and Section Comments to the corresponding Markdown files under `talks/<talk-name>/slides/`, regenerate `dist/<talk-name>/*.html`, and move the processed `slide-edits-*.md` file into a `done/` folder.
+8. Check that all template placeholders are resolved, `presenter.html` includes the 3-column Chapter Browser and Change Mode controls (`E`, `C`, `G`, `M`, `Ctrl+S`, `Export .md`), and the outputs use the same talk-specific synchronization channel.
+9. Report the generated file paths and ask the user to manually check navigation, synchronization, timers, Change Mode, blackout, and layout. Do not run automated browser tests.
 
 </workflow>
 

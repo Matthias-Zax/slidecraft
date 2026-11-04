@@ -10,7 +10,7 @@ SlideCraft is structured as a reusable template repository with native skill ass
 
 - **Agent Customizations**: Shared across VS Code GitHub Copilot (`.github/`) and OpenCode ([opencode.json](../opencode.json)).
 - **Native Skill Assets**: Reusable HTML templates, CSS stylesheets, and JavaScript controllers live as real `.html`, `.css`, and `.js` files inside `.github/skills/<skill-name>/assets/`. Never embed multi-line source code snippets inside `.md` documentation files.
-- **Starter Talk Template**: Copy [talks/_template/talk.md](../talks/_template/talk.md) and its 5-chapter slide blueprint under [talks/_template/slides/01-hook/01-title.md](../talks/_template/slides/01-hook/01-title.md) when scaffolding a new talk under `talks/<talk-name>/`.
+- **Starter Layout Catalog**: Pick individual slide layouts from [talks/_template/talk.md](../talks/_template/talk.md) (such as [01-header-title-slide.md](../talks/_template/slides/01-title-cover/01-header-title-slide.md), [02-who-am-i-bio.md](../talks/_template/slides/01-title-cover/02-who-am-i-bio.md), [01-chapter-lower-banner.md](../talks/_template/slides/02-chapter-dividers/01-chapter-lower-banner.md), [01-statement-and-pic.md](../talks/_template/slides/03-text-and-pic/01-statement-and-pic.md), [01-two-cols.md](../talks/_template/slides/04-columns/01-two-cols.md), [02-three-cols.md](../talks/_template/slides/04-columns/02-three-cols.md), [03-four-cols.md](../talks/_template/slides/04-columns/03-four-cols.md), [01-only-pic-fullbleed.md](../talks/_template/slides/05-visual-and-quotes/01-only-pic-fullbleed.md), and [01-closing-thank-you.md](../talks/_template/slides/06-closing/01-closing-thank-you.md)) when co-designing a talk under `talks/<talk-name>/`.
 - **Generated Outputs**: Self-contained HTML views are written to `dist/<talk-name>/`:
   - `audience.html` — Clean 16:9 projector display without clutter or speaker controls (supports live sync and live text edits from Presenter Mode).
   - `presenter.html` — 3-column dual-screen presenter cockpit (Chapter Browser, `#slide-master` Current/Next slide previews, live clock & elapsed timer, Wake Lock, speaker notes, and Change Mode with inline text editing, section/slide comments, and `slide-edits-*.md` export).
@@ -18,14 +18,15 @@ SlideCraft is structured as a reusable template repository with native skill ass
 
 ## Slide Markdown Conventions
 
-Every slide lives in its own `.md` file inside `talks/<talk-name>/slides/<chapter>/`, following the layout examples in `talks/_template/slides/` ([01-title.md](../talks/_template/slides/01-hook/01-title.md), [02-problem-contrast.md](../talks/_template/slides/01-hook/02-problem-contrast.md), [01-core-mechanism.md](../talks/_template/slides/02-deep-dive/01-core-mechanism.md), [01-three-pillars.md](../talks/_template/slides/03-analysis/01-three-pillars.md), [01-decision-matrix.md](../talks/_template/slides/04-solutions/01-decision-matrix.md), and [01-closing.md](../talks/_template/slides/05-takeaways/01-closing.md)):
+Every slide lives in its own `.md` file inside `talks/<talk-name>/slides/<chapter>/`, following [matthias_personal_slide_style.md](../matthias_personal_slide_style.md) and the 14 layout blueprints in [talks/_template/talk.md](../talks/_template/talk.md):
 
-- **YAML Frontmatter**: Define `title`, `subtitle`, `layout` (`single`, `split-2col`, `3col`, `math-focus`, `table-focus`, `closing`), `chapter`, `footer`, and `tags`.
-- **Slide Body**: Write concise Markdown and compose layout blocks from the [slide-components skill](./skills/slide-components/SKILL.md) asset files.
+- **YAML Frontmatter**: Define `title`, `subtitle`, `layout` (`title`, `single`, `split-2col`, `3col`, `math-focus`, `table-focus`, `closing`), `chapter`, `footer`, and `tags`.
+- **Slide Body**: Keep on-slide words ultra-minimal (0–8 words or 3–4 short keywords) paired with `.mz-img-placeholder` picture specs or images and components from the [slide-components skill](./skills/slide-components/SKILL.md).
 - **Speaker Notes**: Place spoken narrative and `[STAGE: ...]` cues between `<!-- note -->` and `<!-- endnote -->` at the bottom of the slide file.
 
 ## Agent Workflow
 
+- Use `/start-talk` with `slide-architect` and the [start-talk skill](./skills/start-talk/SKILL.md) to interactively start a new talk from reference documents: Phase 1 aligns on the Red Line story arc (`talks/<talk-name>/red-line.md`); Phase 2 co-designs the talk slide by slide.
 - Use `/create-slide` to author slide Markdown with the [slide-components skill](./skills/slide-components/SKILL.md) and [speaker-coach skill](./skills/speaker-coach/SKILL.md).
 - Use `/generate-talk <talk-name>` with `slide-architect` to assemble all three HTML views from the native `.html`, `.css`, and `.js` assets in [presentation-runtime](./skills/presentation-runtime/SKILL.md) and [slide-components](./skills/slide-components/SKILL.md).
 - Use `/apply-slide-edits <path-to-slide-edits.md>` with `slide-architect` and [apply-slide-edits](./skills/apply-slide-edits/SKILL.md) to apply Presenter Mode `slide-edits-*.md` changelogs (`schema: slidecraft-slide-edits/v1`) back to `talks/<talk-name>/slides/**/*.md`, regenerate `dist/<talk-name>/`, and archive the processed file into `done/`.

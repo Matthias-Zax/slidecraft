@@ -7,7 +7,7 @@ model: claude-sonnet-4.5
 
 Help me create a new slide for the current talk.
 
-Read the talk's `talk.md` and load the [slide-components skill](../skills/slide-components/SKILL.md) and [speaker-coach skill](../skills/speaker-coach/SKILL.md). Write the slide directly under `talks/<talk-name>/slides/<chapter>/` following the layout templates in [01-title.md](../../talks/_template/slides/01-hook/01-title.md) and [02-problem-contrast.md](../../talks/_template/slides/01-hook/02-problem-contrast.md); do not generate HTML unless requested.
+Read the talk's `talk.md` and load the [slide-components skill](../skills/slide-components/SKILL.md) and [speaker-coach skill](../skills/speaker-coach/SKILL.md). Write the slide directly under `talks/<talk-name>/slides/<chapter>/` following the layout templates in [01-header-title-slide.md](../../talks/_template/slides/01-title-cover/01-header-title-slide.md) and [01-statement-and-pic.md](../../talks/_template/slides/03-text-and-pic/01-statement-and-pic.md); do not generate HTML unless requested.
 
 Please provide:
 

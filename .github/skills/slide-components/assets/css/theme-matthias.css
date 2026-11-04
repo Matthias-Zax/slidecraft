@@ -770,6 +770,79 @@ body {
   opacity: 0.85;
 }
 
+/* === Layout Catalog Grid Helpers (2-Col, 3-Col, 4-Col, Only-Pic, Chapter) === */
+.mz-layout-header {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  line-height: 1.15;
+}
+
+.mz-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-cols-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+.mz-col-card {
+  background: #f8f7f4;
+  border: 2px solid #d3d3d3;
+  border-top: 6px solid #0070c0;
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mz-col-card.green {
+  border-top-color: #92d050;
+}
+
+.mz-col-card.amber {
+  border-top-color: #ffc000;
+}
+
+.mz-col-card.teal {
+  border-top-color: #67d0ab;
+}
+
+.mz-col-card.red {
+  border-top-color: #ff0000;
+}
+
+.mz-col-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-align: center;
+}
+
 /* Blackout overlay for projector */
 .blackout-overlay {
   position: fixed;

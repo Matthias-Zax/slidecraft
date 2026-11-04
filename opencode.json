@@ -14,6 +14,11 @@
     }
   },
   "command": {
+    "start-talk": {
+      "description": "Start a new talk interactively from reference documents: align on the Red Line first, then co-design slide by slide.",
+      "agent": "slide-architect",
+      "template": "{file:./.github/prompts/start-talk.prompt.md}"
+    },
     "create-slide": {
       "description": "Scaffold a new conference slide in SlideCraft with frontmatter, Cyberpunk layout, and stage-ready speaker cues.",
       "agent": "slide-architect",

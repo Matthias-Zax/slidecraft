@@ -1,0 +1,25 @@
+# Red Line & Storyboard Blueprint (`red-line.md`)
+
+- **Talk Title**: `<Catchy Provocative Story Title>`
+- **Talk Slug**: `<talk-name>`
+- **Event / Audience**: `<Conference / Meetup / University>`
+- **Target Duration**: `<30> minutes` (`<14-18> slides`)
+- **Theme / Style**: `matthias_personal_slide_style`
+- **Core Metaphor / Story Hook**: `<e.g., Rudi the Carpenter questioning IT stability / Bud Spencer & Terence Hill Four Fists / Pizza Chef Order Board>`
+- **Golden Takeaway**: `<One sentence the audience will remember on Monday morning>`
+
+## Red Line Narrative Arc
+
+1. **Act 1 — Hook & Personal Connection** (`01-hook`): Grab attention with a bold metaphor, introduce Matthias (`Who am I?`), and ask a provocative question that exposes the pain.
+2. **Act 2 — Deep Dive / The Mechanism** (`02-deep-dive`): Show what happens under the hood using visual metaphors and 1 crisp prompt/quote/formula.
+3. **Act 3 — Analysis / What Breaks** (`03-analysis`): Real-world case studies, shocking numbers, or the 3–4 failure modes.
+4. **Act 4 — Solutions / Four Fists in Action** (`04-solutions`): Actionable engineering habits (`Shift Left`, `CULTURE`, `=> Takeaway!`).
+5. **Act 5 — Takeaways & Closing** (`05-takeaways`): Top 3 Takeaways, callback to the opening story, and `Thank you very much! / Questions?`.
+
+## Planned Slide-by-Slide Storyboard
+
+| # | Chapter Folder | Slide File | Layout ID (1–14) | On-Slide Text (< 6–12 words) | Image Placeholder Concept & Emotion | Key Spoken Message (`<!-- note -->`) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 01 | `01-hook` | `01-title.md` | Layout 01 (Header Cover) | `<Title + Subtitle>` | `<Full-bleed hero image>` | `<Opening greeting + story hook>` | Pending |
+| 02 | `01-hook` | `02-who-am-i.md` | Layout 02 (Who am I? Bio) | `Who am I?` + 5 bold lines | `5-photo personal collage (incl. BBQ)` | `<30s warm personal intro>` | Pending |
+| 03 | `01-hook` | `03-hook-question.md` | Layout 05 (Statement + Pic) | `<6-word provocative question>` | `<Shocked/humorous character>` | `<Audience show of hands + contrast>` | Pending |

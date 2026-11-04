@@ -31,5 +31,5 @@ Always format physical stage cues in brackets so the Presenter Cockpit can rende
 
 ## Example
 
-Use the spoken narrative and `[STAGE: ...]` cues in the [opening template slide](../../../talks/_template/slides/01-hook/01-title.md) as an example when preparing speaker notes.
+Use the spoken narrative and `[STAGE: ...]` cues in the [opening template slide](../../../talks/_template/slides/01-title-cover/01-header-title-slide.md) as an example when preparing speaker notes.
 
