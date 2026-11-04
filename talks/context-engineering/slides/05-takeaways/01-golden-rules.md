@@ -1,39 +1,29 @@
 ---
-title: "The 5 Golden Rules of Context Engineering"
-subtitle: "What You Should Do Tomorrow Morning at Your Desk"
-layout: split-2col
+title: "Top 3 Take Aways"
+subtitle: ""
+layout: math-focus
 chapter: "Takeaways"
-footer: "Practical heuristics for daily AI-assisted software engineering"
-tags: ["rules", "takeaways", "heuristics"]
+footer: "Context is volatile RAM ? curate it with discipline"
+tags: ["takeaways", "rules", "checklist"]
 ---
 
-<div class="grid-2col">
-  <div class="card-cyber">
-    <ul class="bullet-list" style="font-size: 18px;">
-      <li><strong>1. The 15-Message Rule:</strong> When a task is complete or goes off track, start a fresh chat (`Ctrl+L`). Don't argue with zombie code.</li>
-      <li><strong>2. Document the Unique:</strong> Only put things in instructions that the model cannot know from pretraining.</li>
-      <li><strong>3. Scope Everything:</strong> Use `applyTo` globs instead of giant monolithic instruction files.</li>
-    </ul>
+<img class="mz-bg-image" src="media/takeaways-bg.jpeg" alt="Top 3 Takeaways" />
+<div class="mz-bg-dim" style="background: rgba(0,0,0,0.62);"></div>
+<div class="mz-center-stage">
+  <div style="font-family: var(--font-display); font-size: 52px; font-weight: 700; color: #ffff00; margin-bottom: 28px;">
+    Top 3 Take Aways
   </div>
-
-  <div class="card-cyber highlight-green">
-    <ul class="bullet-list" style="font-size: 18px;">
-      <li><strong>4. Mind the U-Curve:</strong> Put mission-critical constraints at the very top or in the final prompt, never in the middle.</li>
-      <li><strong>5. Stay on the Diagonal:</strong> High reasoning demands tiny context. Broad context demands shallow tasks.</li>
-    </ul>
-  </div>
+  <ul class="mz-keyword-list" style="color: #ffffff; text-align: left; max-width: 820px;">
+    <li style="color: #ffffff; font-size: 38px;"><strong>1. Pin Explicit Context</strong> (<code>#file</code>, Scoped Rules)</li>
+    <li style="color: #ffffff; font-size: 38px;"><strong>2. Clear the Rail Early</strong> (Rotate at 30?40%)</li>
+    <li style="color: #ffffff; font-size: 38px;"><strong>3. Read Wide, Fix Narrow</strong> (Stay on Diagonal)</li>
+  </ul>
 </div>
 
-<blockquote class="callout green" style="margin-top: 24px;">
-  "Context is a scarce attention budget, not a garbage bin. Engineer it with the same discipline you engineer your database queries."
-</blockquote>
-
 <!-- note -->
-[STAGE: Stand center stage, project confidence]
-Here are five concrete rules you can take back to your teams on Monday morning:
-Rule 1: The 15-Message Rule. Don't spend 20 minutes arguing with a confused model. Clear the prep counter. Start fresh.
-Rule 2: Document the unique, not the universal.
-Rule 3: Scope instructions with globs.
-Rule 4: Respect the U-curve. Critical rules go at the bookends, never buried in middle noise.
-Rule 5: Stay on the diagonal. High reasoning requires minimal context.
+[STAGE: Hold up 3 fingers center stage, speak slowly and clearly so every person in the room remembers these 3 points]
+If you remember only three things on Monday morning, make it these three:
+Number 1: Pin explicit context! Don't make the model guess like poor John?give it `#file` and non-obvious scoped rules.
+Number 2: Clear the order rail early! Don't argue with Zombie Code?rotate at 30 to 40% (`Ctrl+L`).
+Number 3: Read wide with Low Reasoning, then open a fresh window and fix narrow with High Reasoning!
 <!-- endnote -->

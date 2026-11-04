@@ -1,13 +1,13 @@
 ---
-title: "The Physics of Context Engineering"
-subtitle: "Why 2 Million Tokens Cannot Fix Diluted Attention"
-speaker: "Conference Keynote"
-theme: cyberpunk
+title: "Context Engineering: From Prompting to Harness Design"
+subtitle: "Why Context Quality—Not Model Size—Determines Agentic Output"
+speaker: "Matthias Zax • greenBELT Keynote"
+theme: matthias_personal_slide_style
 aspectRatio: "16:9"
 targetMinutes: 30
 ---
 
-# The Physics of Context Engineering
+# Context Engineering: From Prompting to Harness Design
 
-Slides are maintained under `slides/`, ordered by chapter directory and filename.
-Use the SlideCraft agent and `/generate-talk` to generate presentation outputs.
+A 30-minute conference keynote distilled from the greenBELT Agentic Coding Training.
+Slides are maintained under `slides/<chapter>/<slide>.md`, ordered by chapter directory and filename.

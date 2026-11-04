@@ -1,31 +1,34 @@
 ---
-title: "Attention Is All You Need. Protect It."
-subtitle: "Thank You & Open Q&A"
+title: "Thank you very much!"
+subtitle: "Questions?"
 layout: closing
-chapter: "Closing"
-footer: "The Physics of Context Engineering - Keynote Conclusion"
-tags: ["closing", "qa"]
+chapter: "Takeaways"
+footer: "LinkedIn: matthias-zax-40520183 ? X/Twitter: AgileEngineerByHeart"
+tags: ["closing", "qa", "greenbelt"]
 ---
 
-<div class="card-cyber highlight-cyan" style="text-align: center; padding: 48px 32px; margin-top: 20px;">
-  <h2 style="font-size: 38px; color: #ffffff; margin-bottom: 16px;">
-    Stop Stuffing the Window. <span style="color: var(--neon-cyan);">Start Engineering the Focus.</span>
-  </h2>
-  
-  <p style="font-size: 22px; color: var(--text-dim); margin-bottom: 32px;">
-    Slide deck and presentation framework: <code style="font-size: 20px; color: var(--neon-green);">github.com/your-org/slidecraft</code>
-  </p>
-
-  <div style="display: flex; justify-content: center; gap: 24px;">
-    <span class="slide-tag" style="font-size: 16px; padding: 6px 16px;">Q &amp; A</span>
-    <span class="slide-tag" style="border-color: var(--neon-green); color: var(--neon-green); font-size: 16px; padding: 6px 16px;">Interactive Discussion</span>
+<img class="mz-right-bleed-img" src="media/thank-you-robot.jpeg" alt="Thank You Robot" style="width: 520px;" />
+<div class="mz-left-stage" style="max-width: 620px;">
+  <div style="font-family: var(--font-display); font-size: 58px; font-weight: 700; color: #ffff00; line-height: 1.1;">
+    Thank you very much!
+  </div>
+  <div style="font-family: var(--font-display); font-size: 30px; font-weight: 700; color: #ffffff; margin-top: 20px;">
+    ?AI won?t replace engineers?<br><span style="color: #92d050;">engineers who master the harness will!?</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 24px; margin-top: 28px;">
+    <img src="media/qr-code.png" alt="QR Code" style="width: 110px; height: 110px; border: 4px solid #ffffff; border-radius: 4px; background: #fff;" />
+    <div style="font-family: var(--font-tech); font-size: 20px; color: #e7e6e6; line-height: 1.6;">
+      <strong>GitHub:</strong> Matthias-Zax<br>
+      <strong>LinkedIn:</strong> matthias-zax-40520183<br>
+      <strong>X / Twitter:</strong> @AgileEngineerByHeart
+    </div>
   </div>
 </div>
 
 <!-- note -->
-[STAGE: Open hands, invite questions, smile]
-In 2017, the original Transformer paper was titled: "Attention Is All You Need."
-Seven years later, our advice as context engineers is:
-Attention is all you need. So protect it like gold.
-Thank you very much. I would love to take your questions!
+[STAGE: Open both arms wide, big warm smile, step toward the audience to invite questions]
+Remember Li Fei-Fei's famous quote?and let's adapt it for our world:
+AI won't replace software engineers. Software engineers who engineer the context and master the harness will!
+Remember why it is called Copilot?and not Autopilot. You are the pilot in the cockpit!
+Thank you very much for your energy, grab the slides via the QR code or on my GitHub, and now?who has the first question?!
 <!-- endnote -->

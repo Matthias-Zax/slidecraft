@@ -1,38 +1,30 @@
 ---
-title: "The Physics of Context Engineering"
-subtitle: "Why 2 Million Tokens Cannot Fix Diluted Attention"
+title: "Context Engineering: Prompting vs. Harness!"
+subtitle: "Matthias Zax ? greenBELT Keynote"
 layout: title
 chapter: "Opening"
-footer: "Context Engineering Keynote"
-tags: ["title", "hook"]
+footer: "? by Matthias Zax ? greenBELT Keynote"
+tags: ["title", "hook", "greenbelt"]
 ---
 
-<div class="grid-2col" style="align-items: center; margin-top: 40px;">
-  <div>
-    <p style="font-size: 26px; line-height: 1.4; color: #ffffff;">
-      Every engineer thinks bigger context windows solve AI limitations.<br><br>
-      <strong style="color: var(--neon-cyan);">The mathematics of Transformers prove the exact opposite.</strong>
-    </p>
-    <div style="margin-top: 32px;">
-      <span class="slide-tag">30-Minute Keynote</span>
-      <span class="slide-tag" style="border-color: var(--neon-green); color: var(--neon-green);">Transformer Attention</span>
-      <span class="slide-tag" style="border-color: var(--neon-amber); color: var(--neon-amber);">LLM Physics</span>
-    </div>
+<img class="mz-bg-image" src="media/cover-fist-fire.jpeg" alt="Hero Background" />
+<div class="mz-lower-banner">
+  <div style="font-family: var(--font-display); font-size: 42px; font-weight: 700; font-style: italic; color: #ffffff; line-height: 1.15;">
+    Context Engineering:<br><span style="color: #ffff00;">Prompting vs. Harness!</span>
   </div>
-
-  <div class="card-cyber highlight-cyan" style="text-align: center; padding: 40px 20px;">
-    <div class="metric-value">100%</div>
-    <div class="metric-label">Zero-Sum Attention Budget</div>
-    <p class="metric-desc">Every additional token steals focus from critical instructions.</p>
+  <div style="font-family: var(--font-tech); font-size: 20px; font-weight: 700; color: #ffffff; margin-top: 14px;">
+    Matthias ZAX ? greenBELT Keynote
   </div>
 </div>
 
 <!-- note -->
-[STAGE: Walk center stage, pause 3 seconds before speaking]
-Good morning everyone.
-How many of you have seen the latest LLM benchmarks bragging about a 1 million or 2 million token context window?
-Show of hands. Almost everyone.
-And how many of you have pasted an entire codebase into one of these models, only to watch it hallucinate the simplest function or completely ignore rule number one?
-Today, we are going to look behind the marketing hype and examine the actual mathematics of the Transformer.
-By the end of this talk, you will understand why context engineering is not about stuffing more data in—it is about keeping noise out.
+[STAGE: Walk energetically to center stage, smile across the room, pause 3 seconds before speaking]
+Hello Ladies and Gentlemen! Thank you very much for having me here today!
+You know, at every conference this year there is a talk about AI. And today it is my turn?thank you for this honor!
+I will NOT bore you today with Gartner hype cycles or market trend slides. Instead, I want to take you into the engine room and tell you a story.
+According to the latest DORA report, 95% of software engineers now use AI at work every day.
+Wait for it... when DORA asked how many of those engineers actually TRUST AI-generated code "a great deal," guess what the number was?
+Four percent! Just 4%!
+Why does your coding agent write a genius concurrency lock on Monday morning, and then hallucinate a completely broken API on Tuesday afternoon?
+Today I promise you: the secret is NOT a bigger model. The secret is how you engineer the context and the harness! Let's jump right in!
 <!-- endnote -->

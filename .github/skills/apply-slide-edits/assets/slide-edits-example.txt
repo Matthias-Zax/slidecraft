@@ -1,0 +1,29 @@
+---
+schema: slidecraft-slide-edits/v1
+talk: _template
+exported_at: 2026-11-03T10:15:00.000Z
+total_slides_edited: 1
+---
+
+# SlideCraft Presenter Slide Edits
+
+> **How to apply**: Run `/apply-slide-edits` with this Markdown file attached to apply all changes back to `talks/_template/slides/**/*.md` and regenerate `dist/_template/`.
+
+## 1. `talks/_template/slides/02-deep-dive/01-core-mechanism.md` — Slide 1 of 1 (`#slide-3`)
+- **Source File**: `talks/_template/slides/02-deep-dive/01-core-mechanism.md`
+- **Chapter**: Deep Dive
+- **Slide in Chapter**: 1 of 1 (Global `#slide-3`)
+- **Slide Title**: The Underlying Mechanism
+
+### Whole-Slide Comment (General Change Request)
+- Enlarge the equation callout or adjust the subtitle phrasing.
+
+### Element Changes
+1. **`div.slide-subtitle`** (editable #2)
+   - **Before (text)**: `First-Principles Formula or Core Architectural Invariant`
+   - **After (text)**: `Why the Quadratic Coherence Penalty Dominates at Scale`
+
+### Section Comments (Requested Changes)
+1. **Target Section**: `div.card-cyber`
+   - **Section Text Excerpt**: `Term A (p) PARALLEL FRACTION Explain the first variable in plain engineering terms.`
+   - **Requested Change / Comment**: Highlight the Term A card with `highlight-cyan`.

@@ -1,55 +1,32 @@
 ---
-title: "The Model Routing Matrix"
-subtitle: "Matching Context Size and Reasoning Effort to the Real Task"
-layout: table-focus
+title: "Four Quadrants and a Hallelujah!"
+subtitle: ""
+layout: split-2col
 chapter: "Solutions"
-footer: "Stick to the diagonal: Never combine maximum context with maximum reasoning"
-tags: ["routing", "matrix", "architecture"]
+footer: "Read Wide (1M + Low) ? Fix Narrow (Default + High)"
+tags: ["routing", "matrix", "models"]
 ---
 
-<table class="table-cyber">
-  <thead>
-    <tr>
-      <th>Context Size</th>
-      <th>Reasoning Effort</th>
-      <th>Ideal Workload</th>
-      <th>Production Verdict</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong style="color:var(--neon-green);">Minimal (&lt;16k)</strong></td>
-      <td><strong>High (Reasoning)</strong></td>
-      <td>Complex refactoring, concurrency bugs, TDD loops, security review</td>
-      <td><span style="color:var(--neon-green);">★ SWEET SPOT: Zero rot, surgical precision</span></td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--neon-cyan);">Massive (1M+)</strong></td>
-      <td><strong>Low (Scan)</strong></td>
-      <td>Repository audits, API drift detection, legacy codebase mapping</td>
-      <td><span style="color:var(--neon-cyan);">★ SWEET SPOT: Broad synthesis, fast scan</span></td>
-    </tr>
-    <tr>
-      <td><strong style="color:var(--neon-magenta);">Massive (1M+)</strong></td>
-      <td><strong style="color:var(--neon-magenta);">High (Reasoning)</strong></td>
-      <td>"Debug this entire monorepo with 50 previous chat turns"</td>
-      <td><span style="color:var(--neon-magenta);">✖ DANGER ZONE: 10x latency, context rot, collapse</span></td>
-    </tr>
-  </tbody>
-</table>
-
-<blockquote class="callout amber" style="margin-top: 24px;">
-  "Golden Engineering Law: If you need deep reasoning, make context small. If you need wide context, keep reasoning shallow."
-</blockquote>
+<img class="mz-right-bleed-img" src="media/bud-terence-hero.jpeg" alt="Four Fists and a Hallelujah" />
+<div class="mz-left-stage">
+  <img class="mz-fist-badge" src="media/fist-icon.png" alt="Fist Icon" />
+  <div class="mz-statement" style="font-size: 40px;">
+    Stick to the Diagonal!
+  </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li><strong>1. Surgical Code:</strong> Small + High</li>
+    <li><strong>2. Global Read:</strong> 1M + Low</li>
+    <li><strong>3. Quick Edit:</strong> Mini / Fast</li>
+    <li class="mz-arrow">=&gt; Never Mix 1M + High!</li>
+  </ul>
+</div>
 
 <!-- note -->
-[STAGE: Walk across stage, deliver with authority]
-Remember this table. Write it down.
-There are two legitimate sweet spots in modern AI engineering:
-Sweet spot one: Minimal context (<16k tokens) with maximum reasoning. This is for surgical coding, complex bug fixing, and test-driven development. No context rot, zero hallucinations.
-Sweet spot two: Massive context (1M+ tokens) with low reasoning. This is for scanning entire repos, finding deprecated API calls, and generating high-level summaries.
-The fatal mistake developers make is row 3:
-Dumping 500k tokens and demanding deep multi-hop reasoning.
-You get 60-second latencies, massive dollar costs, and complete reasoning collapse.
-Stay on the diagonal!
+[STAGE: Laugh, point at Bud Spencer & Terence Hill on screen, and throw a playful air-punch]
+Who remembers Bud Spencer and Terence Hill?Four Fists for a Hallelujah?!
+When you pick your model and reasoning effort in VS Code, you have two fists that pack a knockout punch on the diagonal:
+CLICK: Fist #1?Surgical Writing: Give it Default small context (just the 2 files you need) and crank Reasoning to HIGH (Opus / GPT-Sol). Boom?flawless concurrency code!
+CLICK: Fist #2?Global Discovery: Turn on the 1M Context window, but set Reasoning to LOW. Scan the whole module fast to find the bug.
+CLICK: Fist #3?Daily Workhorse: Small diffs with fast mini models.
+CLICK: Never combine a 1-Million-token haystack with High Reasoning in one turn?you'll burn your budget while the model overthinks background noise. Read wide first, then open a fresh chat and fix narrow!
 <!-- endnote -->

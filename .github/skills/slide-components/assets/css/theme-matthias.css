@@ -1,0 +1,790 @@
+/* slidecraft/src/css/theme-matthias.css */
+:root {
+  /* Primary Surfaces & Text (Matthias Personal Style) */
+  --bg-primary: #ffffff;
+  --bg-dark: #000000;
+  --bg-card: #f8f7f4;
+  --bg-card-hover: #f1ede6;
+  --bg-surface: #e7e6e6;
+  --bg-warm-banner: #82766a;
+
+  --text-main: #000000;
+  --text-dim: #2b2d34;
+  --text-muted: #44546a;
+  --text-on-dark: #ffffff;
+
+  /* High-Contrast Semantic Accents (mapped to SlideCraft tokens) */
+  --neon-cyan: #0070c0;      /* Link / Reference Blue (#0070C0) */
+  --neon-green: #2e8540;     /* Readable Culture/Activity Green on white (#92D050 on dark) */
+  --neon-amber: #d97706;     /* Readable Trigger/Warning Amber on white (#FFC000 fill) */
+  --neon-magenta: #cc0000;   /* Alert / Vulnerability Red (#FF0000) */
+  --neon-purple: #6a4cad;    /* Secondary Purple (#6A4CAD) */
+
+  /* Raw Matthias Palette Tokens */
+  --matthias-yellow: #ffff00;
+  --matthias-rbi-yellow: #fee600;
+  --matthias-amber: #ffc000;
+  --matthias-green: #92d050;
+  --matthias-bright-green: #00ff00;
+  --matthias-teal: #67d0ab;
+  --matthias-red: #ff0000;
+  --matthias-blue: #0070c0;
+  --matthias-progress: #a9a9a9;
+  --matthias-progress-border: #d3d3d3;
+
+  /* Typography — Verdana primary, Tahoma secondary */
+  --font-display: 'Verdana', 'Tahoma', Geneva, sans-serif;
+  --font-body: 'Verdana', 'Tahoma', Geneva, sans-serif;
+  --font-tech: 'Tahoma', 'Verdana', Geneva, sans-serif;
+  --font-mono: 'Consolas', 'JetBrains Mono', 'Fira Code', monospace;
+
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-aspect: calc(16 / 9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #141518;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.35;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Master Slide Canvas (1280x720 16:9) */
+.deck-container {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Standard Light Slide */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 36px 88px 44px 88px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  transform: scale(0.99);
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* Corner Tool / AI Badge Slot (top-left or top-right) */
+.slide::before {
+  content: 'MZ';
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: #fee600;
+  border: 2px solid #000000;
+  color: #000000;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  z-index: 6;
+}
+
+/* === Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides === */
+.slide.layout-title,
+.slide.layout-closing,
+.slide.layout-math-focus,
+.slide.slide-dark {
+  background: #000000;
+  color: #ffffff;
+  --text-main: #ffffff;
+  --text-dim: #e7e6e6;
+  --text-muted: #a9a9a9;
+  --bg-card: #141414;
+  --neon-cyan: #67d0ab;
+  --neon-green: #92d050;
+  --neon-amber: #ffff00;
+  --neon-magenta: #ff5252;
+}
+
+/* Header (Hidden when slide uses full-bleed custom visual split or hero) */
+.slide-header {
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 3;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: #fee600;
+  color: #000000;
+  border: 1px solid #000000;
+  margin-bottom: 8px;
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+  line-height: 1.12;
+}
+
+.slide.layout-title .slide-title {
+  font-size: 52px;
+  font-style: italic;
+  color: #ffffff;
+}
+
+.slide.layout-closing .slide-title {
+  font-size: 64px;
+  color: #ffff00;
+}
+
+.slide-subtitle {
+  font-family: var(--font-tech);
+  font-size: 20px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.slide-subtitle:empty {
+  display: none;
+}
+
+/* === Matthias Visual-First Archetype Classes === */
+
+/* 1. Asymmetric Split: Left Statement (48-54pt) + Right Full-Height Bleed Image */
+.mz-split-bleed {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 36px;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.mz-statement {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.14;
+  color: var(--text-main);
+}
+
+.mz-statement .accent-green {
+  color: #92d050;
+}
+
+.mz-statement .accent-red {
+  color: #ff0000;
+}
+
+.mz-statement .accent-yellow {
+  color: #ffff00;
+  background: #000000;
+  padding: 0 10px;
+}
+
+.mz-statement .accent-teal {
+  color: #67d0ab;
+}
+
+.mz-statement .accent-blue {
+  color: #0070c0;
+}
+
+/* 2. Giant Number / Incident Callout (66pt-96pt Verdana Bold) */
+.mz-mega-number {
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 700;
+  line-height: 1.02;
+  color: #67d0ab;
+  letter-spacing: -0.02em;
+}
+
+/* 3. Short Keyword List (max 3-5 items, 28pt-34pt, no paragraphs) */
+.mz-keyword-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.mz-keyword-list li {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-main);
+  position: relative;
+  padding-left: 34px;
+}
+
+.mz-keyword-list li::before {
+  content: '•';
+  position: absolute;
+  left: 4px;
+  top: -2px;
+  font-weight: 700;
+  color: #0070c0;
+}
+
+.mz-keyword-list li.mz-arrow {
+  padding-left: 0;
+  font-weight: 700;
+  color: #ff0000;
+  margin-top: 8px;
+}
+
+.mz-keyword-list li.mz-arrow::before {
+  content: '';
+}
+
+/* 4. Visual Stage Frame (Large emotional SVG/illustration container) */
+.mz-visual-frame {
+  width: 100%;
+  height: 440px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+  background: #0d1117;
+}
+
+.mz-visual-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 5. Dark Prompt / Quote Banner with Sketchy White Underline */
+.mz-prompt-card {
+  background: #000000;
+  color: #e7e6e6;
+  padding: 36px 44px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.mz-prompt-card::after {
+  content: '';
+  display: block;
+  width: 445px;
+  height: 3px;
+  background: #ffffff;
+  margin: 28px auto 0 auto;
+}
+
+
+/* Body & Content */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Override inline white text inside light slides so existing slide bodies stay crisp black */
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color: #ffffff"],
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color:#ffffff"] {
+  color: #000000 !important;
+}
+
+/* Card overrides inside light vs dark slides */
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber {
+  background: #f8f7f4;
+  border: 2px solid #d3d3d3;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber.highlight-cyan {
+  border-color: #67d0ab;
+  border-top: 6px solid #0070c0;
+  box-shadow: none;
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber.highlight-green {
+  border-color: #92d050;
+  border-top: 6px solid #92d050;
+  box-shadow: none;
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber.highlight-amber {
+  border-color: #ffc000;
+  border-top: 6px solid #ffc000;
+  box-shadow: none;
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber.highlight-magenta {
+  border-color: #ff0000;
+  border-top: 6px solid #ff0000;
+  box-shadow: none;
+}
+
+/* Dark slide cards */
+.slide.layout-title .card-cyber,
+.slide.layout-closing .card-cyber,
+.slide.layout-math-focus .card-cyber,
+.slide.slide-dark .card-cyber {
+  background: #141414;
+  border: 2px solid #404040;
+  border-radius: 4px;
+}
+
+.slide.layout-title .card-cyber.highlight-cyan,
+.slide.layout-closing .card-cyber.highlight-cyan {
+  border-color: #fee600;
+  box-shadow: none;
+}
+
+/* Metric Value in Matthias Style */
+.slide .metric-value {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 700;
+  color: #ffff00;
+  text-shadow: none;
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .metric-value {
+  color: #0070c0;
+}
+
+/* Bullet list in Tahoma/Verdana */
+.slide .bullet-list li {
+  font-family: var(--font-tech);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .bullet-list li strong {
+  color: #000000;
+}
+
+.slide .bullet-list li::before {
+  content: '■';
+  font-size: 11px;
+  top: 4px;
+  color: #0070c0;
+}
+
+/* Callout / Takeaway Arrow Box (=> Conclusion!) */
+.slide .callout {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  border-radius: 4px;
+  padding: 14px 20px;
+  border-left: 8px solid #0070c0;
+  background: #f1ede6;
+  color: #000000;
+}
+
+.slide .callout::before {
+  content: '=> ';
+  font-weight: 700;
+  color: #ff0000;
+}
+
+.slide .callout.amber {
+  border-left-color: #ffc000;
+  background: #fffbeb;
+  color: #000000;
+}
+
+.slide .callout.green {
+  border-left-color: #92d050;
+  background: #f2f9ec;
+  color: #000000;
+}
+
+/* Inline code */
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) code {
+  background: #e7e6e6;
+  color: #0070c0;
+  font-weight: 600;
+}
+
+/* Dark Prompt / Math Block with Sketchy White Underline Rule */
+.slide .math-block {
+  background: #000000;
+  border: 2px solid #67d0ab;
+  border-bottom: 3px solid #ffffff;
+  border-radius: 4px;
+  color: #ffff00;
+  font-family: var(--font-display);
+  box-shadow: none;
+}
+
+/* Comparison / Swimlane Tables (Matthias Pipeline Style) */
+.slide .table-cyber {
+  font-family: var(--font-tech);
+  font-size: 17px;
+  border: 2px solid #67d0ab;
+}
+
+.slide .table-cyber th {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  background: #ffc000;
+  color: #000000;
+  border-bottom: 2px solid #000000;
+}
+
+.slide .table-cyber td {
+  border-bottom: 1px solid #d3d3d3;
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.slide .table-cyber tr:nth-child(even) td {
+  background: #f8f7f4;
+}
+
+/* Footer + POWER_USER_PROGRESS_BAR & POWER_USER_PROGRESS_PIE */
+.slide-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #d3d3d3;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+.slide.layout-title .slide-footer,
+.slide.layout-closing .slide-footer,
+.slide.layout-math-focus .slide-footer {
+  border-top-color: #333333;
+}
+
+.footer-quote {
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.slide.layout-title .footer-quote,
+.slide.layout-closing .footer-quote {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.footer-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  padding-right: 36px;
+}
+
+/* Bottom Progress Bar (POWER_USER_PROGRESS_BAR @ y=704px, h=16px, fill=#A9A9A9) */
+.slide-progress-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 16px;
+  background: var(--matthias-progress);
+  z-index: 4;
+  transition: width 0.25s ease;
+}
+
+/* Bottom-Right Progress Pie (POWER_USER_PROGRESS_PIE @ x=1246.7, y=686.7, 33.3x33.3px) */
+.slide-progress-pie {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--matthias-progress-border);
+  z-index: 5;
+}
+
+/* === Full-Bleed Visual Helper Classes for Matthias Personal Style === */
+.mz-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mz-bg-dim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mz-right-bleed-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 600px;
+  height: 720px;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mz-lower-banner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1156px;
+  height: 238px;
+  background: rgba(0, 0, 0, 0.88);
+  border-top: 5px solid #fee600;
+  padding: 28px 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 3;
+}
+
+.mz-lower-banner.warm {
+  width: 1280px;
+  height: 260px;
+  background: rgba(130, 118, 106, 0.92);
+  border-top: 4px solid #ffffff;
+}
+
+.mz-left-stage {
+  position: relative;
+  z-index: 3;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.mz-center-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 0 40px;
+}
+
+.mz-fist-badge {
+  width: 96px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* Hide default header when slide body uses full-bleed custom stage */
+.slide.mz-custom-header .slide-header {
+  display: none;
+}
+
+/* === Matthias Image Placeholder Spec Box === */
+.mz-img-placeholder {
+  border: 3px dashed #0070c0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #f8f7f4,
+    #f8f7f4 14px,
+    #f1ede6 14px,
+    #f1ede6 28px
+  );
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  border-radius: 6px;
+  font-family: var(--font-tech);
+  box-shadow: inset 0 0 0 4px #ffffff;
+}
+
+.mz-img-placeholder.right-bleed {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 600px;
+  height: 720px;
+  border-radius: 0;
+  border: none;
+  border-left: 5px dashed #0070c0;
+  z-index: 1;
+}
+
+.mz-img-placeholder.left-collage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 720px;
+  border-radius: 0;
+  border: none;
+  border-right: 5px dashed #0070c0;
+  z-index: 1;
+}
+
+.mz-img-placeholder.full-bleed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 720px;
+  border-radius: 0;
+  border: 4px dashed #fee600;
+  background: repeating-linear-gradient(
+    -45deg,
+    #111318,
+    #111318 18px,
+    #1a1d24 18px,
+    #1a1d24 36px
+  );
+  color: #ffffff;
+  justify-content: flex-start;
+  padding-top: 48px;
+  box-shadow: none;
+  z-index: 0;
+}
+
+.mz-img-placeholder .ph-badge {
+  display: inline-block;
+  background: #fee600;
+  color: #000000;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.mz-img-placeholder .ph-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 480px;
+  margin-bottom: 10px;
+}
+
+.mz-img-placeholder.full-bleed .ph-title {
+  max-width: 820px;
+  color: #ffffff;
+}
+
+.mz-img-placeholder .ph-search {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #0070c0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  max-width: 480px;
+}
+
+.mz-img-placeholder.full-bleed .ph-search {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fee600;
+  max-width: 780px;
+}
+
+.mz-img-placeholder .ph-emotion {
+  font-size: 15px;
+  font-style: italic;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* Blackout overlay for projector */
+.blackout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.blackout-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}

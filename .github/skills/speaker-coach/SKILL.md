@@ -5,8 +5,6 @@ description: 'Public speaking coaching, stage directions, pacing guidelines, and
 
 # Speaker Coach Skill
 
-<workflow>
-
 Use this skill when refining speaker notes and stage performance for SlideCraft decks.
 
 ## Pacing Rules
@@ -33,6 +31,5 @@ Always format physical stage cues in brackets so the Presenter Cockpit can rende
 
 ## Example
 
-Use the spoken narrative and `[STAGE: ...]` cues in the [opening slide](../../../talks/context-engineering/slides/01-hook/01-title.md) as an example when preparing speaker notes.
+Use the spoken narrative and `[STAGE: ...]` cues in the [opening template slide](../../../talks/_template/slides/01-hook/01-title.md) as an example when preparing speaker notes.
 
-</workflow>

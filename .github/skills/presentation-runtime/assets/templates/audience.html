@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TALK_TITLE}} - Audience View</title>
+  <style>
+    /* {{THEME_CSS}} */
+    /* {{COMPONENTS_CSS}} */
+  </style>
+</head>
+<body>
+  <div id="blackoutOverlay" class="blackout-overlay"></div>
+  <div class="deck-container">
+    <!-- {{SLIDES_HTML}} -->
+  </div>
+
+  <script>
+    window.SLIDECRAFT_CHANNEL = '{{CHANNEL_NAME}}';
+    window.SLIDECRAFT_STANDALONE = false;
+  </script>
+  <script>
+    /* {{SYNC_ENGINE_JS}} */
+  </script>
+  <script>
+    /* {{AUDIENCE_CONTROLLER_JS}} */
+  </script>
+</body>
+</html>

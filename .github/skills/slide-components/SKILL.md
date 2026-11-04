@@ -1,44 +1,31 @@
 ---
 name: slide-components
-description: 'Reusable HTML and CSS snippets for SlideCraft Cyberpunk presentations. Use when authoring slide layouts, choosing components, or generating styled HTML decks.'
+description: 'Reusable HTML and CSS assets for SlideCraft Cyberpunk presentations. Use when authoring slide layouts, choosing components, or generating styled HTML decks.'
 ---
 
 # SlideCraft Slide Components
 
-<workflow>
+Use these standard CSS stylesheets and HTML component assets when authoring slides or assembling HTML views in SlideCraft.
 
-Use these standard HTML component classes when authoring slides in SlideCraft:
+## Bundled Stylesheets
 
-Read [presentation styles](./references/styles.md) for the complete theme, component, and presenter CSS snippets. Inline the required styles into generated HTML; Markdown references are the maintained source, not separate CSS files.
+Inline the required stylesheets into generated HTML views:
 
-## 1. Two-Column Split Layout
+- [theme-cyberpunk.css](./assets/css/theme-cyberpunk.css) — Core Cyberpunk color tokens, typography, and 16:9 slide frame rules.
+- [theme-matthias.css](./assets/css/theme-matthias.css) — Matthias Zax personal slide style (`matthias_personal_slide_style`), featuring light/dark canvas switching, Verdana/Tahoma typography, semantic accents (`#FFFF00`, `#92D050`, `#FFC000`, `#67D0AB`), and bottom progress bar/pie chrome.
+- [components.css](./assets/css/components.css) — Grid layouts (`.grid-2col`, `.grid-3col`), cards (`.card-cyber`), metric boxes (`.metric-box`), callouts (`.callout`), tables, and math containers.
+- [presenter.css](./assets/css/presenter.css) — 3-column Presenter Cockpit layout, Chapter Browser, scaled viewports, and Change Mode popover styles.
 
-Use the [two-column split layout example](./references/two-column-split.md).
+## Reusable HTML Component Templates
 
-## 2. Metric Highlight Box
+Copy and adapt these HTML component templates when authoring slide bodies under `talks/<talk-name>/slides/`:
 
-```html
-<div class="metric-box">
-  <div class="metric-value">2M</div>
-  <div class="metric-label">Token Context Window</div>
-  <div class="metric-desc">Description of impact</div>
-</div>
-```
+1. **Two-Column Split Layout**: [two-column-split.html](./assets/components/two-column-split.html) — Side-by-side `.grid-2col` comparison with `.card-cyber` and `.highlight-cyan`.
+2. **Metric Highlight Box**: [metric-box.html](./assets/components/metric-box.html) — High-impact numeric callout (`.metric-box`, `.metric-value`, `.metric-label`, `.metric-desc`).
+3. **Cyber Callout Block**: [callout.html](./assets/components/callout.html) — Emphasized conference quote or golden rule (`blockquote.callout.green`).
+4. **Mathematical Equation Block**: [math-block.html](./assets/components/math-block.html) — Centered display math block (`.math-block`).
 
-## 3. Cyber Callout Block
+## Example
 
-```html
-<blockquote class="callout green">
-  "Memorable conference quote or golden law goes here."
-</blockquote>
-```
+When creating a comparison slide, copy the structure from [two-column-split.html](./assets/components/two-column-split.html) into the slide body and pair it with a bottom quote from [callout.html](./assets/components/callout.html).
 
-## 4. Mathematical Equation Block
-
-```html
-<div class="math-block">
-  $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
-</div>
-```
-
-</workflow>
