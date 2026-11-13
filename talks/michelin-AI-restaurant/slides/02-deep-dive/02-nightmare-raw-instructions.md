@@ -15,9 +15,15 @@ tags: ["deep-dive", "ramsay-nightmare", "instructions"]
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 50px;">
-    “IT’S <span class="accent-red">RAW!</span><br>You don’t know<br>our <span class="accent-green">kitchen!</span>”
+  <div class="mz-statement" style="font-size: 44px;">
+    “IT’S <span class="accent-red">RAW!</span><br>Wrong Tech Stack!”
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>RxJS in a Signals Repo</li>
+    <li>Calls Legacy API Directly</li>
+    <li>500 Lines of Obvious Fluff</li>
+    <li class="mz-arrow">=&gt; Zero Repo Context!</li>
+  </ul>
 </div>
 
 <!-- note -->

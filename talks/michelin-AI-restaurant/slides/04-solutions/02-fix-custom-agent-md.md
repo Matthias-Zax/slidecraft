@@ -3,41 +3,58 @@ title: "The Fix: .github/agents/*.agent.md"
 subtitle: "Separate stations with explicit YAML tool boundaries and role constraints"
 layout: split-2col
 chapter: "4. Solutions: The 3-Star Brigade"
-footer: "Markdown Fix #4 • copilot-instructions.md + name.agent.md = Predictable Output • © by Matthias Zax"
+footer: "SE Fix #4 • copilot-instructions.md + name.agent.md = Predictable Output • © by Matthias Zax"
 tags: ["solutions", "md-fix", "custom-agents"]
 ---
 
 <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
   <div class="mz-layout-header">
-    Fix: <span style="color: #0070c0;">*.agent.md</span> Specialist Stations
+    Fix #4: <span style="color: #0070c0;">.github/agents/*.agent.md</span> (Role Stations)
   </div>
 
   <div class="mz-cols-2">
     <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (No Pans!)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ LEFT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Executive Planner Chef holding blueprint; stove behind him has a giant padlock (`tools: ['read', 'search']` — zero edit access!)</div>
-        <div class="ph-search">Search / Prompt: "architect chef holding blueprint clipboard in kitchen, padlock on stove burners, YAML frontmatter tools: ['read', 'search']"</div>
-      </div>
+      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (No Pans / Read-Only!)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+name: Plan Coach
+description: "Produces step-by-step spec"
+tools: ['read', 'search'] # 🔒 NO 'edit' tool!
+model: Claude Haiku 4.5
+---
+&lt;role&gt;
+You are an architecture planner.
+&lt;/role&gt;
+&lt;constraints&gt;
+- NEVER write code or modify source files.
+- Ask clarifying questions before writing
+  docs/feature-&lt;name&gt;.md.
+&lt;/constraints&gt;</code></pre>
     </div>
 
     <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">🍳 frontend-dev.agent.md (≤ 25 Lines)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ RIGHT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Precision Line Cook plating a small 25-line Angular dish with tweezers (`<constraints>`: max 3 files, diff ≤ 25 lines, run tests)</div>
-        <div class="ph-search">Search / Prompt: "Michelin line cook plating a dish with precision tweezers under heat lamp, clean station, Diff <= 25 lines"</div>
-      </div>
+      <div class="mz-col-title" style="color: #2e8540;">🍳 refactor.agent.md (Diff ≤ 25 Lines)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+name: Refactor Coach
+description: "Safe surgical refactoring"
+tools: ['read', 'edit', 'execute']
+---
+&lt;role&gt;
+You are a refactoring specialist.
+&lt;/role&gt;
+&lt;constraints&gt;
+- Keep public API surface 100% identical.
+- Maximum 3 files changed, diff &lt;= 25 lines.
+- Run `npm test` after EVERY edit.
+&lt;/constraints&gt;</code></pre>
     </div>
   </div>
 </div>
 
 <!-- note -->
-[STAGE: Walk from the left station (`plan.agent.md`) to the right station (`frontend-dev.agent.md`)]
-Here is **Markdown Fix #4**: `.github/agents/*.agent.md`!
-Look at the left station: **`plan.agent.md`**. In its YAML frontmatter, we declare `tools: ['read', 'search']`. Notice what is missing? **No `edit` tool!** The Planner Chef physically cannot touch a frying pan! Even if it wants to code, the harness locks the stove.
+[STAGE: Walk from the left code block (`plan.agent.md`) to the right code block (`refactor.agent.md`), pointing at the `tools:` line]
+Here is **Software Engineering Fix #4**: `.github/agents/*.agent.md`!
+Look at the left file: **`plan.agent.md`**. In its YAML frontmatter, we declare `tools: ['read', 'search']`. Notice what is missing? **No `edit` tool!** The Planner Chef physically cannot touch a frying pan—the harness removes file-editing capability at the protocol level!
 [STAGE: Step to the right column]
-And on the right station: **`frontend-dev.agent.md`** or **`refactor.agent.md`**. Its `<constraints>` block says: *"Never change external behavior. Max 3 files changed. Diff ≤ 25 lines. Run unit tests after every edit."*
-In greenBELT, engineers run the exact same vague prompt—*"Refactor this file to make it better"*—with `refactor.agent.md` selected. Same prompt, same model—zero Idiot Sandwiches!
+And on the right: **`refactor.agent.md`**. Its `<constraints>` lock the scope: *"Keep public API identical. Maximum 3 files changed, diff ≤ 25 lines. Run `npm test` after every edit."*
+In our greenBELT exercise, engineers run the exact same vague prompt—*"Refactor this file to make it better"*—with `refactor.agent.md` selected. Same prompt, same model—100% predictable, reviewable diffs!
 <!-- endnote -->

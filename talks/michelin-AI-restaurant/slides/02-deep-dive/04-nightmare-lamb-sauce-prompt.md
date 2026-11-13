@@ -15,9 +15,15 @@ tags: ["deep-dive", "ramsay-nightmare", "hallucination-trap"]
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 48px;">
-    “WHERE’S THE<br><span class="accent-red">LAMB SAUCE?!</span><br><span style="font-size: 34px; color: #44546a;">(‘Hey AI, fix the bug!’)</span>”
+  <div class="mz-statement" style="font-size: 42px;">
+    “WHERE’S THE<br><span class="accent-red">LAMB SAUCE?!”</span>
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>“Hey AI, fix the 500 bug!”</li>
+    <li>Zero #file References</li>
+    <li>Zero Constraints</li>
+    <li class="mz-arrow">=&gt; Hallucination Trap!</li>
+  </ul>
 </div>
 
 <!-- note -->

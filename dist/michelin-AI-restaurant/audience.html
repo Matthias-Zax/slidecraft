@@ -105,28 +105,6 @@ body {
   transform: scale(1);
 }
 
-/* Corner Tool / AI Badge Slot (top-left or top-right) */
-.slide::before {
-  content: 'MZ';
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  width: 44px;
-  height: 44px;
-  border-radius: 6px;
-  background: #fee600;
-  border: 2px solid #000000;
-  color: #000000;
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.04em;
-  z-index: 6;
-}
-
 /* === Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides === */
 .slide.layout-title,
 .slide.layout-closing,
@@ -1116,10 +1094,10 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Continuous Delivery Automation Summit • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 1 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 1 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 5.0%;" title="Progress: 5.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 18.0deg, #ffffff 0deg);" title="Slide 1 of 20"></div>
+        <div class="slide-progress-bar" style="width: 4.5%;" title="Progress: 4.5%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 16.4deg, #ffffff 0deg);" title="Slide 1 of 22"></div>
       </section>
 
       <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Hook" data-source-file="talks/michelin-AI-restaurant/slides/01-hook/02-who-am-i.md">
@@ -1155,49 +1133,125 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Who am I? • LinkedIn: matthias-zax-40520183 • X: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 2 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 2 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 10.0%;" title="Progress: 10.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 36.0deg, #ffffff 0deg);" title="Slide 2 of 20"></div>
+        <div class="slide-progress-bar" style="width: 9.1%;" title="Progress: 9.1%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 32.7deg, #ffffff 0deg);" title="Slide 2 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-3" data-index="2" data-chapter="1. Hook" data-source-file="talks/michelin-AI-restaurant/slides/01-hook/03-one-cook-chaos.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-3" data-index="2" data-chapter="1. Hook &amp; Status Quo" data-source-file="talks/michelin-AI-restaurant/slides/01-hook/03-market-reality.md">
         <header class="slide-header">
-          <div class="slide-tag">1. Hook</div>
-          <h1 class="slide-title">One Cook Chaos (+861% Churn)</h1>
-          <div class="slide-subtitle">Why one generalist AI agent turns your pipeline into Kitchen Nightmares</div>
+          <div class="slide-tag">1. Hook &amp; Status Quo</div>
+          <h1 class="slide-title">What the Market Shows Us (+861% Churn)</h1>
+          <div class="slide-subtitle">DORA 2025 &amp; Faros 2026: Individual AI speed is up, but CD delivery is choking</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 07: CASE STUDY / INCIDENT PHOTO (600×720)</span>
-  <div class="ph-title">Gordon Ramsay grabbing his head in total disbelief while a panicked robot short-order cook juggles a blowtorch and 50 burning PR diffs</div>
-  <div class="ph-search">Search / Prompt: "Gordon Ramsay grabbing his head in disbelief in a smoky chaotic kitchen while a robot cook burns spaghetti code on a stove, Kitchen Nightmares meme style, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Big laugh & instant recognition ("That was my PR review yesterday!")</div>
+  <span class="ph-badge">🖼️ LAYOUT 07: MARKET TELEMETRY + RAMSAY SHOCK (600×720)</span>
+  <div class="ph-title">Gordon Ramsay staring in disbelief at a CI/CD dashboard: Local Dev Speed +66%, but PR Review Time +199%, Lead Time +480%, and Code Churn +861%</div>
+  <div class="ph-search">Search / Prompt: "Gordon Ramsay grabbing his head in disbelief looking at a software engineering CI/CD dashboard with red alert spike +861% Code Churn and +199% PR Review Time, 600x720"</div>
+  <div class="ph-emotion">Target Emotion: Recognition & urgency — the data proves why 'more AI code' != 'faster Continuous Delivery'</div>
 </div>
 
 <div class="mz-left-stage">
   <div class="mz-mega-number" style="color: #67d0ab;">
     +861%
   </div>
-  <div class="mz-statement" style="font-size: 38px; margin-top: 10px;">
+  <div class="mz-statement" style="font-size: 34px; margin-top: 8px;">
     Code Deleted After Merge
   </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>95% Devs Use AI (DORA)</li>
     <li>+199% PR Review Time</li>
-    <li>One "God Agent"</li>
-    <li class="mz-arrow">=&gt; Kitchen on fire!</li>
+    <li>+54% More Bugs / Dev</li>
+    <li class="mz-arrow">=&gt; Speed without control!</li>
   </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Source: Faros 2026 Acceleration Whiplash &amp; DX 2025 • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 3 / 20</span>
+          <span class="footer-quote">Sources: DORA 2025 (n=4,867) • DX 2025 (400+ orgs) • Faros 2026 (22,000 devs) • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 3 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 15.0%;" title="Progress: 15.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 54.0deg, #ffffff 0deg);" title="Slide 3 of 20"></div>
+        <div class="slide-progress-bar" style="width: 13.6%;" title="Progress: 13.6%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 49.1deg, #ffffff 0deg);" title="Slide 3 of 22"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/01-harness-pyramid.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-4" data-index="3" data-chapter="1. Hook &amp; Status Quo" data-source-file="talks/michelin-AI-restaurant/slides/01-hook/04-problem-context-rot.md">
+        <header class="slide-header">
+          <div class="slide-tag">1. Hook &amp; Status Quo</div>
+          <h1 class="slide-title">Problem #1: Context Rot (The 22-Turn Ticket Rail)</h1>
+          <div class="slide-subtitle">Why quality decays after ~40% context window capacity in long chat sessions</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Problem #1: <span style="color: #cc0000;">Context Rot</span> (Kitchen ↔ LLM Window)
+  </div>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #cc0000;">🍽️ The 22-Slip Ticket Rail</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
+        <span class="ph-badge">🖼️ LEFT: KITCHEN METAPHOR (500×380)</span>
+        <div class="ph-title" style="font-size: 18px;">Gordon Ramsay yelling at an overflowing ticket rail with 22 old slips: Turn 2 (`STRICT: NO garlic!`) is buried under Turn 12 (`Table 1: Extra garlic oil!`)</div>
+        <div class="ph-search">Search / Prompt: "Gordon Ramsay yelling at an overcrowded restaurant ticket rail with 22 greasy order slips where 'EXTRA GARLIC OIL' covers 'NO GARLIC'"</div>
+      </div>
+    </div>
+
+    <div class="mz-col-card amber">
+      <div class="mz-col-title" style="color: #d97706;">💻 LLM Decay Curve (~40% Full)</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
+        <span class="ph-badge">🖼️ RIGHT: SE REALITY (500×380)</span>
+        <div class="ph-title" style="font-size: 18px;">2026 Context Rot Decay Chart: Quality drops sharply after ~40% token capacity (15–20 turns) as stack traces, failed diffs &amp; old tool outputs pollute attention</div>
+        <div class="ph-search">Search / Prompt: "clean technical chart 'Context Rot Problem 2026': reasoning accuracy curve dropping sharply after 40% context window usage due to old chat turns and stack traces"</div>
+      </div>
+    </div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">Root Cause #1: Context Rot • Quality Drops at ~40% Window Capacity (15–20 Turns) • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 4 / 22</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 18.2%;" title="Progress: 18.2%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 65.5deg, #ffffff 0deg);" title="Slide 4 of 22"></div>
+      </section>
+
+      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="1. Hook &amp; Status Quo" data-source-file="talks/michelin-AI-restaurant/slides/01-hook/05-problem-wrong-usage.md">
+        <header class="slide-header">
+          <div class="slide-tag">1. Hook &amp; Status Quo</div>
+          <h1 class="slide-title">Problem #2: Devs Use the Agent Wrong!</h1>
+          <div class="slide-subtitle">Treating a 2026 Autonomous Agent like a 2023 Chatbot (&#x27;Vibe Coding&#x27; One Cook)</div>
+        </header>
+        <div class="slide-body">
+<div class="mz-img-placeholder right-bleed">
+  <span class="ph-badge">🖼️ LAYOUT 05: WRONG AGENT USAGE (600×720)</span>
+  <div class="ph-title">Developer sitting back "Vibe Coding" with a single prompt `"build the feature"` while one unconfigured default AI cook simultaneously welds the database, paints the UI, and sets the server rack on fire</div>
+  <div class="ph-search">Search / Prompt: "split comic illustration: developer typing 'fix it' into a chat box while a single panicked robot chef tries to cook, weld a database, and deploy code at the same time in a burning kitchen, 600x720"</div>
+  <div class="ph-emotion">Target Emotion: Self-recognition laugh — we treat an autonomous agent like a magic 2023 chat box!</div>
+</div>
+
+<div class="mz-left-stage">
+  <div class="mz-statement" style="font-size: 40px;">
+    Problem #2:<br>Devs Use Agents<br><span class="accent-red">The Wrong Way!</span>
+  </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>2023 Chatbot Mindset</li>
+    <li>One "God Agent"</li>
+    <li>Vibe Coding ≠ Engineering</li>
+    <li class="mz-arrow">=&gt; Architect the System!</li>
+  </ul>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">Root Cause #2 • DORA: &#x27;AI Magnifies Strengths — and Dysfunctions&#x27; • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 5 / 22</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 22.7%;" title="Progress: 22.7%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 81.8deg, #ffffff 0deg);" title="Slide 5 of 22"></div>
+      </section>
+
+      <section class="slide layout-single mz-custom-header" id="slide-6" data-index="5" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/01-harness-pyramid.md">
         <header class="slide-header">
           <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
           <h1 class="slide-title">The Restaurant Harness Pyramid</h1>
@@ -1219,13 +1273,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Source: LangChain &amp; Martin Fowler • Harness Engineering • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 4 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 6 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 20.0%;" title="Progress: 20.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 72.0deg, #ffffff 0deg);" title="Slide 4 of 20"></div>
+        <div class="slide-progress-bar" style="width: 27.3%;" title="Progress: 27.3%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 98.2deg, #ffffff 0deg);" title="Slide 6 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/02-nightmare-raw-instructions.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/02-nightmare-raw-instructions.md">
         <header class="slide-header">
           <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
           <h1 class="slide-title">Nightmare #1: IT&#x27;S RAW!</h1>
@@ -1240,50 +1294,72 @@ pre.code-block {
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 50px;">
-    “IT’S <span class="accent-red">RAW!</span><br>You don’t know<br>our <span class="accent-green">kitchen!</span>”
+  <div class="mz-statement" style="font-size: 44px;">
+    “IT’S <span class="accent-red">RAW!</span><br>Wrong Tech Stack!”
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>RxJS in a Signals Repo</li>
+    <li>Calls Legacy API Directly</li>
+    <li>500 Lines of Obvious Fluff</li>
+    <li class="mz-arrow">=&gt; Zero Repo Context!</li>
+  </ul>
 </div>
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Kitchen Nightmare #1 • Zero Repo Context or 500 Lines of Fluff • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 5 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 7 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 25.0%;" title="Progress: 25.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 90.0deg, #ffffff 0deg);" title="Slide 5 of 20"></div>
+        <div class="slide-progress-bar" style="width: 31.8%;" title="Progress: 31.8%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 114.5deg, #ffffff 0deg);" title="Slide 7 of 22"></div>
       </section>
 
-      <section class="slide layout-math-focus mz-custom-header" id="slide-6" data-index="5" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/03-fix-copilot-instructions-md.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/03-fix-copilot-instructions-md.md">
         <header class="slide-header">
           <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
           <h1 class="slide-title">The Fix: .github/copilot-instructions.md</h1>
-          <div class="slide-subtitle">Don&#x27;t tell a pizza chef that pizza has dough — document only what is unique</div>
+          <div class="slide-subtitle">Don&#x27;t tell a pizza chef that pizza has dough — document only what is unique to your repo</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 13: DARK MOODY BACKDROP IMAGE (1280×720)</span>
-  <div class="ph-title">Dark wood-fired brick pizza oven with glowing embers and a crisp `.github/copilot-instructions.md` plaque mounted on the brick wall</div>
-  <div class="ph-search">Search / Prompt: "dark moody close-up of a traditional wood-fired brick pizza oven with glowing orange embers, high contrast dark background for text overlay, 1280x720"</div>
-</div>
-
-<div class="mz-center-stage" style="margin-top: 105px;">
-  <div class="mz-prompt-card" style="background: rgba(0, 0, 0, 0.88); border: 2px solid #67d0ab;">
-    “Don’t tell a pizza chef<br>that pizza has dough.”
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Fix #1: <span style="color: #0070c0;">.github/copilot-instructions.md</span>
   </div>
-  <div style="font-family: var(--font-display); font-size: 40px; font-weight: 700; color: #ffff00; margin-top: 24px;">
-    =&gt; Fix: .github/copilot-instructions.md (Oven #3 is broken!)
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #cc0000;">❌ “Pizza Has Dough” (Wasted Tokens)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
+- Use TypeScript and write clean code.
+- Use async/await for promises.
+- Follow REST API conventions.
+- Use camelCase for variables.
+- Write unit tests for your code.
+
+# ❌ Model already knows this!
+# Wastes tokens on EVERY turn!</code></pre>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">✅ “Oven #3 is Broken” (High-Value SE Rules)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
+- Stack: Angular 21 + Spring Boot 3.4.
+- State: Use Angular Signals ONLY (never RxJS BehaviorSubject).
+- UI: Use GDS Freya components only.
+- Auth: Route via Legacy Auth Gateway.
+- ⚠️ NEVER call /api/payments-v1 directly (Oven #3 is deprecated!).</code></pre>
+    </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Markdown Fix #1 • .github/copilot-instructions.md &amp; *.instructions.md • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 6 / 20</span>
+          <span class="footer-quote">SE Fix #1 • .github/copilot-instructions.md &amp; .github/instructions/*.instructions.md • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 8 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 30.0%;" title="Progress: 30.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 108.0deg, #ffffff 0deg);" title="Slide 6 of 20"></div>
+        <div class="slide-progress-bar" style="width: 36.4%;" title="Progress: 36.4%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 130.9deg, #ffffff 0deg);" title="Slide 8 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/04-nightmare-lamb-sauce-prompt.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-9" data-index="8" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/04-nightmare-lamb-sauce-prompt.md">
         <header class="slide-header">
           <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
           <h1 class="slide-title">Nightmare #2: WHERE&#x27;S THE LAMB SAUCE?!</h1>
@@ -1298,127 +1374,168 @@ pre.code-block {
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 48px;">
-    “WHERE’S THE<br><span class="accent-red">LAMB SAUCE?!</span><br><span style="font-size: 34px; color: #44546a;">(‘Hey AI, fix the bug!’)</span>”
+  <div class="mz-statement" style="font-size: 42px;">
+    “WHERE’S THE<br><span class="accent-red">LAMB SAUCE?!”</span>
   </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">Kitchen Nightmare #2 • &#x27;Hey John, fix our current incident?!&#x27; • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 7 / 20</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 35.0%;" title="Progress: 35.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 126.0deg, #ffffff 0deg);" title="Slide 7 of 20"></div>
-      </section>
-
-      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/05-fix-reusable-prompt-md.md">
-        <header class="slide-header">
-          <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
-          <h1 class="slide-title">The Fix: .github/prompts/*.prompt.md</h1>
-          <div class="slide-subtitle">Standardized Waiter Order Tickets at the top of the Harness Pyramid</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600×720)</span>
-  <div class="ph-title">Waiter's structured Order Ticket (Table #7, Pizza Margherita, NO GARLIC) transforming into `.github/prompts/incident-triage.prompt.md` with `${input:service}`</div>
-  <div class="ph-search">Search / Prompt: "clean Michelin restaurant order ticket pinned next to a glowing VS Code file .github/prompts/incident-triage.prompt.md showing WHAT, WHY, HOW, CONSTRAINTS, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Practical relief — turning recurring tasks into version-controlled Order Tickets</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 38px;">
-    Fix: <span style="color: #0070c0;">*.prompt.md</span><br>Order Ticket
-  </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>WHAT &amp; WHY</li>
-    <li>HOW &amp; #file</li>
-    <li>CONSTRAINTS</li>
-    <li class="mz-arrow">=&gt; Typed twice? .prompt.md!</li>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>“Hey AI, fix the 500 bug!”</li>
+    <li>Zero #file References</li>
+    <li>Zero Constraints</li>
+    <li class="mz-arrow">=&gt; Hallucination Trap!</li>
   </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Markdown Fix #2 • .github/prompts/incident-triage.prompt.md • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 8 / 20</span>
+          <span class="footer-quote">Kitchen Nightmare #2 • &#x27;Hey John, fix our current incident?!&#x27; • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 9 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 40.0%;" title="Progress: 40.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 144.0deg, #ffffff 0deg);" title="Slide 8 of 20"></div>
+        <div class="slide-progress-bar" style="width: 40.9%;" title="Progress: 40.9%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 147.3deg, #ffffff 0deg);" title="Slide 9 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-9" data-index="8" data-chapter="3. Analysis: Context Rot &amp; Handovers" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/01-nightmare-filthy-rail-rot.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-10" data-index="9" data-chapter="2. Deep Dive: Context &amp; Prompts" data-source-file="talks/michelin-AI-restaurant/slides/02-deep-dive/05-fix-reusable-prompt-md.md">
         <header class="slide-header">
-          <div class="slide-tag">3. Analysis: Context Rot &amp; Handovers</div>
-          <h1 class="slide-title">Nightmare #3: Clean Your Ticket Rail!</h1>
-          <div class="slide-subtitle">Context Rot: Why 22 turns of chat history poison Table 4&#x27;s garlic allergy</div>
+          <div class="slide-tag">2. Deep Dive: Context &amp; Prompts</div>
+          <h1 class="slide-title">The Fix: .github/prompts/*.prompt.md</h1>
+          <div class="slide-subtitle">Version-controlled Order Tickets with WHAT, WHY, HOW (#file) &amp; CONSTRAINTS</div>
         </header>
         <div class="slide-body">
 <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
   <div class="mz-layout-header">
-    “Look at this <span style="color: #cc0000;">filthy ticket rail!</span>” (Context Rot)
+    Fix #2: <span style="color: #0070c0;">.github/prompts/incident-triage.prompt.md</span>
   </div>
 
   <div class="mz-cols-2">
-    <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">✅ 3 Clean Slips (95% Focus)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ LEFT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Clean rail with 3 crisp slips: [1] Table 4: Pizza Margherita, [2] STRICT: Gluten-free, NO garlic!, [3] Slice on wood board</div>
-        <div class="ph-search">Search / Prompt: "clean stainless steel kitchen ticket rail holding 3 neat yellow sticky notes, 'NO GARLIC!' highlighted in bold red"</div>
-      </div>
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #0070c0;">🍽️ The Waiter’s Order Ticket</div>
+      <ul class="mz-keyword-list" style="margin-top: 14px; gap: 14px;">
+        <li style="font-size: 26px;"><strong>WHAT:</strong> Target component</li>
+        <li style="font-size: 26px;"><strong>WHY:</strong> Business goal / symptom</li>
+        <li style="font-size: 26px;"><strong>HOW:</strong> Pattern in <code>#file</code></li>
+        <li style="font-size: 26px;"><strong>CONSTRAINTS:</strong> No API break!</li>
+        <li class="mz-arrow" style="font-size: 26px;">=&gt; Typed twice? .prompt.md!</li>
+      </ul>
     </div>
 
-    <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #cc0000;">❌ 22 Old Slips (Ramsay Furious!)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ RIGHT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Gordon Ramsay ripping 22 old grease-stained tickets off an overcrowded board where Turn 12 ('Extra garlic oil!') buried Turn 2 ('NO garlic!')</div>
-        <div class="ph-search">Search / Prompt: "Gordon Ramsay angrily pointing at an overflowing restaurant ticket rail stuffed with 22 old order slips where 'EXTRA GARLIC OIL' covers 'NO GARLIC'"</div>
-      </div>
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">💻 Reusable Prompt File in Git</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+mode: agent
+description: "Triage production 500 incident"
+---
+&lt;input&gt;
+Service: ${input:service:Phoenix-Order-Service}
+Symptom: ${input:symptom:HTTP 500 on Guest Checkout}
+&lt;/input&gt;
+&lt;task&gt;
+WHAT/WHY: Triage ${input:service} errors.
+HOW: Compare last merge with #file:order.service.ts
+&lt;/task&gt;
+&lt;constraints&gt;
+- Never change public REST API contracts.
+- No fix without a reproducing JUnit test.
+&lt;/constraints&gt;</code></pre>
     </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Kitchen Nightmare #3 • Context Decay Starts at ~40% Window Capacity • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 9 / 20</span>
+          <span class="footer-quote">SE Fix #2 • .github/prompts/incident-triage.prompt.md • Typed Twice? Make It a Prompt File! • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 10 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 45.0%;" title="Progress: 45.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 162.0deg, #ffffff 0deg);" title="Slide 9 of 20"></div>
+        <div class="slide-progress-bar" style="width: 45.5%;" title="Progress: 45.5%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 163.6deg, #ffffff 0deg);" title="Slide 10 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-10" data-index="9" data-chapter="3. Analysis: Context Rot &amp; Handovers" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/02-fix-handover-feature-md.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-11" data-index="10" data-chapter="3. Analysis: Handovers &amp; Brigade" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/01-nightmare-filthy-rail-handover.md">
         <header class="slide-header">
-          <div class="slide-tag">3. Analysis: Context Rot &amp; Handovers</div>
-          <h1 class="slide-title">The Fix: docs/feature-&lt;name&gt;.md</h1>
-          <div class="slide-subtitle">Window 2 has ZERO memory of Window 1 — the Markdown file IS the bridge</div>
+          <div class="slide-tag">3. Analysis: Handovers &amp; Brigade</div>
+          <h1 class="slide-title">Nightmare #3: Clean Your Ticket Rail!</h1>
+          <div class="slide-subtitle">Planning &amp; coding in one 25-turn chat session until the agent breaks passing tests</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 05: RIGHT-BLEED PICTURE (600×720)</span>
-  <div class="ph-title">Planner Chef in Window 1 sliding a single gleaming `docs/feature-dashboard.md` checklist (`[x]` milestones) across a spotless pass to Implementer Chef in Window 2</div>
-  <div class="ph-search">Search / Prompt: "two chefs at a spotless Michelin kitchen pass handing over a glowing clipboard labeled docs/feature-dashboard.md with [x] checkboxes, old tickets swept into trash bin, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Clarity & discipline — review checkmarks, not 5,000-line transcripts!</div>
+  <span class="ph-badge">🖼️ LAYOUT 05: GORDON RAMSAY NIGHTMARE #3 (600×720)</span>
+  <div class="ph-title">Gordon Ramsay ripping 22 old grease-stained tickets off an overcrowded rail while a confused robot cook puts garlic oil onto a gluten-free allergy pizza</div>
+  <div class="ph-search">Search / Prompt: "Gordon Ramsay ripping 22 old order tickets off a restaurant rail yelling 'CLEAN YOUR TICKET RAIL!' at a confused robot cook, meme style, 600x720"</div>
+  <div class="ph-emotion">Target Emotion: Laugh & recognition — the 25-message debugging spiral where the agent breaks what worked 10 minutes ago!</div>
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 46px;">
-    Window 2 has<br><span class="accent-green">ZERO memory</span>.<br>Fix: <span style="color: #0070c0;">feature.md</span>!
+  <div class="mz-statement" style="font-size: 42px;">
+    “Clean your<br><span class="accent-red">filthy ticket rail!”</span>
+  </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>25-Turn Debugging Spiral</li>
+    <li>Planning + Coding Mixed</li>
+    <li>Auto /compact Loses Detail</li>
+    <li class="mz-arrow">=&gt; Sweep the Board (Ctrl+L)!</li>
+  </ul>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">Kitchen Nightmare #3 • Mixing Planning &amp; Implementation in One Polluted Chat • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 11 / 22</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 50.0%;" title="Progress: 50.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 11 of 22"></div>
+      </section>
+
+      <section class="slide layout-split-2col mz-custom-header" id="slide-12" data-index="11" data-chapter="3. Analysis: Handovers &amp; Brigade" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/02-fix-handover-feature-md.md">
+        <header class="slide-header">
+          <div class="slide-tag">3. Analysis: Handovers &amp; Brigade</div>
+          <h1 class="slide-title">The Fix: docs/feature-&lt;name&gt;.md</h1>
+          <div class="slide-subtitle">Window 2 has ZERO memory of Window 1 — the Markdown file IS the contract</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Fix #3: <span style="color: #0070c0;">docs/feature-dashboard.md</span> (2-Window Handover)
+  </div>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #0070c0;">🔄 Window 1 (Plan) → Ctrl+L → Window 2 (Code)</div>
+      <ul class="mz-keyword-list" style="margin-top: 14px; gap: 14px;">
+        <li style="font-size: 25px;"><strong>Window 1:</strong> Plan only → writes <code>.md</code></li>
+        <li style="font-size: 25px;"><strong>Ctrl+L:</strong> Wipe chat history (0 memory!)</li>
+        <li style="font-size: 25px;"><strong>Window 2:</strong> Reads <code>#file:feature.md</code></li>
+        <li style="font-size: 25px;"><strong>Subagents:</strong> Stateless 45s child loop</li>
+        <li class="mz-arrow" style="font-size: 25px;">=&gt; Review [x] diffs, not chats!</li>
+      </ul>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">💻 docs/feature-dashboard.md</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code># Feature: Transactions Dashboard
+## Goal: Filterable FX table (Signals)
+## Constraints: Mock data, NO backend API edit
+
+## Phase I — Foundation (DONE)
+- [x] Transaction model &amp; seed data
+- [x] Signal store + Jest unit tests green
+
+## Phase II — UI Table (&lt;- ACTIVE)
+- [x] Standalone table + pagination
+- [ ] Account filter dropdown
+- [ ] Empty state component</code></pre>
+    </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Markdown Fix #3 • Two-Window Handover &amp; Subagents • docs/feature-dashboard.md • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 10 / 20</span>
+          <span class="footer-quote">SE Fix #3 • Two-Window Handover Pattern • The File is the Source of Truth • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 12 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 50.0%;" title="Progress: 50.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 10 of 20"></div>
+        <div class="slide-progress-bar" style="width: 54.5%;" title="Progress: 54.5%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 196.4deg, #ffffff 0deg);" title="Slide 12 of 22"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-11" data-index="10" data-chapter="3. Analysis: Context Rot &amp; Handovers" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/03-four-fists-brigade.md">
+      <section class="slide layout-single mz-custom-header" id="slide-13" data-index="12" data-chapter="3. Analysis: Handovers &amp; Brigade" data-source-file="talks/michelin-AI-restaurant/slides/03-analysis/03-four-fists-brigade.md">
         <header class="slide-header">
-          <div class="slide-tag">3. Analysis: Context Rot &amp; Handovers</div>
+          <div class="slide-tag">3. Analysis: Handovers &amp; Brigade</div>
           <h1 class="slide-title">How Do We Equip a 3-Star Kitchen?</h1>
-          <div class="slide-subtitle">Four Fists of the Outer Harness Brigade</div>
+          <div class="slide-subtitle">Four Fists of the Outer Harness Brigade in .github/</div>
         </header>
         <div class="slide-body">
 <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
@@ -1440,7 +1557,7 @@ pre.code-block {
       <div class="mz-col-title" style="font-size: 26px;">🤛 SKILL.md</div>
       <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
         <span class="ph-badge">🖼️ STATION 2</span>
-        <div class="ph-title" style="font-size: 15px;">HOW to slice (3mm technique + examples)</div>
+        <div class="ph-title" style="font-size: 15px;">HOW to code (Playbook + examples/)</div>
         <div class="ph-search">Prompt: "chef knife slicing tomato to exact 3mm with ruler"</div>
       </div>
     </div>
@@ -1449,7 +1566,7 @@ pre.code-block {
       <div class="mz-col-title" style="font-size: 26px;">🤛 mcp.json</div>
       <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
         <span class="ph-badge">🖼️ STATION 3</span>
-        <div class="ph-title" style="font-size: 15px;">LIVE Market (USB-C to fresh docs &amp; DB)</div>
+        <div class="ph-title" style="font-size: 15px;">LIVE Market (Context7, GitHub, DB)</div>
         <div class="ph-search">Prompt: "glowing USB-C cable plugged into fresh vegetable crate"</div>
       </div>
     </div>
@@ -1467,13 +1584,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">The Outer Harness Brigade • .agent.md, SKILL.md, mcp.json &amp; hooks.json • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 11 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 13 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 55.0%;" title="Progress: 55.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 198.0deg, #ffffff 0deg);" title="Slide 11 of 20"></div>
+        <div class="slide-progress-bar" style="width: 59.1%;" title="Progress: 59.1%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 212.7deg, #ffffff 0deg);" title="Slide 13 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-12" data-index="11" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/01-nightmare-idiot-sandwich-agent.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-14" data-index="13" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/01-nightmare-idiot-sandwich-agent.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
           <h1 class="slide-title">Nightmare #4: An Idiot Sandwich God-Agent!</h1>
@@ -1488,20 +1605,26 @@ pre.code-block {
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 46px;">
+  <div class="mz-statement" style="font-size: 42px;">
     “WHAT ARE YOU?!”<br><span class="accent-red">“An Idiot Sandwich</span><br>God-Agent!”
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>All Tools Enabled (`edit`, `bash`)</li>
+    <li>Edits 42 Files Unasked</li>
+    <li>Adds Random npm Packages</li>
+    <li class="mz-arrow">=&gt; Zero Scope Control!</li>
+  </ul>
 </div>
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Kitchen Nightmare #4 • The Default Generalist Agent Problem • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 12 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 14 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 60.0%;" title="Progress: 60.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 216.0deg, #ffffff 0deg);" title="Slide 12 of 20"></div>
+        <div class="slide-progress-bar" style="width: 63.6%;" title="Progress: 63.6%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 229.1deg, #ffffff 0deg);" title="Slide 14 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-13" data-index="12" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/02-fix-custom-agent-md.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-15" data-index="14" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/02-fix-custom-agent-md.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
           <h1 class="slide-title">The Fix: .github/agents/*.agent.md</h1>
@@ -1510,43 +1633,60 @@ pre.code-block {
         <div class="slide-body">
 <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
   <div class="mz-layout-header">
-    Fix: <span style="color: #0070c0;">*.agent.md</span> Specialist Stations
+    Fix #4: <span style="color: #0070c0;">.github/agents/*.agent.md</span> (Role Stations)
   </div>
 
   <div class="mz-cols-2">
     <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (No Pans!)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ LEFT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Executive Planner Chef holding blueprint; stove behind him has a giant padlock (`tools: ['read', 'search']` — zero edit access!)</div>
-        <div class="ph-search">Search / Prompt: "architect chef holding blueprint clipboard in kitchen, padlock on stove burners, YAML frontmatter tools: ['read', 'search']"</div>
-      </div>
+      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (No Pans / Read-Only!)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+name: Plan Coach
+description: "Produces step-by-step spec"
+tools: ['read', 'search'] # 🔒 NO 'edit' tool!
+model: Claude Haiku 4.5
+---
+&lt;role&gt;
+You are an architecture planner.
+&lt;/role&gt;
+&lt;constraints&gt;
+- NEVER write code or modify source files.
+- Ask clarifying questions before writing
+  docs/feature-&lt;name&gt;.md.
+&lt;/constraints&gt;</code></pre>
     </div>
 
     <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">🍳 frontend-dev.agent.md (≤ 25 Lines)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ RIGHT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Precision Line Cook plating a small 25-line Angular dish with tweezers (`<constraints>`: max 3 files, diff ≤ 25 lines, run tests)</div>
-        <div class="ph-search">Search / Prompt: "Michelin line cook plating a dish with precision tweezers under heat lamp, clean station, Diff <= 25 lines"</div>
-      </div>
+      <div class="mz-col-title" style="color: #2e8540;">🍳 refactor.agent.md (Diff ≤ 25 Lines)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+name: Refactor Coach
+description: "Safe surgical refactoring"
+tools: ['read', 'edit', 'execute']
+---
+&lt;role&gt;
+You are a refactoring specialist.
+&lt;/role&gt;
+&lt;constraints&gt;
+- Keep public API surface 100% identical.
+- Maximum 3 files changed, diff &lt;= 25 lines.
+- Run `npm test` after EVERY edit.
+&lt;/constraints&gt;</code></pre>
     </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Markdown Fix #4 • copilot-instructions.md + name.agent.md = Predictable Output • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 13 / 20</span>
+          <span class="footer-quote">SE Fix #4 • copilot-instructions.md + name.agent.md = Predictable Output • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 15 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 65.0%;" title="Progress: 65.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 234.0deg, #ffffff 0deg);" title="Slide 13 of 20"></div>
+        <div class="slide-progress-bar" style="width: 68.2%;" title="Progress: 68.2%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 245.5deg, #ffffff 0deg);" title="Slide 15 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-14" data-index="13" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/03-nightmare-improvised-chopping.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-16" data-index="15" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/03-nightmare-improvised-chopping.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
           <h1 class="slide-title">Nightmare #5: Look at Those Tomatoes!</h1>
-          <div class="slide-subtitle">Without a technique playbook, every chef improvises the HOW and hallucinates data</div>
+          <div class="slide-subtitle">Without a domain playbook, 5 devs get 5 different validator patterns &amp; fake ISO codes</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
@@ -1557,99 +1697,135 @@ pre.code-block {
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 46px;">
-    “Look at those<br><span class="accent-red">tomatoes!</span><br>Stop <span class="accent-green">improvising!</span>”
+  <div class="mz-statement" style="font-size: 42px;">
+    “Look at those<br><span class="accent-red">tomatoes!</span><br>Stop <span class="accent-green">improvising!”</span>
   </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">Kitchen Nightmare #5 • Improvised Patterns &amp; Hallucinated Currency Codes • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 14 / 20</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 70.0%;" title="Progress: 70.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 252.0deg, #ffffff 0deg);" title="Slide 14 of 20"></div>
-      </section>
-
-      <section class="slide layout-split-2col mz-custom-header" id="slide-15" data-index="14" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/04-fix-skill-md.md">
-        <header class="slide-header">
-          <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
-          <h1 class="slide-title">The Fix: .github/skills/&lt;name&gt;/SKILL.md</h1>
-          <div class="slide-subtitle">A Skill is a culinary technique — rules, code examples, and reference data loaded on demand</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600×720)</span>
-  <div class="ph-title">Precision chef slicing tomatoes to exact 3mm next to `SKILL.md` (250°C oven rules), `examples/currency-validator.ts` (plating photo), and `references/iso-4217-codes.json`</div>
-  <div class="ph-search">Search / Prompt: "close-up of Michelin chef slicing tomatoes to exact 3mm precision next to a laminated reference plating photo labeled examples/ and a data binder labeled references/iso-4217-codes.json, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Craftsmanship & deterministic output</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 38px;">
-    Fix: <span class="accent-green">SKILL.md</span><br>Technique Playbook
-  </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>SKILL.md (250°C Oven)</li>
-    <li>examples/ (Plating Photo)</li>
-    <li>references/ (3mm ISO Data)</li>
-    <li class="mz-arrow">=&gt; Zero improvisation!</li>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>5 Devs → 5 Different Patterns</li>
+    <li>Regex vs Class vs Library</li>
+    <li>Hallucinated ISO Codes</li>
+    <li class="mz-arrow">=&gt; Missing Technique!</li>
   </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Markdown Fix #5 • .github/skills/financial-validation/SKILL.md • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 15 / 20</span>
+          <span class="footer-quote">Kitchen Nightmare #5 • Improvised Code Patterns &amp; Hallucinated Domain Data • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 16 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 75.0%;" title="Progress: 75.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 270.0deg, #ffffff 0deg);" title="Slide 15 of 20"></div>
+        <div class="slide-progress-bar" style="width: 72.7%;" title="Progress: 72.7%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 261.8deg, #ffffff 0deg);" title="Slide 16 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-16" data-index="15" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/05-nightmare-frozen-canned-mcp.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-17" data-index="16" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/04-fix-skill-md.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
-          <h1 class="slide-title">Nightmare #6: IT&#x27;S FROZEN FROM 2024!</h1>
-          <div class="slide-subtitle">Stop cooking with stale training data — wire live suppliers via .vscode/mcp.json</div>
+          <h1 class="slide-title">The Fix: .github/skills/&lt;name&gt;/SKILL.md</h1>
+          <div class="slide-subtitle">A Skill is a technique — rules, golden code examples, and reference data loaded on demand</div>
         </header>
         <div class="slide-body">
 <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
   <div class="mz-layout-header">
-    “It’s <span style="color: #cc0000;">FROZEN from 2024!</span>” → Fix: <span style="color: #0070c0;">mcp.json</span>
+    Fix #5: <span style="color: #2e8540;">.github/skills/financial-validation/</span>
   </div>
 
   <div class="mz-cols-2">
     <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #cc0000;">❌ 2024 Canned Training Data</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ LEFT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Gordon Ramsay disgusted in the pantry holding up a dusty, expired 2024 tin can labeled `Deprecated Angular API`</div>
+      <div class="mz-col-title" style="color: #0070c0;">🔪 Technique Folder (Loaded on Demand)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.5; margin-top: 8px;"><code>.github/skills/financial-validation/
+├── SKILL.md            # 🔥 250°C Oven Rules
+├── examples/           # 📸 Plating Photo
+│   ├── currency-validator.ts
+│   └── iban-validator.ts
+└── references/         # 📏 3mm Tomato Data
+    └── iso-4217-codes.json
+
+# Progressive Disclosure:
+# 1. Collect (name + description only)
+# 2. Reason  (loads SKILL.md when matched!)
+# 3. Act     (mirrors examples/ + references/)</code></pre>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">💻 examples/ + references/ = Deterministic</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.5; margin-top: 8px;"><code>// examples/currency-validator.ts
+export function isValidCurrency(code: string): boolean {
+  const n = code.trim().toUpperCase();
+  return ISO_CODES.has(n);
+}
+
+// references/iso-4217-codes.json
+["AED", "AFN", "ALL", "AMD", "ANG",
+ "EUR", "GBP", "CHF", "USD", ...]
+// ✅ Agent mirrors exact function signature
+// ✅ Zero hallucinated currency codes!</code></pre>
+    </div>
+  </div>
+</div>
+        </div>
+        <footer class="slide-footer">
+          <span class="footer-quote">SE Fix #5 • .github/skills/financial-validation/ • Show, Don&#x27;t Just Tell! • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 17 / 22</span>
+        </footer>
+        <div class="slide-progress-bar" style="width: 77.3%;" title="Progress: 77.3%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 278.2deg, #ffffff 0deg);" title="Slide 17 of 22"></div>
+      </section>
+
+      <section class="slide layout-split-2col mz-custom-header" id="slide-18" data-index="17" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/05-nightmare-frozen-canned-mcp.md">
+        <header class="slide-header">
+          <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
+          <h1 class="slide-title">Nightmare #6: IT&#x27;S FROZEN FROM 2024! → Fix: mcp.json</h1>
+          <div class="slide-subtitle">Stop cooking with stale training weights — wire live docs &amp; DB schemas via MCP</div>
+        </header>
+        <div class="slide-body">
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    “It’s <span style="color: #cc0000;">FROZEN from 2024!</span>” → Fix #6: <span style="color: #0070c0;">.vscode/mcp.json</span>
+  </div>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #cc0000;">❌ Training Cutoff = Hallucinated APIs</div>
+      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
+        <span class="ph-badge">🖼️ RAMSAY NIGHTMARE #6 (500×360)</span>
+        <div class="ph-title" style="font-size: 17px;">Gordon Ramsay disgusted in the pantry holding a rusty 2024 tin can labeled `Deprecated @angular/cdk API` while the build fails</div>
         <div class="ph-search">Search / Prompt: "Gordon Ramsay looking disgusted holding a rusty 2024 tin can in a restaurant pantry yelling 'IT IS FROZEN AND EXPIRED!'"</div>
       </div>
     </div>
 
     <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">✅ .vscode/mcp.json (Live Market)</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">🖼️ RIGHT COLUMN IMAGE (500×380)</span>
-        <div class="ph-title" style="font-size: 18px;">Robot chef plugging a glowing USB-C cable (`MCP`) into fresh farmer's market crates labeled `Context7 Docs`, `GitHub PRs`, and `PostgreSQL`</div>
-        <div class="ph-search">Search / Prompt: "chef plugging glowing USB-C cable into fresh market crates labeled Context7, GitHub, and PostgreSQL, .vscode/mcp.json"</div>
-      </div>
+      <div class="mz-col-title" style="color: #2e8540;">✅ .vscode/mcp.json (Live Market Suppliers)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.48; margin-top: 8px;"><code>// .vscode/mcp.json — USB-C for AI Agents
+{
+  "servers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "github": {
+      "type": "stdio",
+      "command": "docker",
+      "args": ["run", "-i", "ghcr.io/github/github-mcp-server"]
+    }
+  }
+}</code></pre>
     </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Kitchen Nightmare #6 &amp; Fix • .vscode/mcp.json (USB-C for Live Context7, GitHub &amp; DBs) • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 16 / 20</span>
+          <span class="footer-quote">SE Fix #6 • .vscode/mcp.json (USB-C for Context7, GitHub &amp; PostgreSQL) • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 18 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 80.0%;" title="Progress: 80.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 288.0deg, #ffffff 0deg);" title="Slide 16 of 20"></div>
+        <div class="slide-progress-bar" style="width: 81.8%;" title="Progress: 81.8%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 294.5deg, #ffffff 0deg);" title="Slide 18 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-17" data-index="16" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/06-nightmare-shut-it-down-hooks.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-19" data-index="18" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/06-nightmare-shut-it-down-hooks.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
           <h1 class="slide-title">Nightmare #7: SHUT IT DOWN!</h1>
-          <div class="slide-subtitle">When an eager agent runs DROP TABLE or git push --force in your kitchen</div>
+          <div class="slide-subtitle">When an eager agent runs DROP TABLE or git push --force in your pipeline</div>
         </header>
         <div class="slide-body">
 <div class="mz-img-placeholder right-bleed">
@@ -1660,90 +1836,136 @@ pre.code-block {
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 50px;">
-    “You’re burning<br>the DB!<br><span class="accent-red">SHUT IT DOWN!</span>”
+  <div class="mz-statement" style="font-size: 44px;">
+    “You’re burning<br>the DB!<br><span class="accent-red">SHUT IT DOWN!”</span>
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>`DROP TABLE transactions;`</li>
+    <li>`git push --force`</li>
+    <li>Leaked API Keys in Commit</li>
+    <li class="mz-arrow">=&gt; Prompts ≠ Guardrails!</li>
+  </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Kitchen Nightmare #7 • Probabilistic Prompts Cannot Guarantee Safety • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 17 / 20</span>
+          <span class="footer-quote">Kitchen Nightmare #7 • Probabilistic Prompts Cannot Guarantee Deterministic Safety • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 19 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 85.0%;" title="Progress: 85.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 306.0deg, #ffffff 0deg);" title="Slide 17 of 20"></div>
+        <div class="slide-progress-bar" style="width: 86.4%;" title="Progress: 86.4%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 310.9deg, #ffffff 0deg);" title="Slide 19 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-18" data-index="17" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/07-fix-hooks-json.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-20" data-index="19" data-chapter="4. Solutions: The 3-Star Brigade" data-source-file="talks/michelin-AI-restaurant/slides/04-solutions/07-fix-hooks-json.md">
         <header class="slide-header">
           <div class="slide-tag">4. Solutions: The 3-Star Brigade</div>
           <h1 class="slide-title">The Fix: Exit Code 2 (.github/hooks/hooks.json)</h1>
-          <div class="slide-subtitle">Deterministic PreToolUse &amp; Stop lifecycle hooks that block danger before it runs</div>
+          <div class="slide-subtitle">Deterministic PreToolUse &amp; Stop lifecycle hooks that block destructive commands</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 07: CASE STUDY / INCIDENT PHOTO (600×720)</span>
-  <div class="ph-title">Automatic steel safety cage slamming shut over the `DROP TABLE` fryer button (`PreToolUse: check-sql.sh -> exit 2`) while Gordon Ramsay nods in approval</div>
-  <div class="ph-search">Search / Prompt: "robot chef hand blocked from pressing red 'DROP TABLE' button by a glowing steel safety shield labeled '.github/hooks/hooks.json EXIT CODE 2', Gordon Ramsay nodding with thumbs up, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Relief & engineering confidence — deterministic guardrails around probabilistic agents</div>
-</div>
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Fix #7: <span style="color: #0070c0;">.github/hooks/hooks.json</span> (<span style="color: #cc0000;">Exit Code 2</span>)
+  </div>
 
-<div class="mz-left-stage">
-  <div class="mz-mega-number" style="color: #67d0ab;">
-    Exit Code 2
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #0070c0;">⚙️ .github/hooks/sql-guard/hooks.json</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.5; margin-top: 8px;"><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "./check-sql.sh"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./scan-secrets.sh"
+      }
+    ]
+  }
+}</code></pre>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">🛡️ check-sql.sh (Deterministic Fryer Lock)</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.5; margin-top: 8px;"><code>#!/bin/bash
+# Receives tool call JSON via stdin BEFORE execution
+INPUT=$(cat)
+
+if echo "$INPUT" | grep -Eiq "DROP|TRUNCATE|push --force"; then
+  echo "🚨 BLOCK: Destructive command rejected!" &gt;&amp;2
+  exit 2   # 🔒 Exit 2 = Harness BLOCKS tool call!
+fi
+
+exit 0     # ✅ Exit 0 = Allow execution</code></pre>
+    </div>
   </div>
-  <div class="mz-statement" style="font-size: 38px; margin-top: 10px;">
-    .github/hooks/hooks.json
-  </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>PreToolUse &amp; Stop</li>
-    <li>Blocks DROP TABLE</li>
-    <li class="mz-arrow">=&gt; Fryer alarm never sleeps!</li>
-  </ul>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Fix #7 • .github/hooks/hooks.json • Exit 0 = Allow • Exit 2 = Block • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 18 / 20</span>
+          <span class="footer-quote">SE Fix #7 • .github/hooks/hooks.json • Exit 0 = Allow • Exit 2 = Block • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 20 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 90.0%;" title="Progress: 90.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 324.0deg, #ffffff 0deg);" title="Slide 18 of 20"></div>
+        <div class="slide-progress-bar" style="width: 90.9%;" title="Progress: 90.9%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 327.3deg, #ffffff 0deg);" title="Slide 20 of 22"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-19" data-index="18" data-chapter="5. Takeaways &amp; Closing" data-source-file="talks/michelin-AI-restaurant/slides/05-takeaways/01-spec-driven-menu.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-21" data-index="20" data-chapter="5. Takeaways &amp; Closing" data-source-file="talks/michelin-AI-restaurant/slides/05-takeaways/01-spec-driven-menu.md">
         <header class="slide-header">
           <div class="slide-tag">5. Takeaways &amp; Closing</div>
-          <h1 class="slide-title">The 3-Star Markdown Menu (Spec.md)</h1>
-          <div class="slide-subtitle">Every Kitchen Nightmare solved by a file — and Spec-Driven Development</div>
+          <h1 class="slide-title">The 3-Star .github/ Menu &amp; Spec-Driven Dev</h1>
+          <div class="slide-subtitle">Every Kitchen Nightmare solved by a file — and Spec.md as the source of truth</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600×720)</span>
-  <div class="ph-title">Calm, smiling Gordon Ramsay awarding 3 Golden Michelin Stars to a spotless kitchen pass displaying `copilot-instructions.md`, `.prompt.md`, `feature.md`, `.agent.md`, `SKILL.md`, `mcp.json`, `hooks.json`, and `Spec.md`</div>
-  <div class="ph-search">Search / Prompt: "smiling Chef Gordon Ramsay awarding 3 gold Michelin stars in a gleaming high-tech kitchen pass holding glowing Markdown files Spec.md, SKILL.md, .agent.md, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Triumph, clarity, and an actionable Monday-morning blueprint</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 38px;">
-    The 3-Star <span class="accent-green">.md Menu</span>
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Your Monday Morning <span style="color: #2e8540;">3-Star .github/ Menu</span>
   </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>instructions.md &amp; .prompt.md</li>
-    <li>feature.md &amp; .agent.md</li>
-    <li>SKILL.md, MCP &amp; Hooks</li>
-    <li class="mz-arrow">=&gt; Fix Spec.md, Not the Code!</li>
-  </ul>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #0070c0;">⭐ Ramsay Nightmare → SE Fix</div>
+      <ul class="mz-keyword-list" style="margin-top: 10px; gap: 12px;">
+        <li style="font-size: 23px;"><strong>“IT’S RAW!”</strong> → <code>copilot-instructions.md</code></li>
+        <li style="font-size: 23px;"><strong>“LAMB SAUCE?!”</strong> → <code>*.prompt.md</code></li>
+        <li style="font-size: 23px;"><strong>“FILTHY RAIL!”</strong> → <code>docs/feature.md</code></li>
+        <li style="font-size: 23px;"><strong>“IDIOT SANDWICH!”</strong> → <code>*.agent.md</code></li>
+        <li style="font-size: 23px;"><strong>“TOMATOES / 2024 / SHUT IT DOWN!”</strong> → <code>SKILL.md</code> + <code>mcp.json</code> + <code>hooks.json</code></li>
+        <li class="mz-arrow" style="font-size: 24px;">=&gt; Fix Spec.md, Not the Code!</li>
+      </ul>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">💻 The 3-Star Repository Architecture</div>
+      <pre class="code-block" style="flex: 1; font-size: 14.5px; line-height: 1.48; margin-top: 8px;"><code>my-enterprise-repo/
+├── .github/
+│   ├── copilot-instructions.md   # 🏠 House Rules (Oven #3)
+│   ├── prompts/
+│   │   └── incident.prompt.md    # 🧾 Order Ticket (WHAT/WHY)
+│   ├── agents/
+│   │   ├── plan.agent.md         # 📋 Planner (Read-Only)
+│   │   └── refactor.agent.md     # 🍳 Cook (Diff &lt;= 25 lines)
+│   ├── skills/
+│   │   └── validation/SKILL.md   # 🔪 3mm Technique + examples/
+│   └── hooks/
+│       └── sql-guard/hooks.json  # 🚨 Exit Code 2 Fryer Lock
+├── .vscode/mcp.json              # 🔌 Live Context7 &amp; DB
+└── docs/feature-dashboard.md     # ✅ Spec &amp; [x] Handover</code></pre>
+    </div>
+  </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">Module 10: Spec-Driven Dev (BMAD / Spec Kit) • Fix the Spec.md, Not the Code • © by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 19 / 20</span>
+          <span class="footer-quote">Module 10: Spec-Driven Dev (BMAD / Spec Kit) • Fix Spec.md, Not the Code • © by Matthias Zax</span>
+          <span class="footer-counter">? Matthias Zax ? 21 / 22</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 95.0%;" title="Progress: 95.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 342.0deg, #ffffff 0deg);" title="Slide 19 of 20"></div>
+        <div class="slide-progress-bar" style="width: 95.5%;" title="Progress: 95.5%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 343.6deg, #ffffff 0deg);" title="Slide 21 of 22"></div>
       </section>
 
-      <section class="slide layout-closing mz-custom-header" id="slide-20" data-index="19" data-chapter="5. Takeaways &amp; Closing" data-source-file="talks/michelin-AI-restaurant/slides/05-takeaways/02-closing.md">
+      <section class="slide layout-closing mz-custom-header" id="slide-22" data-index="21" data-chapter="5. Takeaways &amp; Closing" data-source-file="talks/michelin-AI-restaurant/slides/05-takeaways/02-closing.md">
         <header class="slide-header">
           <div class="slide-tag">5. Takeaways &amp; Closing</div>
           <h1 class="slide-title">Thank You &amp; Questions?</h1>
@@ -1773,10 +1995,10 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Thank You! • LinkedIn: matthias-zax-40520183 • X: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 20 / 20</span>
+          <span class="footer-counter">? Matthias Zax ? 22 / 22</span>
         </footer>
         <div class="slide-progress-bar" style="width: 100.0%;" title="Progress: 100.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 20 of 20"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 22 of 22"></div>
       </section>
   </div>
 

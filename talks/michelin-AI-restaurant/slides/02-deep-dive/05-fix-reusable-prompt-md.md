@@ -1,37 +1,56 @@
 ---
 title: "The Fix: .github/prompts/*.prompt.md"
-subtitle: "Standardized Waiter Order Tickets at the top of the Harness Pyramid"
+subtitle: "Version-controlled Order Tickets with WHAT, WHY, HOW (#file) & CONSTRAINTS"
 layout: split-2col
 chapter: "2. Deep Dive: Context & Prompts"
-footer: "Markdown Fix #2 • .github/prompts/incident-triage.prompt.md • © by Matthias Zax"
+footer: "SE Fix #2 • .github/prompts/incident-triage.prompt.md • Typed Twice? Make It a Prompt File! • © by Matthias Zax"
 tags: ["deep-dive", "md-fix", "reusable-prompts"]
 ---
 
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600×720)</span>
-  <div class="ph-title">Waiter's structured Order Ticket (Table #7, Pizza Margherita, NO GARLIC) transforming into `.github/prompts/incident-triage.prompt.md` with `${input:service}`</div>
-  <div class="ph-search">Search / Prompt: "clean Michelin restaurant order ticket pinned next to a glowing VS Code file .github/prompts/incident-triage.prompt.md showing WHAT, WHY, HOW, CONSTRAINTS, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Practical relief — turning recurring tasks into version-controlled Order Tickets</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 38px;">
-    Fix: <span style="color: #0070c0;">*.prompt.md</span><br>Order Ticket
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Fix #2: <span style="color: #0070c0;">.github/prompts/incident-triage.prompt.md</span>
   </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>WHAT &amp; WHY</li>
-    <li>HOW &amp; #file</li>
-    <li>CONSTRAINTS</li>
-    <li class="mz-arrow">=&gt; Typed twice? .prompt.md!</li>
-  </ul>
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #0070c0;">🍽️ The Waiter’s Order Ticket</div>
+      <ul class="mz-keyword-list" style="margin-top: 14px; gap: 14px;">
+        <li style="font-size: 26px;"><strong>WHAT:</strong> Target component</li>
+        <li style="font-size: 26px;"><strong>WHY:</strong> Business goal / symptom</li>
+        <li style="font-size: 26px;"><strong>HOW:</strong> Pattern in <code>#file</code></li>
+        <li style="font-size: 26px;"><strong>CONSTRAINTS:</strong> No API break!</li>
+        <li class="mz-arrow" style="font-size: 26px;">=&gt; Typed twice? .prompt.md!</li>
+      </ul>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">💻 Reusable Prompt File in Git</div>
+      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+mode: agent
+description: "Triage production 500 incident"
+---
+&lt;input&gt;
+Service: ${input:service:Phoenix-Order-Service}
+Symptom: ${input:symptom:HTTP 500 on Guest Checkout}
+&lt;/input&gt;
+&lt;task&gt;
+WHAT/WHY: Triage ${input:service} errors.
+HOW: Compare last merge with #file:order.service.ts
+&lt;/task&gt;
+&lt;constraints&gt;
+- Never change public REST API contracts.
+- No fix without a reproducing JUnit test.
+&lt;/constraints&gt;</code></pre>
+    </div>
+  </div>
 </div>
 
 <!-- note -->
-[STAGE: Hold up a neat imaginary order slip and count off the 4 lines]
-Here is **Markdown Fix #2**: `.github/prompts/*.prompt.md`—the standardized **Waiter's Order Ticket**!
-Just like Table #7's ticket specifies *4 guests, 19:15, Pizza Margherita, gluten-free base, NO garlic*, every great prompt follows four lines:
-CLICK: **WHAT & WHY** — e.g., Phoenix Order Service returning HTTP 500 on guest checkout since 14:02 UTC.
-CLICK: **HOW & `#file`** — inspect `#file:dashboard.component.ts` and mirror `#file:customer-list.component.ts`.
-CLICK: **CONSTRAINTS** — never change the public API; no fix without a reproducing unit test!
-CLICK: And if you type the same prompt twice? Save it in **`.github/prompts/incident-triage.prompt.md`** with `${input:service}` and `${input:symptom}` variables! Now every engineer on the team triggers `/incident-triage` and hands the kitchen a 3-star ticket!
+[STAGE: Point to the left card (the 4-part Order Ticket), then step to the right card showing the real `.prompt.md` file]
+Here is **Software Engineering Fix #2**: `.github/prompts/*.prompt.md`!
+Just like a waiter's Order Ticket for Table 7 specifies the table, dish, and allergy notes so the kitchen cannot guess wrong, every engineering prompt needs four anchors: **WHAT**, **WHY**, **HOW** (referencing an existing pattern with `#file`), and **CONSTRAINTS** (what NOT to touch).
+[STAGE: Point to the code block on the right]
+And look at the right side: instead of every developer typing ad-hoc incident prompts in chat, you save it once in **`.github/prompts/incident-triage.prompt.md`** with `${input:service}` and `${input:symptom}` variables!
+Now any engineer types `/incident-triage` in VS Code, fills in the two inputs, and the agent gets a structured, repeatable Order Ticket every single time!
 <!-- endnote -->

@@ -1,9 +1,9 @@
 ---
 title: "Nightmare #7: SHUT IT DOWN!"
-subtitle: "When an eager agent runs DROP TABLE or git push --force in your kitchen"
+subtitle: "When an eager agent runs DROP TABLE or git push --force in your pipeline"
 layout: split-2col
 chapter: "4. Solutions: The 3-Star Brigade"
-footer: "Kitchen Nightmare #7 • Probabilistic Prompts Cannot Guarantee Safety • © by Matthias Zax"
+footer: "Kitchen Nightmare #7 • Probabilistic Prompts Cannot Guarantee Deterministic Safety • © by Matthias Zax"
 tags: ["solutions", "ramsay-nightmare", "hooks"]
 ---
 
@@ -15,17 +15,23 @@ tags: ["solutions", "ramsay-nightmare", "hooks"]
 </div>
 
 <div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 50px;">
-    “You’re burning<br>the DB!<br><span class="accent-red">SHUT IT DOWN!</span>”
+  <div class="mz-statement" style="font-size: 44px;">
+    “You’re burning<br>the DB!<br><span class="accent-red">SHUT IT DOWN!”</span>
   </div>
+  <ul class="mz-keyword-list" style="margin-top: 20px;">
+    <li>`DROP TABLE transactions;`</li>
+    <li>`git push --force`</li>
+    <li>Leaked API Keys in Commit</li>
+    <li class="mz-arrow">=&gt; Prompts ≠ Guardrails!</li>
+  </ul>
 </div>
 
 <!-- note -->
 [STAGE: Slice both hands across your neck like Gordon Ramsay shutting down a restaurant service]
-And that brings us to *Kitchen Nightmare #7—the final boss!*
-Our kitchen has `.instructions.md`, `.prompt.md`, `.agent.md`, `SKILL.md`, and `mcp.json`.
-Then at 4:45 PM on Friday, an eager agent refactoring a migration decides: *"Hey, the fastest way to clean up this schema is `DROP TABLE transactions;` and `git push --force`!"*
-And you are diving across the kitchen yelling: **"SHUT IT DOWN! SHUT IT DOWN!"**
-Why? Because prompts and instructions are *probabilistic*—a polite note on the wall cannot physically stop a chef from touching the deep fryer!
-How do we build an automatic steel cage around the fryer?
+And that brings us to *Kitchen Nightmare #7—the final boss for Continuous Delivery!*
+Our repo now has `.instructions.md`, `.prompt.md`, `feature.md`, `.agent.md`, `SKILL.md`, and `mcp.json`.
+Then at 4:45 PM on Friday, an autonomous agent writing a flyway migration decides: *"The fastest way to fix this schema mismatch is `DROP TABLE transactions;` and `git push --force`!"*
+And you are diving across the desk yelling: **"SHUT IT DOWN! SHUT IT DOWN!"**
+Why? Because prompts and instructions are *probabilistic*—a polite rule on the wall cannot physically stop a chef from touching the deep fryer!
+How do we put a deterministic lock on the fryer?
 <!-- endnote -->

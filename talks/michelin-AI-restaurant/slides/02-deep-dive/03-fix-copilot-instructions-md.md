@@ -1,33 +1,50 @@
 ---
 title: "The Fix: .github/copilot-instructions.md"
-subtitle: "Don't tell a pizza chef that pizza has dough — document only what is unique"
-layout: math-focus
+subtitle: "Don't tell a pizza chef that pizza has dough — document only what is unique to your repo"
+layout: split-2col
 chapter: "2. Deep Dive: Context & Prompts"
-footer: "Markdown Fix #1 • .github/copilot-instructions.md & *.instructions.md • © by Matthias Zax"
+footer: "SE Fix #1 • .github/copilot-instructions.md & .github/instructions/*.instructions.md • © by Matthias Zax"
 tags: ["deep-dive", "md-fix", "copilot-instructions"]
 ---
 
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 13: DARK MOODY BACKDROP IMAGE (1280×720)</span>
-  <div class="ph-title">Dark wood-fired brick pizza oven with glowing embers and a crisp `.github/copilot-instructions.md` plaque mounted on the brick wall</div>
-  <div class="ph-search">Search / Prompt: "dark moody close-up of a traditional wood-fired brick pizza oven with glowing orange embers, high contrast dark background for text overlay, 1280x720"</div>
-</div>
-
-<div class="mz-center-stage" style="margin-top: 105px;">
-  <div class="mz-prompt-card" style="background: rgba(0, 0, 0, 0.88); border: 2px solid #67d0ab;">
-    “Don’t tell a pizza chef<br>that pizza has dough.”
+<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+  <div class="mz-layout-header">
+    Fix #1: <span style="color: #0070c0;">.github/copilot-instructions.md</span>
   </div>
-  <div style="font-family: var(--font-display); font-size: 40px; font-weight: 700; color: #ffff00; margin-top: 24px;">
-    =&gt; Fix: .github/copilot-instructions.md (Oven #3 is broken!)
+
+  <div class="mz-cols-2">
+    <div class="mz-col-card">
+      <div class="mz-col-title" style="color: #cc0000;">❌ “Pizza Has Dough” (Wasted Tokens)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
+- Use TypeScript and write clean code.
+- Use async/await for promises.
+- Follow REST API conventions.
+- Use camelCase for variables.
+- Write unit tests for your code.
+
+# ❌ Model already knows this!
+# Wastes tokens on EVERY turn!</code></pre>
+    </div>
+
+    <div class="mz-col-card green">
+      <div class="mz-col-title" style="color: #2e8540;">✅ “Oven #3 is Broken” (High-Value SE Rules)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
+- Stack: Angular 21 + Spring Boot 3.4.
+- State: Use Angular Signals ONLY (never RxJS BehaviorSubject).
+- UI: Use GDS Freya components only.
+- Auth: Route via Legacy Auth Gateway.
+- ⚠️ NEVER call /api/payments-v1 directly (Oven #3 is deprecated!).</code></pre>
+    </div>
   </div>
 </div>
 
 <!-- note -->
-[STAGE: Pause 2 seconds for the audience to read the quote, then point to the yellow `.github/copilot-instructions.md` line]
-Here is **Markdown Fix #1**: `.github/copilot-instructions.md` (and scoped `.github/instructions/*.instructions.md` with `applyTo`).
-And the golden rule from our greenBELT training is right there on the screen:
-**"Don't tell a pizza chef that pizza has dough!"**
-The LLM already knows TypeScript, Java 21, and REST from training data. Every token you waste stating the obvious dilutes attention!
-Instead, write a tight 30-line `.github/copilot-instructions.md` that tells the chef what is unique to *your* kitchen in Rome:
-*"We use Angular Signals, never RxJS. Auth goes through the Legacy Gateway. And never call `payments-v1`—Oven #3 is broken!"*
+[STAGE: Walk from the red left code block to the green right code block, pointing directly at the `.github/copilot-instructions.md` lines]
+Here is **Software Engineering Fix #1**: `.github/copilot-instructions.md` (plus path-scoped `.github/instructions/*.instructions.md` with `applyTo: "**/*.component.ts"`).
+In greenBELT we teach one golden rule: **"Don't tell a pizza chef that pizza has dough!"**
+Look at the left code block: *"Use TypeScript, use async/await, follow REST, use camelCase."* The LLM already knows that from training data! Putting generic textbook advice in `copilot-instructions.md` wastes tokens on every single turn.
+[STAGE: Point to the green code block on the right]
+Now look at the right side—tell the chef how **your** kitchen works:
+*"Use Angular Signals ONLY, never RxJS. Use GDS Freya UI components. Route auth through the Legacy Gateway. And NEVER call `/api/payments-v1` directly—Oven #3 is broken!"*
+30 lines of repo-specific truth beats 500 lines of generic noise!
 <!-- endnote -->

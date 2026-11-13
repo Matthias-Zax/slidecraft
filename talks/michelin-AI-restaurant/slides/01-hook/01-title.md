@@ -24,9 +24,17 @@ tags: ["hook", "title-cover", "kitchen-nightmares"]
 </div>
 
 <!-- note -->
-[STAGE: Walk to center stage, smile, look across the room, pause 3 seconds before speaking]
-Hello Continuous Delivery Automation Summit! Quick show of hands: who here has used an AI coding agent this week—and 15 minutes into the chat, felt like you were starring in an episode of Gordon Ramsay's *Kitchen Nightmares*?
-[STAGE: Raise hand, laugh with the room]
-You ask for a tiny frontend change, and suddenly the AI is serving raw RxJS, hallucinating currency codes, poisoning the garlic allergy, and setting the database fryer on fire!
-In the next 20 minutes, we are going to walk through the 6 biggest AI *Kitchen Nightmares*—with Gordon Ramsay yelling at every single one—and I'll show you the exact **Markdown file** that turns each nightmare into a 3-Michelin-Star station!
+[STAGE: Walk center stage, smile across the room, roll shoulders like warming up]
+Good morning everyone! Since it's a morning session and the coffee hasn't fully kicked in yet, I'm going to be your personal fitness coach for the next 30 seconds. Let's warm up those shoulders!
+[STAGE: Raise right arm high like a gym rep]
+Rep one—right arm up: Who here has written an `instructions` file for their AI agent? Nice, strong start!
+[STAGE: Raise left arm high]
+Rep two—left arm up: Keep going—who has built a `SKILL` file or a custom `agent` file? Okay, half the gym just dropped out!
+[STAGE: Raise both hands]
+Final stretch—both hands up: Who knows what an **AI Harness** is? ...Five people in the front row are sweating.
+And be honest—who has **no idea** what a harness is, and just sat down because the chairs are comfortable?
+[STAGE: Laugh with the room, drop hands, pause 1 second]
+Awesome—warm-up complete, you're hired!
+[STAGE: Step toward the screen, shift tone from playful to crisp keynote energy]
+Now, I'm obviously not a fitness coach. Today, we're stepping into the **kitchen**. We're going to build a 3-star restaurant from scratch—as a blueprint for the future of software engineering: **how to structure AI agents, how to scale them, how to secure them, and how to roll them out across your teams.** Let's start cooking.
 <!-- endnote -->
