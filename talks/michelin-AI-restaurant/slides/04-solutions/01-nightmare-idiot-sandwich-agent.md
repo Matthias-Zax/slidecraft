@@ -7,11 +7,8 @@ footer: "Kitchen Nightmare #4 • The Default Generalist Agent Problem • © by
 tags: ["solutions", "ramsay-nightmare", "idiot-sandwich"]
 ---
 
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 05: GORDON RAMSAY NIGHTMARE #4 (600×720)</span>
-  <div class="ph-title">Gordon Ramsay holding two slices of bread against a robot cook's head: "WHAT ARE YOU?!" — "An idiot sandwich God-Agent that just modified 42 files!"</div>
-  <div class="ph-search">Search / Prompt: "Gordon Ramsay holding two slices of bread on either side of a robot chef's head yelling 'WHAT ARE YOU?!' 'An idiot sandwich!', funny meme illustration, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Biggest laugh of the talk — the iconic 'Idiot Sandwich' meme applied to the God Agent!</div>
+<div style="position: absolute; top: 0; right: 0; width: 600px; height: 720px; background: #0d1117; border-left: 5px solid #cc0000; display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 1;">
+  <img src="assets/gordon_idiot_sandwhich.jpg" alt="Gordon Ramsay Idiot Sandwich" style="width: 100%; max-height: 640px; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);" />
 </div>
 
 <div class="mz-left-stage">

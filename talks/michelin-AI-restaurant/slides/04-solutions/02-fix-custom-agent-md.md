@@ -14,38 +14,29 @@ tags: ["solutions", "md-fix", "custom-agents"]
 
   <div class="mz-cols-2">
     <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (No Pans / Read-Only!)</div>
-      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
-name: Plan Coach
-description: "Produces step-by-step spec"
-tools: ['read', 'search'] # 🔒 NO 'edit' tool!
-model: Claude Haiku 4.5
----
-&lt;role&gt;
+      <div class="mz-col-title" style="color: #0070c0;">📋 plan.agent.md (Stove Locked!)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16.5px; line-height: 1.55; margin-top: 8px;"><code><span class="code-dim">---
+name: Plan Coach</span>
+<span class="code-hl">tools: ['read', 'search'] # 🔒 NO edit!</span>
+<span class="code-dim">---</span>
 You are an architecture planner.
-&lt;/role&gt;
-&lt;constraints&gt;
-- NEVER write code or modify source files.
-- Ask clarifying questions before writing
-  docs/feature-&lt;name&gt;.md.
-&lt;/constraints&gt;</code></pre>
+
+CONSTRAINTS:
+- Physically CANNOT modify source code.
+- Ask questions first, then write
+  docs/feature-&lt;name&gt;.md.</code></pre>
     </div>
 
     <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">🍳 refactor.agent.md (Diff ≤ 25 Lines)</div>
-      <pre class="code-block" style="flex: 1; font-size: 15px; line-height: 1.45; margin-top: 8px;"><code>---
+      <div class="mz-col-title" style="color: #2e8540;">🍳 refactor.agent.md (Scoped Cook)</div>
+      <pre class="code-block" style="flex: 1; font-size: 16.5px; line-height: 1.55; margin-top: 8px;"><code><span class="code-dim">---
 name: Refactor Coach
-description: "Safe surgical refactoring"
 tools: ['read', 'edit', 'execute']
----
-&lt;role&gt;
-You are a refactoring specialist.
-&lt;/role&gt;
-&lt;constraints&gt;
-- Keep public API surface 100% identical.
-- Maximum 3 files changed, diff &lt;= 25 lines.
-- Run `npm test` after EVERY edit.
-&lt;/constraints&gt;</code></pre>
+---</span>
+CONSTRAINTS:
+- Keep public API 100% identical.
+<span class="code-hl-green">- Max 3 files, diff &lt;= 25 lines!</span>
+<span class="code-hl-green">- Run `npm test` after EVERY edit.</span></code></pre>
     </div>
   </div>
 </div>

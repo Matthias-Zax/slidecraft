@@ -13,27 +13,25 @@ tags: ["deep-dive", "md-fix", "copilot-instructions"]
   </div>
 
   <div class="mz-cols-2">
-    <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #cc0000;">❌ “Pizza Has Dough” (Wasted Tokens)</div>
-      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
-- Use TypeScript and write clean code.
+    <div class="mz-col-card red">
+      <div class="mz-col-title" style="color: #cc0000;">❌ “Pizza Has Dough” (Noise)</div>
+      <pre class="code-block" style="flex: 1; font-size: 17.5px; line-height: 1.6; margin-top: 8px;"><code><span class="code-dim"># .github/copilot-instructions.md</span>
+- Use TypeScript &amp; clean code.
 - Use async/await for promises.
-- Follow REST API conventions.
-- Use camelCase for variables.
-- Write unit tests for your code.
+- Follow REST conventions.
+- Use camelCase variables.
 
-# ❌ Model already knows this!
-# Wastes tokens on EVERY turn!</code></pre>
+<span class="code-hl">❌ LLM already knows this!</span></code></pre>
     </div>
 
     <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">✅ “Oven #3 is Broken” (High-Value SE Rules)</div>
-      <pre class="code-block" style="flex: 1; font-size: 16px; line-height: 1.5; margin-top: 8px;"><code># .github/copilot-instructions.md
-- Stack: Angular 21 + Spring Boot 3.4.
-- State: Use Angular Signals ONLY (never RxJS BehaviorSubject).
-- UI: Use GDS Freya components only.
-- Auth: Route via Legacy Auth Gateway.
-- ⚠️ NEVER call /api/payments-v1 directly (Oven #3 is deprecated!).</code></pre>
+      <div class="mz-col-title" style="color: #2e8540;">✅ “Oven #3 is Broken” (Repo Truth)</div>
+      <pre class="code-block" style="flex: 1; font-size: 17.5px; line-height: 1.6; margin-top: 8px;"><code><span class="code-dim"># .github/copilot-instructions.md</span>
+- Stack: Angular 21 + Spring Boot 3.4
+<span class="code-hl-green">- State: Signals ONLY (NO RxJS!)</span>
+- UI: GDS Freya components only
+- Auth: Legacy Gateway proxy
+<span class="code-hl">⚠️ NEVER call /api/payments-v1!</span></code></pre>
     </div>
   </div>
 </div>

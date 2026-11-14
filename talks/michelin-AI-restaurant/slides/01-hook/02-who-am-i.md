@@ -2,20 +2,23 @@
 title: "Who am I?"
 subtitle: "Agile Engineering Coach, DevOps & Agentic Coding Trainer, Passionate BBQ Griller"
 layout: split-2col
-chapter: "1. Hook"
+chapter: "1. Hook & Status Quo"
 footer: "Who am I? • LinkedIn: matthias-zax-40520183 • X: @AgileEngineerByHeart"
 tags: ["hook", "bio", "who-am-i"]
 ---
 
-<div class="mz-img-placeholder left-collage">
-  <span class="ph-badge">🖼️ LAYOUT 02: 5-PHOTO BIO COLLAGE (640×720)</span>
-  <div class="ph-title">Col 1 (x=0, w=315): Portrait (top) + Outdoor/Action (bottom)<br>Col 2 (x=334, w=317): Stage talk (top) + Team/Work (mid) + BBQ Griller (bottom)</div>
-  <div class="ph-search">Plus floating icons on right: Austria map silhouette + greenBELT / CoP logo + LinkedIn/X icons</div>
-  <div class="ph-emotion">Target Emotion: Personal warmth, credibility, and shared love for real fire & BBQ!</div>
+<div style="position: absolute; top: 0; left: 0; width: 650px; height: 720px; background: #ffffff; z-index: 1;">
+  <img src="assets/bio/ix-cover.jpg" alt="iX Magazine Author" style="position: absolute; left: 0; top: 0; width: 315px; height: 411px; object-fit: cover;" />
+  <img src="assets/bio/family-outdoor.jpg" alt="Family Outdoor" style="position: absolute; left: 0; top: 424px; width: 315px; height: 296px; object-fit: cover;" />
+  <img src="assets/bio/qa-summit.jpg" alt="Conference Speaker" style="position: absolute; left: 328px; top: 0; width: 318px; height: 233px; object-fit: cover;" />
+  <img src="assets/bio/sq-magazin.jpg" alt="SQ Magazin Best Practice" style="position: absolute; left: 328px; top: 246px; width: 318px; height: 222px; object-fit: cover; object-position: top center;" />
+  <img src="assets/bio/bbq-picanha.jpg" alt="Passionate BBQ Griller Picanha" style="position: absolute; left: 328px; top: 481px; width: 318px; height: 239px; object-fit: cover;" />
 </div>
 
-<div style="margin-left: 640px; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 32px;">
-  <div class="mz-statement" style="font-size: 40px; margin-bottom: 18px;">
+<img src="assets/bio/austria-map.png" alt="Austria" style="position: absolute; right: 72px; top: 52px; width: 105px; height: 105px; object-fit: contain; z-index: 3;" />
+
+<div style="margin-left: 590px; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 24px; position: relative; z-index: 3;">
+  <div class="mz-statement" style="font-size: 42px; margin-bottom: 18px;">
     Who am I?
   </div>
   <ul class="mz-keyword-list" style="gap: 12px;">
@@ -25,9 +28,15 @@ tags: ["hook", "bio", "who-am-i"]
     <li style="font-size: 22px;"><strong>Passionate BBQ griller 🔥</strong></li>
     <li style="font-size: 22px;"><strong>Conference Speaker &amp; Author</strong></li>
   </ul>
-  <div style="margin-top: 24px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #0070c0;">
-    in &nbsp;matthias-zax-40520183<br>
-    𝕏 &nbsp;AgileEngineerByHeart
+  <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #0070c0;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <img src="assets/bio/linkedin.png" alt="LinkedIn" style="width: 28px; height: 28px;" />
+      <span>matthias-zax-40520183</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <img src="assets/bio/twitter.png" alt="X / Twitter" style="width: 28px; height: 28px; border-radius: 4px;" />
+      <span>@AgileEngineerByHeart</span>
+    </div>
   </div>
 </div>
 

@@ -7,11 +7,8 @@ footer: "Kitchen Nightmare #1 • Zero Repo Context or 500 Lines of Fluff • ©
 tags: ["deep-dive", "ramsay-nightmare", "instructions"]
 ---
 
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">🖼️ LAYOUT 05: GORDON RAMSAY NIGHTMARE #1 (600×720)</span>
-  <div class="ph-title">Gordon Ramsay furious, holding up a plate of raw, unbaked TypeScript/RxJS spaghetti and yelling "IT'S RAW!" at a sheepish robot cook</div>
-  <div class="ph-search">Search / Prompt: "Gordon Ramsay yelling 'IT'S RAW!' holding a plate of raw dough in a restaurant kitchen at a robot sous-chef, high contrast meme style, 600x720"</div>
-  <div class="ph-emotion">Target Emotion: Big laugh — every dev who watched Copilot generate RxJS in a Signals repo feels this!</div>
+<div style="position: absolute; top: 0; right: 0; width: 600px; height: 720px; background: #0d1117; border-left: 5px solid #cc0000; display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 1;">
+  <img src="assets/gordon_it_is_raw.jpg" alt="Gordon Ramsay IT'S RAW" style="width: 100%; max-height: 640px; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);" />
 </div>
 
 <div class="mz-left-stage">

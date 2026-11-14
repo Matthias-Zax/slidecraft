@@ -1,0 +1,4 @@
+# Stage-only reaction meme assets & compiled talk bundles (kept local, never pushed to public GitHub)
+talks/michelin-AI-restaurant/assets/gordan_*.jpg
+talks/michelin-AI-restaurant/assets/gordon_*.jpg
+dist/michelin-AI-restaurant/

@@ -438,6 +438,38 @@ body {
   font-weight: 600;
 }
 
+/* Multi-line code block & spotlight line overrides */
+.slide pre.code-block code {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  padding: 0;
+  font-weight: 400;
+}
+
+.slide pre.code-block .code-hl {
+  display: inline-block;
+  background: rgba(254, 230, 0, 0.2);
+  color: #ffff00 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #ffff00;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-hl-green {
+  display: inline-block;
+  background: rgba(146, 208, 80, 0.2);
+  color: #92d050 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #92d050;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-dim {
+  color: #8896ab !important;
+}
+
 /* Dark Prompt / Math Block with Sketchy White Underline Rule */
 .slide .math-block {
   background: #000000;
@@ -626,6 +658,10 @@ body {
 /* Hide default header when slide body uses full-bleed custom stage */
 .slide.mz-custom-header .slide-header {
   display: none;
+}
+
+.slide.mz-custom-header .slide-body {
+  position: static;
 }
 
 /* === Matthias Image Placeholder Spec Box === */
