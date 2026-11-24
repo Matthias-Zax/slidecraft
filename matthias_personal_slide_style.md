@@ -217,3 +217,25 @@ When applying `matthias_personal_slide_style` to a SlideCraft HTML deck, map the
 - `--progress-bar`: `#a9a9a9` (`16px` bottom bar)
 - `--font-display`: `'Verdana', 'Tahoma', Geneva, sans-serif`
 - `--font-body`: `'Verdana', 'Tahoma', Geneva, sans-serif`
+
+---
+
+## 8. Narrative Stance & Storytelling Playbook (Live-Talk Rules)
+
+When designing future talks and Red Lines in this repository, apply these core storytelling principles refined from live conference preparation:
+
+1. **Showman Hook + Serious Professional Substance**:
+   - Use entertaining openings, interactive audience warm-ups, and vivid analogies (e.g., kitchen/franchise, carpentry) to hook the room and earn attention—without ever letting the talk become silly or clownish.
+   - Underneath the hook, the substance must be **rigorously professional**: grounded in real engineering architecture, enterprise reality, and measurable outcomes.
+2. **Short, Data-Backed Problem Statement**:
+   - Establish the problem quickly using credible industry reports (e.g., DORA, DX, Faros) as proof (*"the data is clear—if you want the exact numbers, check the reports"*), then pivot rapidly to the solution. Do not burn 25% of the talk dwelling on problems.
+   - Highlight the **real gap**: e.g., high *individual* adoption vs. missing *team/product* impact.
+3. **Intuition Over Academic Deep Dives**:
+   - Explain technical root causes (e.g., Context Rot) only as deeply as needed to justify *why* the structured solution exists. If a deep dive feels too niche for the audience, replace it with a 30-second intuitive visual.
+4. **Teach Timeless Fundamentals, Not Ephemeral Tools**:
+   - Model names, frameworks, and UIs evolve constantly. Anchor the talk on **enduring fundamentals** (e.g., how LLMs process structured domain knowledge in Markdown files and knowledge bases) that remain true across model generations.
+5. **One Transparent Rollout / Impact View**:
+   - For enterprise adoption or training programs, prefer **one clean, transparent overview slide** showing progression from general foundations → individual upskilling → real team/product impact.
+6. **Direct, Natural Punchlines (No Cryptic English Idioms)**:
+   - Avoid clever or opaque English wordplay (like *"You are not your code"*). Write punchlines that land immediately for international audiences and match Matthias's authentic stage energy (e.g., *"Models change. Fundamentals stay. Build the kitchen."*, *"Everyone can cook now—build the kitchen first. Let's cook together!"*).
+

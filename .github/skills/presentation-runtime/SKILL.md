@@ -15,12 +15,23 @@ description: 'Generate self-contained SlideCraft HTML presentations from Markdow
   - [sync-engine.js](./assets/js/sync-engine.js) — Multi-transport synchronization engine (`BroadcastChannel` + `localStorage`).
   - [audience-controller.js](./assets/js/audience-controller.js) — Audience keyboard navigation, blackout, and live sync listener.
   - [presenter-controller.js](./assets/js/presenter-controller.js) — Presenter cockpit controller, Chapter Browser, timers, Wake Lock, and Change Mode.
+- Generator script:
+  - [generate_talk.py](./scripts/generate_talk.py) — CLI generator supporting selectable themes via `talk.md` (`theme:`) or `--theme <name>` (`--list-themes` lists registered themes).
 - Presentation styles (from the [slide-components skill](../slide-components/SKILL.md)):
-  - [theme-cyberpunk.css](../slide-components/assets/css/theme-cyberpunk.css)
+  - [theme-matthias.css](../slide-components/assets/css/theme-matthias.css) (`matthias` / `matthias_personal_slide_style`)
+  - [theme-matthias-cyberpunk.css](../slide-components/assets/css/theme-matthias-cyberpunk.css) (`matthias-cyberpunk` overlay)
+  - [theme-cyberpunk.css](../slide-components/assets/css/theme-cyberpunk.css) (`cyberpunk`)
   - [components.css](../slide-components/assets/css/components.css)
   - [presenter.css](../slide-components/assets/css/presenter.css)
 
-Read these native `.html`, `.js`, and `.css` asset files directly when generating HTML outputs under `dist/<talk-name>/`.
+Run [generate_talk.py](./scripts/generate_talk.py) (or read the native `.html`, `.js`, and `.css` asset files directly) when generating HTML outputs under `dist/<talk-name>/` (or `dist/<talk-name>-<theme>/` when overriding with `--theme`).
+
+## Theme Selection
+
+Register new themes in `THEMES` inside [generate_talk.py](./scripts/generate_talk.py) and place their stylesheets under [slide-components/assets/css/](../slide-components/assets/css/):
+
+- **Per-talk default**: Set `theme:` in `talks/<talk-name>/talk.md` (e.g. `matthias`, `matthias-cyberpunk`, `cyberpunk`) — outputs to `dist/<talk-name>/`.
+- **Build-time override**: Pass `--theme <name>` to [generate_talk.py](./scripts/generate_talk.py) — outputs to `dist/<talk-name>-<theme>/` with its own sync channel (`slidecraft:<talk-name>-<theme>`) so multiple designs can coexist side by side.
 
 ## Generation Workflow
 

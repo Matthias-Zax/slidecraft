@@ -1,7 +1,7 @@
 ---
 name: slide-architect
 description: "Create Markdown slides, apply Presenter Mode slide-edits changelogs, and generate self-contained HTML decks, audience displays, and presenter cockpits using SlideCraft skills."
-model: claude-sonnet-4.5
+model: gemini-4-hydrogen
 reasoning-effort: high
 ---
 

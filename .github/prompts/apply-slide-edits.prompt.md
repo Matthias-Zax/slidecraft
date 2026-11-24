@@ -2,7 +2,7 @@
 name: apply-slide-edits
 description: 'Apply a Presenter Mode slide-edits-*.md changelog back to the talk Markdown sources, regenerate the HTML views, and archive the processed file to done/.'
 agent: slide-architect
-model: claude-sonnet-4.5
+model: gemini-4-hydrogen
 ---
 
 Apply the attached or referenced `slide-edits-*.md` file using the [apply-slide-edits skill](../skills/apply-slide-edits/SKILL.md), [slide-components skill](../skills/slide-components/SKILL.md), and [presentation-runtime skill](../skills/presentation-runtime/SKILL.md).

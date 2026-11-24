@@ -37,16 +37,6 @@
   --font-body: 'Verdana', 'Tahoma', Geneva, sans-serif;
   --font-tech: 'Tahoma', 'Verdana', Geneva, sans-serif;
   --font-mono: 'Consolas', 'JetBrains Mono', 'Fira Code', monospace;
-
-  --slide-width: 1280px;
-  --slide-height: 720px;
-  --slide-aspect: calc(16 / 9);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
@@ -55,36 +45,17 @@ body {
   font-family: var(--font-body);
   font-size: 22px;
   line-height: 1.35;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
 }
 
 /* Master Slide Canvas (1280x720 16:9) */
 .deck-container {
-  width: var(--slide-width);
-  height: var(--slide-height);
-  position: relative;
-  overflow: hidden;
   background-color: var(--bg-primary);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
 /* Standard Light Slide */
 .slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   padding: 36px 88px 44px 88px;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
   transform: scale(0.99);
   background: var(--bg-primary);
@@ -305,16 +276,6 @@ body {
 }
 
 
-/* Body & Content */
-.slide-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
 /* Override inline white text inside light slides so existing slide bodies stay crisp black */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color: #ffffff"],
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color:#ffffff"] {
@@ -509,17 +470,11 @@ body {
 
 /* Footer + POWER_USER_PROGRESS_BAR & POWER_USER_PROGRESS_PIE */
 .slide-footer {
-  margin-top: auto;
   padding-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   border-top: 1px solid #d3d3d3;
   font-family: var(--font-tech);
   font-size: 12px;
   color: var(--text-muted);
-  position: relative;
-  z-index: 2;
 }
 
 .slide.layout-title .slide-footer,
@@ -540,9 +495,6 @@ body {
 }
 
 .footer-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-weight: 700;
   padding-right: 36px;
 }
@@ -855,23 +807,4 @@ body {
   font-weight: 700;
   color: var(--text-main);
   text-align: center;
-}
-
-/* Blackout overlay for projector */
-.blackout-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: #000000;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.blackout-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
 }
