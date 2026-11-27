@@ -1,9 +1,9 @@
 ---
-title: "DORA 2025: Not Just to Use AI"
+title: "DORA: Not Just to Use AI"
 subtitle: "Why rolling out tools isn't enough — teams must learn to guide, evaluate, and validate"
 layout: math-focus
 chapter: "3. Context Engineering"
-footer: "Source: DORA 2025, Advice for Technology Leaders • © by Matthias Zax"
+footer: "Source: DORA, Advice for Technology Leaders"
 tags: ["build", "dora", "quote", "bridge"]
 ---
 
@@ -13,14 +13,14 @@ tags: ["build", "dora", "quote", "bridge"]
   </div>
   <div style="width: 320px; height: 3px; background: #475569; margin: 34px auto 22px;"></div>
   <div style="font-family: var(--font-tech); font-size: 24px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.04em;">
-    — DORA 2025, Advice for Technology Leaders
+    — DORA, Advice for Technology Leaders
   </div>
 </div>
 
 <!-- note -->
 [STAGE: Pause 2 seconds on the dark quote slide. Read it aloud slowly and clearly]
-Look at what DORA 2025 tells technology leaders right after those problem numbers:
+Look at what DORA tells technology leaders right after those problem numbers:
 *"Teach teams to **critically guide, evaluate, and validate** AI-generated work — **not just to use AI.**"*
 [STAGE: Point to the yellow highlight]
-Simply giving everyone a license is "just using AI." That is why code ends up in the bin and why we hit Context Rot.
+Simply giving everyone a license is "just using AI." That is why code ends up in the bin and why dysfunctions get amplified.
 <!-- endnote -->

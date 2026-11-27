@@ -3,7 +3,7 @@ title: "How Do We Roll It Out? The Belt Program"
 subtitle: "From individual adoption to team & product impact via Yellow, Green, and Black Belts"
 layout: split-2col
 chapter: "4. Rollout & Impact"
-footer: "Enterprise Rollout • Yellow Belt → Green Belt → Black Belt • © by Matthias Zax"
+footer: "Enterprise Rollout • Yellow Belt → Green Belt → Black Belt"
 tags: ["scale", "rollout", "belts", "training"]
 ---
 

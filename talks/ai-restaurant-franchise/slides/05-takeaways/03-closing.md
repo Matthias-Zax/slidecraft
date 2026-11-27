@@ -14,7 +14,7 @@ tags: ["takeaways", "closing", "qa"]
     Thank you<br>very much!
   </div>
   <div style="font-family: var(--font-display); font-size: 28px; font-weight: 700; color: #92d050; margin-top: 18px; line-height: 1.3;">
-    “Everyone can cook now—<br>let’s cook together!”
+    Enjoy the dishes &lt;3
   </div>
   <div style="display: flex; align-items: center; gap: 22px; margin-top: 26px;">
     <img src="assets/qr-code.png" alt="QR Code" style="width: 112px; height: 112px; border: 4px solid #ffffff; border-radius: 6px; background: #ffffff;" />

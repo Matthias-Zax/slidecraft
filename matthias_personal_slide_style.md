@@ -239,3 +239,22 @@ When designing future talks and Red Lines in this repository, apply these core s
 6. **Direct, Natural Punchlines (No Cryptic English Idioms)**:
    - Avoid clever or opaque English wordplay (like *"You are not your code"*). Write punchlines that land immediately for international audiences and match Matthias's authentic stage energy (e.g., *"Models change. Fundamentals stay. Build the kitchen."*, *"Everyone can cook now—build the kitchen first. Let's cook together!"*).
 
+---
+
+## 9. Visual Iteration & Layout Hygiene (SlideCraft Workflow Rules)
+
+Lessons learned from iterating live decks with SlideCraft:
+
+1. **Prototype Tricky Layouts as 3 Side-by-Side Browser Mockups**:
+   - When a slide feels "off" (structure, hierarchy, or diagram orientation), generate a single temporary HTML file with **3 visual variations** in the session workspace and review them in the browser before touching slide Markdown. Pick a winner or combine (e.g., *"V3 visual + V2 order"*).
+2. **Overview Diagrams vs. Progressive Walkthroughs**:
+   - Full axis labels and brackets (e.g., `Specific ↔ Broad`, `Outer Harness / In Git`) belong on the **overview slide** where the diagram has generous width.
+   - On narrow **step-by-step walkthrough slides**, strip side annotations down to clean highlight-state silhouettes so the diagram stays readable at a glance.
+3. **Consistent Card/Pill Scale Over One-Off Hero Styling**:
+   - Keep font sizes, border thicknesses, and pill proportions consistent with the rest of the deck. Avoid oversized custom banners that visually break the rhythm of surrounding slides.
+4. **Show External Corporate PNGs As-Is (`object-fit: contain`)**:
+   - When embedding existing corporate slides (e.g., company overview PNGs), render them full-bleed on `layout: title` with `object-fit: contain` rather than cropping or re-typesetting them.
+5. **Verify Tooling & Config Syntax Against Official Docs**:
+   - Before putting config snippets on a slide (e.g., OpenCode `.opencode/commands/*.md`, `agents/*.md`, `hooks/`, `provider/model` IDs), verify the exact schema against live documentation—never guess CLI/config conventions from memory.
+
+

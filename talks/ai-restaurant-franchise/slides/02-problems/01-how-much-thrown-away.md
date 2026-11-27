@@ -3,7 +3,7 @@ title: "How Much of the Menu Does Gordon Throw Away?"
 subtitle: "Everyone cooks faster — but how much actually reaches the guest?"
 layout: split-2col
 chapter: "2. The Problem"
-footer: "Sources: DORA • DX 2025 • Faros 2026 • © by Matthias Zax"
+footer: "Sources: DORA • DX 2025 • Faros 2026"
 tags: ["problems", "gordon", "question"]
 ---
 

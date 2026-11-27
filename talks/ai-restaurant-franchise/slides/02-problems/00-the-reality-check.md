@@ -3,7 +3,7 @@ title: "The Reality Check"
 subtitle: "Act 2 — What industry data actually shows"
 layout: math-focus
 chapter: "2. The Problem"
-footer: "Continuous Delivery Automation Summit • © by Matthias Zax"
+footer: "Continuous Delivery Automation Summit"
 tags: ["problems", "entry", "reality-check"]
 ---
 

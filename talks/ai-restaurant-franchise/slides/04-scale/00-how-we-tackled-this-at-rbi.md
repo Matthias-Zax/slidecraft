@@ -3,7 +3,7 @@ title: "How We Tackled This at RBI"
 subtitle: "Models are rented — we invest in our people and our company"
 layout: split-2col
 chapter: "4. Rollout & Impact"
-footer: "Raiffeisen Bank International • Invest in People & Company • © by Matthias Zax"
+footer: "Raiffeisen Bank International • Invest in People & Company"
 tags: ["scale", "rbi", "investment", "rollout"]
 ---
 
@@ -17,11 +17,6 @@ tags: ["scale", "rbi", "investment", "rollout"]
     Don’t just buy tools.<br>
     <span class="accent-green">Invest in your people.</span>
   </div>
-  <ul class="mz-keyword-list" style="margin-top: 28px;">
-    <li>Invest in Your Company</li>
-    <li>Structured Context Training</li>
-    <li class="mz-arrow">=&gt; Enter the Belt Program!</li>
-  </ul>
 </div>
 
 <!-- note -->

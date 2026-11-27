@@ -3,7 +3,7 @@ title: "+861%"
 subtitle: "More code deleted right after merge — high individual adoption, broken team delivery"
 layout: math-focus
 chapter: "2. The Problem"
-footer: "Sources: Faros 2026 (22,000 devs) • DX 2025 (+65% AI Usage → +7.8% PR Throughput) • DORA • © by Matthias Zax"
+footer: "Sources: Faros 2026 (22,000 devs) • DX 2025 (+65% AI Usage → +7.8% PR Throughput) • DORA"
 tags: ["problems", "mega-number", "code-churn"]
 ---
 

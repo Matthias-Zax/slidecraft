@@ -3,7 +3,7 @@ title: "Everyone Can Cook Now—Build the Kitchen First"
 subtitle: "Scaling AI with Context Engineering"
 layout: title
 chapter: "1. Hook"
-footer: "Continuous Delivery Automation Summit • © by Matthias Zax"
+footer: "Continuous Delivery Automation Summit"
 tags: ["hook", "title-cover", "kitchen-nightmares"]
 ---
 
