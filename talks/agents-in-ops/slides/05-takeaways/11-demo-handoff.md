@@ -1,5 +1,5 @@
 ---
-title: "What broke? How do we know?"
+title: "Same incident. Now watch the agents."
 layout: single
 chapter: "5. Takeaway & Demo"
 footer: "Raiffeisen Bank International | Agents in Ops"
@@ -7,26 +7,27 @@ tags: ["demo", "pod-loss"]
 ---
 
 <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; height:100%;">
-  <h1 class="mz-layout-header" style="font-size:52px; margin:0;">What broke? How do we know?</h1>
-  <svg viewBox="0 0 980 310" role="img" aria-label="Illustrative panel linking a pod event to an open question about service health" style="width:100%; max-height:330px;">
+  <h1 class="mz-layout-header" style="font-size:52px; margin:0;">Same incident. Now watch the agents.</h1>
+  <svg viewBox="0 0 980 310" role="img" aria-label="A lost pod leads to an incident dashboard and a draft GitHub pull request" style="width:100%; max-height:330px;">
     <rect x="8" y="12" width="964" height="286" rx="24" fill="var(--rbi-warm-gray)"/>
     <rect x="73" y="82" width="171" height="150" rx="16" stroke="var(--rbi-charcoal)" stroke-width="5" stroke-dasharray="12 10" fill="none"/>
     <path d="M133 133l50 50m0-50-50 50" stroke="var(--rbi-charcoal)" stroke-width="7" stroke-linecap="round"/>
     <path d="M280 157h114m-18-17 18 17-18 17" fill="none" stroke="var(--rbi-green-dark)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="433" y="53" width="476" height="208" rx="15" fill="var(--rbi-white)" stroke="var(--rbi-charcoal)" stroke-width="4"/>
-    <path d="M474 91v134h389m-385-39 64-2 68 2 50-65 50 42" stroke="var(--rbi-green-dark)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="794" cy="149" r="49" fill="var(--rbi-yellow)"/>
-    <text x="794" y="172" text-anchor="middle" font-family="var(--font-display)" font-size="68" font-weight="700" fill="var(--rbi-charcoal)">?</text>
+    <rect x="415" y="82" width="213" height="150" rx="15" fill="var(--rbi-white)" stroke="var(--rbi-charcoal)" stroke-width="4"/>
+    <path d="M443 115v89h155m-150-29 33-4 33 2 30-42 37 26m70 0h62m-18-17 18 17-18 17" stroke="var(--rbi-green-dark)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="735" y="82" width="171" height="150" rx="15" fill="var(--rbi-white)" stroke="var(--rbi-charcoal)" stroke-width="4"/>
+    <rect x="757" y="103" width="79" height="24" rx="12" fill="var(--rbi-yellow)"/>
+    <path d="M757 152h124m-124 24h90m-90 24h112" fill="none" stroke="var(--rbi-green-dark)" stroke-width="5" stroke-linecap="round"/>
   </svg>
 </div>
 
 <!-- note -->
-[STAGE: Face the room, then move toward the demo keyboard. Aim for 1 to 1.5 minutes before switching.]
+[STAGE: Face the room, then move toward the demo keyboard. Aim for 1 minute before switching.]
 
-Let's do it live. In the isolated demo environment, we'll trigger pod loss. I won't tell the agent the answer. I'll give it the affected service, environment, and time window. Then I want a timeline, links for the key claims, what it couldn't check, and the safest next step to consider.
+Let's replay it. A pod dies in the isolated product environment. Instead of opening eight tabs, I'll let the configured alert start the investigation. If the trigger doesn't fire, I'll start the same workflow with a prompt and say that's what I'm doing.
 
-Before we see its answer: what's the difference between a replacement pod and a recovered service? Keep that question in mind while we compare the workload events with the service metrics.
+We'll open the dashboard, check the elapsed time, and follow a claim back to its source. Then we'll open the draft pull request and check whether the proposed fix actually follows from that evidence.
 
-[STAGE: Switch to the prepared demo workspace. Check the baseline, show the workload event, then verify the service signal after the event.]
-If service metrics never move, say so. If they return to baseline, verify recovery and explain why no extra change is needed. If they stay unhealthy, show the approved next step and how you would verify its effect. If a connector is unavailable, show the source manually and state what the agent couldn't verify.
+[STAGE: Switch to the demo workspace. Show the alert, dashboard, and then the draft PR. Do not merge or deploy.]
+If the run doesn't produce a justified draft, say why and show the prepared example from rehearsal, labeled as such. A missing draft is better than a fix we can't explain.
 <!-- endnote -->
