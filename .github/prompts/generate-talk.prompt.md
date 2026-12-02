@@ -2,7 +2,7 @@
 name: generate-talk
 description: 'Generate audience, presenter, and standalone HTML files directly from a Markdown talk using SlideCraft skills.'
 agent: slide-architect
-model: claude-sonnet-4.5
+model: Gemini 4 Neon (copilot)
 ---
 
 Generate HTML for the requested talk using the [presentation-runtime skill](../skills/presentation-runtime/SKILL.md) and [slide-components skill](../skills/slide-components/SKILL.md).

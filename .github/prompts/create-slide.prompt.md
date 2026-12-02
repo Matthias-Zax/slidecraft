@@ -2,7 +2,7 @@
 name: create-slide
 description: Scaffold a new conference slide in SlideCraft with frontmatter, Cyberpunk layout, and stage-ready speaker cues.
 agent: slide-architect
-model: claude-sonnet-4.5
+model: Gemini 4 Neon (copilot)
 ---
 
 Help me create a new slide for the current talk.

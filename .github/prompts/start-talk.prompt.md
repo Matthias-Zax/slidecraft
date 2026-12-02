@@ -2,7 +2,7 @@
 name: start-talk
 description: "Start a new talk interactively from reference documents: Phase 1 aligns on the Red Line story arc and metaphor; Phase 2 co-designs the talk slide by slide with layout selection, minimal text, image placeholders, and spoken stage notes."
 agent: slide-architect
-model: claude-sonnet-4.5
+model: Gemini 4 Neon (copilot)
 ---
 
 Help me start and co-design a new talk interactively using the [start-talk skill](../skills/start-talk/SKILL.md), [matthias_personal_slide_style.md](../../matthias_personal_slide_style.md), and the 14 layout blueprints in [talks/_template/talk.md](../../talks/_template/talk.md).

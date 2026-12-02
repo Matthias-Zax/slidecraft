@@ -2,7 +2,7 @@
 name: rehearse-talk
 description: Review the entire talk's speaker notes, calculate delivery pacing, and provide constructive stage feedback.
 agent: slide-architect
-model: claude-sonnet-4.5
+model: Gemini 4 Neon (copilot)
 ---
 
 Act as my executive speech coach for this conference talk.
