@@ -122,9 +122,10 @@ body {
   pointer-events: auto;
 }
 
-/* slidecraft/src/css/theme-matthias.css */
+/* slidecraft/assets/css/theme-showman.css
+   Showman Slide Style (formerly matthias_personal_slide_style) */
 :root {
-  /* Primary Surfaces & Text (Matthias Personal Style) */
+  /* Primary Surfaces & Text (Showman Style) */
   --bg-primary: #ffffff;
   --bg-dark: #000000;
   --bg-card: #f8f7f4;
@@ -138,13 +139,24 @@ body {
   --text-on-dark: #ffffff;
 
   /* High-Contrast Semantic Accents (mapped to SlideCraft tokens) */
-  --neon-cyan: #0070c0;      /* Link / Reference Blue (#0070C0) */
-  --neon-green: #2e8540;     /* Readable Culture/Activity Green on white (#92D050 on dark) */
-  --neon-amber: #d97706;     /* Readable Trigger/Warning Amber on white (#FFC000 fill) */
-  --neon-magenta: #cc0000;   /* Alert / Vulnerability Red (#FF0000) */
-  --neon-purple: #6a4cad;    /* Secondary Purple (#6A4CAD) */
+  --neon-cyan: #0070c0;
+  --neon-green: #2e8540;
+  --neon-amber: #d97706;
+  --neon-magenta: #cc0000;
+  --neon-purple: #6a4cad;
 
-  /* Raw Matthias Palette Tokens */
+  /* Showman & Legacy Palette Tokens */
+  --showman-yellow: #ffff00;
+  --showman-rbi-yellow: #fee600;
+  --showman-amber: #ffc000;
+  --showman-green: #92d050;
+  --showman-bright-green: #00ff00;
+  --showman-teal: #67d0ab;
+  --showman-red: #ff0000;
+  --showman-blue: #0070c0;
+  --showman-progress: #a9a9a9;
+  --showman-progress-border: #d3d3d3;
+
   --matthias-yellow: #ffff00;
   --matthias-rbi-yellow: #fee600;
   --matthias-amber: #ffc000;
@@ -171,13 +183,11 @@ body {
   line-height: 1.35;
 }
 
-/* Master Slide Canvas (1280x720 16:9) */
 .deck-container {
   background-color: var(--bg-primary);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Standard Light Slide */
 .slide {
   padding: 36px 88px 44px 88px;
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -193,7 +203,7 @@ body {
   transform: scale(1);
 }
 
-/* === Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides === */
+/* Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides */
 .slide.layout-title,
 .slide.layout-closing,
 .slide.layout-math-focus,
@@ -210,7 +220,6 @@ body {
   --neon-magenta: #ff5252;
 }
 
-/* Header (Hidden when slide uses full-bleed custom visual split or hero) */
 .slide-header {
   margin-bottom: 16px;
   position: relative;
@@ -264,9 +273,7 @@ body {
   display: none;
 }
 
-/* === Matthias Visual-First Archetype Classes === */
-
-/* 1. Asymmetric Split: Left Statement (48-54pt) + Right Full-Height Bleed Image */
+/* === Showman Visual-First Archetype Classes === */
 .mz-split-bleed {
   display: grid;
   grid-template-columns: 520px 1fr;
@@ -284,29 +291,16 @@ body {
   color: var(--text-main);
 }
 
-.mz-statement .accent-green {
-  color: #92d050;
-}
-
-.mz-statement .accent-red {
-  color: #ff0000;
-}
-
+.mz-statement .accent-green { color: #92d050; }
+.mz-statement .accent-red { color: #ff0000; }
 .mz-statement .accent-yellow {
   color: #ffff00;
   background: #000000;
   padding: 0 10px;
 }
+.mz-statement .accent-teal { color: #67d0ab; }
+.mz-statement .accent-blue { color: #0070c0; }
 
-.mz-statement .accent-teal {
-  color: #67d0ab;
-}
-
-.mz-statement .accent-blue {
-  color: #0070c0;
-}
-
-/* 2. Giant Number / Incident Callout (66pt-96pt Verdana Bold) */
 .mz-mega-number {
   font-family: var(--font-display);
   font-size: 88px;
@@ -316,7 +310,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* 3. Short Keyword List (max 3-5 items, 28pt-34pt, no paragraphs) */
 .mz-keyword-list {
   list-style: none;
   display: flex;
@@ -355,7 +348,6 @@ body {
   content: '';
 }
 
-/* 4. Visual Stage Frame (Large emotional SVG/illustration container) */
 .mz-visual-frame {
   width: 100%;
   height: 440px;
@@ -375,7 +367,6 @@ body {
   display: block;
 }
 
-/* 5. Dark Prompt / Quote Banner with Sketchy White Underline */
 .mz-prompt-card {
   background: #000000;
   color: #e7e6e6;
@@ -399,14 +390,11 @@ body {
   margin: 28px auto 0 auto;
 }
 
-
-/* Override inline white text inside light slides so existing slide bodies stay crisp black */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color: #ffffff"],
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color:#ffffff"] {
   color: #000000 !important;
 }
 
-/* Card overrides inside light vs dark slides */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber {
   background: #f8f7f4;
   border: 2px solid #d3d3d3;
@@ -438,7 +426,6 @@ body {
   box-shadow: none;
 }
 
-/* Dark slide cards */
 .slide.layout-title .card-cyber,
 .slide.layout-closing .card-cyber,
 .slide.layout-math-focus .card-cyber,
@@ -454,7 +441,6 @@ body {
   box-shadow: none;
 }
 
-/* Metric Value in Matthias Style */
 .slide .metric-value {
   font-family: var(--font-display);
   font-size: 64px;
@@ -467,7 +453,6 @@ body {
   color: #0070c0;
 }
 
-/* Bullet list in Tahoma/Verdana */
 .slide .bullet-list li {
   font-family: var(--font-tech);
   font-size: 20px;
@@ -486,7 +471,6 @@ body {
   color: #0070c0;
 }
 
-/* Callout / Takeaway Arrow Box (=> Conclusion!) */
 .slide .callout {
   font-family: var(--font-display);
   font-weight: 700;
@@ -516,14 +500,12 @@ body {
   color: #000000;
 }
 
-/* Inline code */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) code {
   background: #e7e6e6;
   color: #0070c0;
   font-weight: 600;
 }
 
-/* Multi-line code block & spotlight line overrides */
 .slide pre.code-block code {
   background: transparent !important;
   color: #e2e8f0 !important;
@@ -555,7 +537,6 @@ body {
   color: #8896ab !important;
 }
 
-/* Dark Prompt / Math Block with Sketchy White Underline Rule */
 .slide .math-block {
   background: #000000;
   border: 2px solid #67d0ab;
@@ -566,7 +547,6 @@ body {
   box-shadow: none;
 }
 
-/* Comparison / Swimlane Tables (Matthias Pipeline Style) */
 .slide .table-cyber {
   font-family: var(--font-tech);
   font-size: 17px;
@@ -592,7 +572,6 @@ body {
   background: #f8f7f4;
 }
 
-/* Footer + POWER_USER_PROGRESS_BAR & POWER_USER_PROGRESS_PIE */
 .slide-footer {
   padding-top: 12px;
   border-top: 1px solid #d3d3d3;
@@ -623,18 +602,16 @@ body {
   padding-right: 36px;
 }
 
-/* Bottom Progress Bar (POWER_USER_PROGRESS_BAR @ y=704px, h=16px, fill=#A9A9A9) */
 .slide-progress-bar {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 16px;
-  background: var(--matthias-progress);
+  background: var(--showman-progress);
   z-index: 4;
   transition: width 0.25s ease;
 }
 
-/* Bottom-Right Progress Pie (POWER_USER_PROGRESS_PIE @ x=1246.7, y=686.7, 33.3x33.3px) */
 .slide-progress-pie {
   position: absolute;
   right: 8px;
@@ -642,11 +619,11 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--matthias-progress-border);
+  border: 2px solid var(--showman-progress-border);
   z-index: 5;
 }
 
-/* === Full-Bleed Visual Helper Classes for Matthias Personal Style === */
+/* Full-Bleed Visual Helper Classes */
 .mz-bg-image {
   position: absolute;
   top: 0;
@@ -654,6 +631,7 @@ body {
   width: 1280px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 0;
   pointer-events: none;
 }
@@ -676,6 +654,7 @@ body {
   width: 600px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 1;
   pointer-events: none;
 }
@@ -731,7 +710,6 @@ body {
   margin-bottom: 12px;
 }
 
-/* Hide default header when slide body uses full-bleed custom stage */
 .slide.mz-custom-header .slide-header {
   display: none;
 }
@@ -740,7 +718,7 @@ body {
   position: static;
 }
 
-/* === Matthias Image Placeholder Spec Box === */
+/* Image Placeholder Spec Box */
 .mz-img-placeholder {
   border: 3px dashed #0070c0;
   background: repeating-linear-gradient(
@@ -860,7 +838,7 @@ body {
   opacity: 0.85;
 }
 
-/* === Layout Catalog Grid Helpers (2-Col, 3-Col, 4-Col, Only-Pic, Chapter) === */
+/* Layout Catalog Grid Helpers */
 .mz-layout-header {
   font-family: var(--font-display);
   font-size: 38px;
@@ -909,21 +887,10 @@ body {
   gap: 12px;
 }
 
-.mz-col-card.green {
-  border-top-color: #92d050;
-}
-
-.mz-col-card.amber {
-  border-top-color: #ffc000;
-}
-
-.mz-col-card.teal {
-  border-top-color: #67d0ab;
-}
-
-.mz-col-card.red {
-  border-top-color: #ff0000;
-}
+.mz-col-card.green { border-top-color: #92d050; }
+.mz-col-card.amber { border-top-color: #ffc000; }
+.mz-col-card.teal { border-top-color: #67d0ab; }
+.mz-col-card.red { border-top-color: #ff0000; }
 
 .mz-col-title {
   font-family: var(--font-display);
@@ -1148,6 +1115,124 @@ pre.code-block {
 
 .table-cyber tr:hover td {
   background: rgba(255, 255, 255, 0.02);
+}
+
+/* === Cross-Theme Structural Fallbacks for Business & Retrospective Modes === */
+.biz-stage,
+.retro-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 14px;
+}
+
+.biz-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; flex: 1; }
+.biz-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+.biz-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.biz-card,
+.biz-kpi-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.biz-takeaway {
+  background: var(--bg-card);
+  border-left: 5px solid var(--neon-cyan);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+.retro-sailboat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-zone {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.retro-sticky-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.retro-sticky {
+  background: #fef08a;
+  color: #1e293b;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1 1 180px;
+}
+
+.retro-split-photo {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-photo-frame {
+  background: #ffffff;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.retro-photo-frame img {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.retro-champions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.retro-champion-card {
+  background: var(--bg-card);
+  border: 2px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-priority-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.retro-priority-row {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 /* slidecraft theme-rbi.css
@@ -1539,7 +1624,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 1 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 1 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 9.1%;" title="Progress: 9.1%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 32.7deg, #ffffff 0deg);" title="Slide 1 of 11"></div>
@@ -1571,7 +1656,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 2 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 2 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 18.2%;" title="Progress: 18.2%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 65.5deg, #ffffff 0deg);" title="Slide 2 of 11"></div>
@@ -1599,7 +1684,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 3 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 3 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 27.3%;" title="Progress: 27.3%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 98.2deg, #ffffff 0deg);" title="Slide 3 of 11"></div>
@@ -1632,7 +1717,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 4 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 4 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 36.4%;" title="Progress: 36.4%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 130.9deg, #ffffff 0deg);" title="Slide 4 of 11"></div>
@@ -1657,7 +1742,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 5 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 5 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 45.5%;" title="Progress: 45.5%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 163.6deg, #ffffff 0deg);" title="Slide 5 of 11"></div>
@@ -1683,7 +1768,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 6 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 6 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 54.5%;" title="Progress: 54.5%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 196.4deg, #ffffff 0deg);" title="Slide 6 of 11"></div>
@@ -1711,7 +1796,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 7 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 7 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 63.6%;" title="Progress: 63.6%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 229.1deg, #ffffff 0deg);" title="Slide 7 of 11"></div>
@@ -1739,7 +1824,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 8 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 8 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 72.7%;" title="Progress: 72.7%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 261.8deg, #ffffff 0deg);" title="Slide 8 of 11"></div>
@@ -1769,7 +1854,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 9 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 9 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 81.8%;" title="Progress: 81.8%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 294.5deg, #ffffff 0deg);" title="Slide 9 of 11"></div>
@@ -1796,7 +1881,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 10 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 10 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 90.9%;" title="Progress: 90.9%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 327.3deg, #ffffff 0deg);" title="Slide 10 of 11"></div>
@@ -1826,7 +1911,7 @@ body {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">Raiffeisen Bank International | Agents in Ops</span>
-          <span class="footer-counter">© Matthias Zax • 11 / 11</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 11 / 11</span>
         </footer>
         <div class="slide-progress-bar" style="width: 100.0%;" title="Progress: 100.0%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 11 of 11"></div>

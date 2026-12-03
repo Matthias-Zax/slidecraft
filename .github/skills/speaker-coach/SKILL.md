@@ -7,11 +7,12 @@ description: 'Public speaking coaching, stage directions, pacing guidelines, and
 
 Use this skill when refining speaker notes and stage performance for SlideCraft decks.
 
-## Pacing Rules
+## Mode-Aware Pacing Rules
 
-- **Conference Keynote standard**: 90 to 120 seconds per slide.
-- **Rule of Thumb**: A 30-minute talk should have between 12 and 16 content slides.
-- **Pause before clicking**: Don't speak and advance simultaneously. Click, let the audience glance for 1 second, then deliver.
+- **Showman Keynote (`showman-talk`)**: 90 to 120 seconds per slide (12–16 slides for a 30-minute talk). Voice carries 100% of the story.
+- **Business Briefing (`business-talk`)**: 2 to 3 minutes per slide, reserving 25–30% of total time for stakeholder Q&A and decision alignment.
+- **Retrospective / Checkpoint (`retrospective`)**: 45-second facilitator framing per slide followed by 2–5 minutes of open room discussion, thumbs-checks, or live volunteer capture (`E` in Presenter Mode).
+- **Pause before clicking**: Don't speak and advance simultaneously. Click, let the room scan for 1 second, then speak or invite voices in.
 
 ## Stage Cue Notation
 
@@ -31,5 +32,5 @@ Always format physical stage cues in brackets so the Presenter Cockpit can rende
 
 ## Example
 
-Use the spoken narrative and `[STAGE: ...]` cues in the [opening template slide](../../../talks/_template/slides/01-title-cover/01-header-title-slide.md) as an example when preparing speaker notes.
+Use the spoken narrative and `[STAGE: ...]` cues in the [Showman opening template slide](../../../talks/_templates/showman-talk/slides/01-title-cover/01-header-title-slide.md) or the [Checkpoint Champions slide](../../../talks/_templates/retrospective/slides/04-look-ahead/01-champions-and-owners.md) as examples when preparing speaker notes.
 

@@ -3,11 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matthias Slide Layout Catalog (_template) - Audience View</title>
+  <title>Showman Talk Layout Catalog (showman-talk) - Interactive Deck</title>
   <style>
-    /* slidecraft/src/css/theme-matthias.css */
+    /* slidecraft/src/css/common.css
+   Shared structural foundation & SlideCraft brand mark for all themes.
+   Always loaded BEFORE any theme-*.css file. */
+
 :root {
-  /* Primary Surfaces & Text (Matthias Personal Style) */
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-aspect: calc(16 / 9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Master Slide Canvas (1280x720 16:9) */
+.deck-container {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* Body & Content */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Footer */
+.slide-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Subtle "Created with SlideCraft" product mark */
+.slidecraft-brand {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.slidecraft-brand::after {
+  content: '•';
+  margin-left: 8px;
+  opacity: 0.6;
+}
+
+.deck-container.no-brand .slidecraft-brand {
+  display: none;
+}
+
+/* Blackout overlay for projector */
+.blackout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.blackout-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* slidecraft/assets/css/theme-showman.css
+   Showman Slide Style (formerly matthias_personal_slide_style) */
+:root {
+  /* Primary Surfaces & Text (Showman Style) */
   --bg-primary: #ffffff;
   --bg-dark: #000000;
   --bg-card: #f8f7f4;
@@ -21,13 +139,24 @@
   --text-on-dark: #ffffff;
 
   /* High-Contrast Semantic Accents (mapped to SlideCraft tokens) */
-  --neon-cyan: #0070c0;      /* Link / Reference Blue (#0070C0) */
-  --neon-green: #2e8540;     /* Readable Culture/Activity Green on white (#92D050 on dark) */
-  --neon-amber: #d97706;     /* Readable Trigger/Warning Amber on white (#FFC000 fill) */
-  --neon-magenta: #cc0000;   /* Alert / Vulnerability Red (#FF0000) */
-  --neon-purple: #6a4cad;    /* Secondary Purple (#6A4CAD) */
+  --neon-cyan: #0070c0;
+  --neon-green: #2e8540;
+  --neon-amber: #d97706;
+  --neon-magenta: #cc0000;
+  --neon-purple: #6a4cad;
 
-  /* Raw Matthias Palette Tokens */
+  /* Showman & Legacy Palette Tokens */
+  --showman-yellow: #ffff00;
+  --showman-rbi-yellow: #fee600;
+  --showman-amber: #ffc000;
+  --showman-green: #92d050;
+  --showman-bright-green: #00ff00;
+  --showman-teal: #67d0ab;
+  --showman-red: #ff0000;
+  --showman-blue: #0070c0;
+  --showman-progress: #a9a9a9;
+  --showman-progress-border: #d3d3d3;
+
   --matthias-yellow: #ffff00;
   --matthias-rbi-yellow: #fee600;
   --matthias-amber: #ffc000;
@@ -44,16 +173,6 @@
   --font-body: 'Verdana', 'Tahoma', Geneva, sans-serif;
   --font-tech: 'Tahoma', 'Verdana', Geneva, sans-serif;
   --font-mono: 'Consolas', 'JetBrains Mono', 'Fira Code', monospace;
-
-  --slide-width: 1280px;
-  --slide-height: 720px;
-  --slide-aspect: calc(16 / 9);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
@@ -62,36 +181,15 @@ body {
   font-family: var(--font-body);
   font-size: 22px;
   line-height: 1.35;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
 }
 
-/* Master Slide Canvas (1280x720 16:9) */
 .deck-container {
-  width: var(--slide-width);
-  height: var(--slide-height);
-  position: relative;
-  overflow: hidden;
   background-color: var(--bg-primary);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Standard Light Slide */
 .slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   padding: 36px 88px 44px 88px;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
   transform: scale(0.99);
   background: var(--bg-primary);
@@ -105,7 +203,7 @@ body {
   transform: scale(1);
 }
 
-/* === Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides === */
+/* Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides */
 .slide.layout-title,
 .slide.layout-closing,
 .slide.layout-math-focus,
@@ -122,7 +220,6 @@ body {
   --neon-magenta: #ff5252;
 }
 
-/* Header (Hidden when slide uses full-bleed custom visual split or hero) */
 .slide-header {
   margin-bottom: 16px;
   position: relative;
@@ -176,9 +273,7 @@ body {
   display: none;
 }
 
-/* === Matthias Visual-First Archetype Classes === */
-
-/* 1. Asymmetric Split: Left Statement (48-54pt) + Right Full-Height Bleed Image */
+/* === Showman Visual-First Archetype Classes === */
 .mz-split-bleed {
   display: grid;
   grid-template-columns: 520px 1fr;
@@ -196,29 +291,16 @@ body {
   color: var(--text-main);
 }
 
-.mz-statement .accent-green {
-  color: #92d050;
-}
-
-.mz-statement .accent-red {
-  color: #ff0000;
-}
-
+.mz-statement .accent-green { color: #92d050; }
+.mz-statement .accent-red { color: #ff0000; }
 .mz-statement .accent-yellow {
   color: #ffff00;
   background: #000000;
   padding: 0 10px;
 }
+.mz-statement .accent-teal { color: #67d0ab; }
+.mz-statement .accent-blue { color: #0070c0; }
 
-.mz-statement .accent-teal {
-  color: #67d0ab;
-}
-
-.mz-statement .accent-blue {
-  color: #0070c0;
-}
-
-/* 2. Giant Number / Incident Callout (66pt-96pt Verdana Bold) */
 .mz-mega-number {
   font-family: var(--font-display);
   font-size: 88px;
@@ -228,7 +310,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* 3. Short Keyword List (max 3-5 items, 28pt-34pt, no paragraphs) */
 .mz-keyword-list {
   list-style: none;
   display: flex;
@@ -267,7 +348,6 @@ body {
   content: '';
 }
 
-/* 4. Visual Stage Frame (Large emotional SVG/illustration container) */
 .mz-visual-frame {
   width: 100%;
   height: 440px;
@@ -287,7 +367,6 @@ body {
   display: block;
 }
 
-/* 5. Dark Prompt / Quote Banner with Sketchy White Underline */
 .mz-prompt-card {
   background: #000000;
   color: #e7e6e6;
@@ -311,24 +390,11 @@ body {
   margin: 28px auto 0 auto;
 }
 
-
-/* Body & Content */
-.slide-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
-/* Override inline white text inside light slides so existing slide bodies stay crisp black */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color: #ffffff"],
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color:#ffffff"] {
   color: #000000 !important;
 }
 
-/* Card overrides inside light vs dark slides */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber {
   background: #f8f7f4;
   border: 2px solid #d3d3d3;
@@ -360,7 +426,6 @@ body {
   box-shadow: none;
 }
 
-/* Dark slide cards */
 .slide.layout-title .card-cyber,
 .slide.layout-closing .card-cyber,
 .slide.layout-math-focus .card-cyber,
@@ -376,7 +441,6 @@ body {
   box-shadow: none;
 }
 
-/* Metric Value in Matthias Style */
 .slide .metric-value {
   font-family: var(--font-display);
   font-size: 64px;
@@ -389,7 +453,6 @@ body {
   color: #0070c0;
 }
 
-/* Bullet list in Tahoma/Verdana */
 .slide .bullet-list li {
   font-family: var(--font-tech);
   font-size: 20px;
@@ -408,7 +471,6 @@ body {
   color: #0070c0;
 }
 
-/* Callout / Takeaway Arrow Box (=> Conclusion!) */
 .slide .callout {
   font-family: var(--font-display);
   font-weight: 700;
@@ -438,14 +500,43 @@ body {
   color: #000000;
 }
 
-/* Inline code */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) code {
   background: #e7e6e6;
   color: #0070c0;
   font-weight: 600;
 }
 
-/* Dark Prompt / Math Block with Sketchy White Underline Rule */
+.slide pre.code-block code {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  padding: 0;
+  font-weight: 400;
+}
+
+.slide pre.code-block .code-hl {
+  display: inline-block;
+  background: rgba(254, 230, 0, 0.2);
+  color: #ffff00 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #ffff00;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-hl-green {
+  display: inline-block;
+  background: rgba(146, 208, 80, 0.2);
+  color: #92d050 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #92d050;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-dim {
+  color: #8896ab !important;
+}
+
 .slide .math-block {
   background: #000000;
   border: 2px solid #67d0ab;
@@ -456,7 +547,6 @@ body {
   box-shadow: none;
 }
 
-/* Comparison / Swimlane Tables (Matthias Pipeline Style) */
 .slide .table-cyber {
   font-family: var(--font-tech);
   font-size: 17px;
@@ -482,19 +572,12 @@ body {
   background: #f8f7f4;
 }
 
-/* Footer + POWER_USER_PROGRESS_BAR & POWER_USER_PROGRESS_PIE */
 .slide-footer {
-  margin-top: auto;
   padding-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   border-top: 1px solid #d3d3d3;
   font-family: var(--font-tech);
   font-size: 12px;
   color: var(--text-muted);
-  position: relative;
-  z-index: 2;
 }
 
 .slide.layout-title .slide-footer,
@@ -515,25 +598,20 @@ body {
 }
 
 .footer-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-weight: 700;
   padding-right: 36px;
 }
 
-/* Bottom Progress Bar (POWER_USER_PROGRESS_BAR @ y=704px, h=16px, fill=#A9A9A9) */
 .slide-progress-bar {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 16px;
-  background: var(--matthias-progress);
+  background: var(--showman-progress);
   z-index: 4;
   transition: width 0.25s ease;
 }
 
-/* Bottom-Right Progress Pie (POWER_USER_PROGRESS_PIE @ x=1246.7, y=686.7, 33.3x33.3px) */
 .slide-progress-pie {
   position: absolute;
   right: 8px;
@@ -541,11 +619,11 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--matthias-progress-border);
+  border: 2px solid var(--showman-progress-border);
   z-index: 5;
 }
 
-/* === Full-Bleed Visual Helper Classes for Matthias Personal Style === */
+/* Full-Bleed Visual Helper Classes */
 .mz-bg-image {
   position: absolute;
   top: 0;
@@ -553,6 +631,7 @@ body {
   width: 1280px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 0;
   pointer-events: none;
 }
@@ -575,6 +654,7 @@ body {
   width: 600px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 1;
   pointer-events: none;
 }
@@ -630,12 +710,15 @@ body {
   margin-bottom: 12px;
 }
 
-/* Hide default header when slide body uses full-bleed custom stage */
 .slide.mz-custom-header .slide-header {
   display: none;
 }
 
-/* === Matthias Image Placeholder Spec Box === */
+.slide.mz-custom-header .slide-body {
+  position: static;
+}
+
+/* Image Placeholder Spec Box */
 .mz-img-placeholder {
   border: 3px dashed #0070c0;
   background: repeating-linear-gradient(
@@ -755,7 +838,7 @@ body {
   opacity: 0.85;
 }
 
-/* === Layout Catalog Grid Helpers (2-Col, 3-Col, 4-Col, Only-Pic, Chapter) === */
+/* Layout Catalog Grid Helpers */
 .mz-layout-header {
   font-family: var(--font-display);
   font-size: 38px;
@@ -804,21 +887,10 @@ body {
   gap: 12px;
 }
 
-.mz-col-card.green {
-  border-top-color: #92d050;
-}
-
-.mz-col-card.amber {
-  border-top-color: #ffc000;
-}
-
-.mz-col-card.teal {
-  border-top-color: #67d0ab;
-}
-
-.mz-col-card.red {
-  border-top-color: #ff0000;
-}
+.mz-col-card.green { border-top-color: #92d050; }
+.mz-col-card.amber { border-top-color: #ffc000; }
+.mz-col-card.teal { border-top-color: #67d0ab; }
+.mz-col-card.red { border-top-color: #ff0000; }
 
 .mz-col-title {
   font-family: var(--font-display);
@@ -826,25 +898,6 @@ body {
   font-weight: 700;
   color: var(--text-main);
   text-align: center;
-}
-
-/* Blackout overlay for projector */
-.blackout-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: #000000;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.blackout-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
 }
 
     /* slidecraft/src/css/components.css */
@@ -1064,12 +1117,130 @@ pre.code-block {
   background: rgba(255, 255, 255, 0.02);
 }
 
+/* === Cross-Theme Structural Fallbacks for Business & Retrospective Modes === */
+.biz-stage,
+.retro-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 14px;
+}
+
+.biz-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; flex: 1; }
+.biz-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+.biz-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.biz-card,
+.biz-kpi-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.biz-takeaway {
+  background: var(--bg-card);
+  border-left: 5px solid var(--neon-cyan);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+.retro-sailboat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-zone {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.retro-sticky-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.retro-sticky {
+  background: #fef08a;
+  color: #1e293b;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1 1 180px;
+}
+
+.retro-split-photo {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-photo-frame {
+  background: #ffffff;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.retro-photo-frame img {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.retro-champions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.retro-champion-card {
+  background: var(--bg-card);
+  border: 2px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-priority-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.retro-priority-row {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
   </style>
 </head>
 <body>
   <div id="blackoutOverlay" class="blackout-overlay"></div>
   <div class="deck-container">
-          <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/01-header-title-slide.md">
+    <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="1. Title &amp; Bio" data-source-file="talks/_templates/showman-talk/slides/01-title-cover/01-header-title-slide.md">
         <header class="slide-header">
           <div class="slide-tag">1. Title &amp; Bio</div>
           <h1 class="slide-title">[Layout 01] Header / Title Cover Slide</h1>
@@ -1094,13 +1265,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 01: Header / Title Cover] ? ? by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 1 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 1 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 7.1%;" title="Progress: 7.1%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 25.7deg, #ffffff 0deg);" title="Slide 1 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/02-who-am-i-bio.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Title &amp; Bio" data-source-file="talks/_templates/showman-talk/slides/01-title-cover/02-who-am-i-bio.md">
         <header class="slide-header">
           <div class="slide-tag">1. Title &amp; Bio</div>
           <h1 class="slide-title">[Layout 02] Who am I? (Speaker Bio)</h1>
@@ -1133,13 +1304,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 02: Who am I? Bio] ? LinkedIn &amp; X/Twitter</span>
-          <span class="footer-counter">? Matthias Zax ? 2 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 2 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 14.3%;" title="Progress: 14.3%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 51.4deg, #ffffff 0deg);" title="Slide 2 of 14"></div>
       </section>
 
-      <section class="slide layout-title mz-custom-header" id="slide-3" data-index="2" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/01-chapter-lower-banner.md">
+      <section class="slide layout-title mz-custom-header" id="slide-3" data-index="2" data-chapter="2. Chapter Slides" data-source-file="talks/_templates/showman-talk/slides/02-chapter-dividers/01-chapter-lower-banner.md">
         <header class="slide-header">
           <div class="slide-tag">2. Chapter Slides</div>
           <h1 class="slide-title">[Layout 03] Chapter Slide (Warm Lower Banner)</h1>
@@ -1161,13 +1332,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 03: Chapter Slide ? Lower Banner]</span>
-          <span class="footer-counter">? Matthias Zax ? 3 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 3 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 21.4%;" title="Progress: 21.4%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 77.1deg, #ffffff 0deg);" title="Slide 3 of 14"></div>
       </section>
 
-      <section class="slide layout-math-focus mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/02-chapter-mega-dark.md">
+      <section class="slide layout-math-focus mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Chapter Slides" data-source-file="talks/_templates/showman-talk/slides/02-chapter-dividers/02-chapter-mega-dark.md">
         <header class="slide-header">
           <div class="slide-tag">2. Chapter Slides</div>
           <h1 class="slide-title">[Layout 04] Chapter Slide (Dark Mega Hero)</h1>
@@ -1192,13 +1363,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 04: Chapter Slide ? Dark Mega Hero]</span>
-          <span class="footer-counter">? Matthias Zax ? 4 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 4 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 28.6%;" title="Progress: 28.6%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 102.9deg, #ffffff 0deg);" title="Slide 4 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/01-statement-and-pic.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="3. Text &amp; Pic" data-source-file="talks/_templates/showman-talk/slides/03-text-and-pic/01-statement-and-pic.md">
         <header class="slide-header">
           <div class="slide-tag">3. Text &amp; Pic</div>
           <h1 class="slide-title">[Layout 05] Text &amp; Pic: Big Statement + Right Pic</h1>
@@ -1220,13 +1391,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 05: Big Statement + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 5 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 5 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 35.7%;" title="Progress: 35.7%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 128.6deg, #ffffff 0deg);" title="Slide 5 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-6" data-index="5" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/02-keywords-and-pic.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-6" data-index="5" data-chapter="3. Text &amp; Pic" data-source-file="talks/_templates/showman-talk/slides/03-text-and-pic/02-keywords-and-pic.md">
         <header class="slide-header">
           <div class="slide-tag">3. Text &amp; Pic</div>
           <h1 class="slide-title">[Layout 06] Text &amp; Pic: Short Keywords + =&gt; Arrow + Pic</h1>
@@ -1254,13 +1425,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 06: Short Keywords + =&gt; Takeaway + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 6 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 6 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 42.9%;" title="Progress: 42.9%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 154.3deg, #ffffff 0deg);" title="Slide 6 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/03-mega-number-and-pic.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="3. Text &amp; Pic" data-source-file="talks/_templates/showman-talk/slides/03-text-and-pic/03-mega-number-and-pic.md">
         <header class="slide-header">
           <div class="slide-tag">3. Text &amp; Pic</div>
           <h1 class="slide-title">[Layout 07] Text &amp; Pic: Mega Number / Incident + Pic</h1>
@@ -1290,13 +1461,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 07: Mega Number / Case Study + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 7 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 7 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 50.0%;" title="Progress: 50.0%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 7 of 14"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/01-two-cols.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="4. Multi-Column" data-source-file="talks/_templates/showman-talk/slides/04-columns/01-two-cols.md">
         <header class="slide-header">
           <div class="slide-tag">4. Multi-Column</div>
           <h1 class="slide-title">[Layout 08] 2 Columns (2-Cols Visual Comparison)</h1>
@@ -1331,13 +1502,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 08: 2 Columns ? Side-by-Side Comparison]</span>
-          <span class="footer-counter">? Matthias Zax ? 8 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 8 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 57.1%;" title="Progress: 57.1%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 205.7deg, #ffffff 0deg);" title="Slide 8 of 14"></div>
       </section>
 
-      <section class="slide layout-3col mz-custom-header" id="slide-9" data-index="8" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/02-three-cols.md">
+      <section class="slide layout-3col mz-custom-header" id="slide-9" data-index="8" data-chapter="4. Multi-Column" data-source-file="talks/_templates/showman-talk/slides/04-columns/02-three-cols.md">
         <header class="slide-header">
           <div class="slide-tag">4. Multi-Column</div>
           <h1 class="slide-title">[Layout 09] 3 Columns (3-Cols Visual Pillars)</h1>
@@ -1381,13 +1552,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 09: 3 Columns ? Three Visual Pillars / Icons]</span>
-          <span class="footer-counter">? Matthias Zax ? 9 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 9 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 64.3%;" title="Progress: 64.3%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 231.4deg, #ffffff 0deg);" title="Slide 9 of 14"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-10" data-index="9" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/03-four-cols.md">
+      <section class="slide layout-single mz-custom-header" id="slide-10" data-index="9" data-chapter="4. Multi-Column" data-source-file="talks/_templates/showman-talk/slides/04-columns/03-four-cols.md">
         <header class="slide-header">
           <div class="slide-tag">4. Multi-Column</div>
           <h1 class="slide-title">[Layout 10] 4 Columns (4-Cols / Four Fists)</h1>
@@ -1440,13 +1611,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 10: 4 Columns ? Four Fists / Timeline Strip]</span>
-          <span class="footer-counter">? Matthias Zax ? 10 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 10 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 71.4%;" title="Progress: 71.4%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 257.1deg, #ffffff 0deg);" title="Slide 10 of 14"></div>
       </section>
 
-      <section class="slide layout-title mz-custom-header" id="slide-11" data-index="10" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/01-only-pic-fullbleed.md">
+      <section class="slide layout-title mz-custom-header" id="slide-11" data-index="10" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_templates/showman-talk/slides/05-visual-and-quotes/01-only-pic-fullbleed.md">
         <header class="slide-header">
           <div class="slide-tag">5. Visual &amp; Quote</div>
           <h1 class="slide-title">[Layout 11] Only Pic (Full-Bleed 1280?720)</h1>
@@ -1462,13 +1633,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 11: Only Pic ? Full-Bleed 1280?720]</span>
-          <span class="footer-counter">? Matthias Zax ? 11 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 11 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 78.6%;" title="Progress: 78.6%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 282.9deg, #ffffff 0deg);" title="Slide 11 of 14"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-12" data-index="11" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/02-only-pic-framed.md">
+      <section class="slide layout-single mz-custom-header" id="slide-12" data-index="11" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_templates/showman-talk/slides/05-visual-and-quotes/02-only-pic-framed.md">
         <header class="slide-header">
           <div class="slide-tag">5. Visual &amp; Quote</div>
           <h1 class="slide-title">[Layout 12] Only Pic + Short Top Headline</h1>
@@ -1490,13 +1661,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 12: Short Headline + Centered Pic / Diagram]</span>
-          <span class="footer-counter">? Matthias Zax ? 12 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 12 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 85.7%;" title="Progress: 85.7%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 308.6deg, #ffffff 0deg);" title="Slide 12 of 14"></div>
       </section>
 
-      <section class="slide layout-math-focus mz-custom-header" id="slide-13" data-index="12" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/03-dark-prompt-or-quote.md">
+      <section class="slide layout-math-focus mz-custom-header" id="slide-13" data-index="12" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_templates/showman-talk/slides/05-visual-and-quotes/03-dark-prompt-or-quote.md">
         <header class="slide-header">
           <div class="slide-tag">5. Visual &amp; Quote</div>
           <h1 class="slide-title">[Layout 13] Dark Prompt / Quote / Formula Card</h1>
@@ -1520,13 +1691,13 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 13: Dark Prompt / Quote Card]</span>
-          <span class="footer-counter">? Matthias Zax ? 13 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 13 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 92.9%;" title="Progress: 92.9%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 334.3deg, #ffffff 0deg);" title="Slide 13 of 14"></div>
       </section>
 
-      <section class="slide layout-closing mz-custom-header" id="slide-14" data-index="13" data-chapter="6. Closing" data-source-file="talks/_template/slides/06-closing/01-closing-thank-you.md">
+      <section class="slide layout-closing mz-custom-header" id="slide-14" data-index="13" data-chapter="6. Closing" data-source-file="talks/_templates/showman-talk/slides/06-closing/01-closing-thank-you.md">
         <header class="slide-header">
           <div class="slide-tag">6. Closing</div>
           <h1 class="slide-title">[Layout 14] Closing / Thank You &amp; Q&amp;A</h1>
@@ -1556,16 +1727,17 @@ pre.code-block {
         </div>
         <footer class="slide-footer">
           <span class="footer-quote">[Layout 14: Closing &amp; Q&amp;A] ? LinkedIn: matthias-zax-40520183 ? X: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 14 / 14</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 14 / 14</span>
         </footer>
         <div class="slide-progress-bar" style="width: 100.0%;" title="Progress: 100.0%"></div>
         <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 14 of 14"></div>
       </section>
+
   </div>
 
   <script>
-    window.SLIDECRAFT_CHANNEL = 'slidecraft:_template';
-    window.SLIDECRAFT_STANDALONE = false;
+    window.SLIDECRAFT_CHANNEL = 'slidecraft:_templates/showman-talk';
+    window.SLIDECRAFT_STANDALONE = true;
   </script>
   <script>
     // slidecraft/src/js/sync-engine.js

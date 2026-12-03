@@ -18,19 +18,22 @@ description: 'Generate self-contained SlideCraft HTML presentations from Markdow
 - Generator script:
   - [generate_talk.py](./scripts/generate_talk.py) — CLI generator supporting selectable themes via `talk.md` (`theme:`) or `--theme <name>` (`--list-themes` lists registered themes).
 - Presentation styles (from the [slide-components skill](../slide-components/SKILL.md)):
-  - [theme-matthias.css](../slide-components/assets/css/theme-matthias.css) (`matthias` / `matthias_personal_slide_style`)
-  - [theme-matthias-cyberpunk.css](../slide-components/assets/css/theme-matthias-cyberpunk.css) (`matthias-cyberpunk` overlay)
+  - [theme-showman.css](../slide-components/assets/css/theme-showman.css) (`showman`, plus legacy aliases `matthias` / `matthias_personal_slide_style`)
+  - [theme-business.css](../slide-components/assets/css/theme-business.css) (`business`)
+  - [theme-retrospective.css](../slide-components/assets/css/theme-retrospective.css) (`retrospective` / `retro` / `checkpoint`)
+  - [theme-rbi.css](../slide-components/assets/css/theme-rbi.css) (`rbi`)
+  - [theme-matthias-cyberpunk.css](../slide-components/assets/css/theme-matthias-cyberpunk.css) (`showman-cyberpunk` / `matthias-cyberpunk` overlay)
   - [theme-cyberpunk.css](../slide-components/assets/css/theme-cyberpunk.css) (`cyberpunk`)
   - [components.css](../slide-components/assets/css/components.css)
   - [presenter.css](../slide-components/assets/css/presenter.css)
 
-Run [generate_talk.py](./scripts/generate_talk.py) (or read the native `.html`, `.js`, and `.css` asset files directly) when generating HTML outputs under `dist/<talk-name>/` (or `dist/<talk-name>-<theme>/` when overriding with `--theme`).
+Run [generate_talk.py](./scripts/generate_talk.py) (or read the native `.html`, `.js`, and `.css` asset files directly) when generating HTML outputs under `dist/<talk-name>/` (or `dist/<talk-name>-<theme>/` when overriding with `--theme`). Relative media paths under `assets/`, `bilder/`, `media/`, and `images/` inside a talk folder are automatically base64-inlined into the generated HTML files.
 
 ## Theme Selection
 
 Register new themes in `THEMES` inside [generate_talk.py](./scripts/generate_talk.py) and place their stylesheets under [slide-components/assets/css/](../slide-components/assets/css/):
 
-- **Per-talk default**: Set `theme:` in `talks/<talk-name>/talk.md` (e.g. `matthias`, `matthias-cyberpunk`, `cyberpunk`) — outputs to `dist/<talk-name>/`.
+- **Per-talk default**: Set `theme:` in `talks/<talk-name>/talk.md` (e.g. `showman`, `business`, `retrospective`, `rbi`, `showman-cyberpunk`, `cyberpunk`) — outputs to `dist/<talk-name>/`.
 - **Build-time override**: Pass `--theme <name>` to [generate_talk.py](./scripts/generate_talk.py) — outputs to `dist/<talk-name>-<theme>/` with its own sync channel (`slidecraft:<talk-name>-<theme>`) so multiple designs can coexist side by side.
 
 ## Generation Workflow

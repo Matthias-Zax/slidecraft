@@ -1,16 +1,16 @@
 ---
 schema: slidecraft-slide-edits/v1
-talk: _template
+talk: _templates/showman-talk
 exported_at: 2026-11-03T10:15:00.000Z
 total_slides_edited: 1
 ---
 
 # SlideCraft Presenter Slide Edits
 
-> **How to apply**: Run `/apply-slide-edits` with this Markdown file attached to apply all changes back to `talks/_template/slides/**/*.md` and regenerate `dist/_template/`.
+> **How to apply**: Run `/apply-slide-edits` with this Markdown file attached to apply all changes back to `talks/<talk-name>/slides/**/*.md` and regenerate `dist/<talk-name>/`.
 
-## 1. `talks/_template/slides/02-deep-dive/01-core-mechanism.md` — Slide 1 of 1 (`#slide-3`)
-- **Source File**: `talks/_template/slides/02-deep-dive/01-core-mechanism.md`
+## 1. `talks/_templates/showman-talk/slides/03-text-and-pic/01-statement-and-pic.md` — Slide 1 of 1 (`#slide-5`)
+- **Source File**: `talks/_templates/showman-talk/slides/03-text-and-pic/01-statement-and-pic.md`
 - **Chapter**: Deep Dive
 - **Slide in Chapter**: 1 of 1 (Global `#slide-3`)
 - **Slide Title**: The Underlying Mechanism

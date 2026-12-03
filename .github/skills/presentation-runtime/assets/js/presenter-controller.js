@@ -179,7 +179,7 @@
   function extractKeyBulletsFromSlide(slideEl) {
     if (!slideEl) return [];
     const bullets = [];
-    slideEl.querySelectorAll('li, h3, .metric-label, .callout').forEach(el => {
+    slideEl.querySelectorAll('li, h3, .metric-label, .callout, .mz-statement, .biz-card-title, .retro-sticky, .retro-champion-topic').forEach(el => {
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (txt && txt.length > 4 && bullets.length < 4) {
         bullets.push(txt.slice(0, 120));
@@ -202,6 +202,30 @@
     '.metric-label',
     '.metric-desc',
     '.callout',
+    '.mz-statement',
+    '.mz-layout-header',
+    '.mz-col-title',
+    '.mz-mega-number',
+    '.mz-prompt-card',
+    '.biz-eyebrow',
+    '.biz-title',
+    '.biz-subtitle',
+    '.biz-card-title',
+    '.biz-kpi-value',
+    '.biz-kpi-label',
+    '.biz-kpi-delta',
+    '.biz-takeaway',
+    '.retro-kicker',
+    '.retro-title',
+    '.retro-subtitle',
+    '.retro-zone-title',
+    '.retro-sticky',
+    '.retro-photo-caption',
+    '.retro-champion-topic',
+    '.retro-champion-scope',
+    '.retro-owner',
+    '.retro-votes',
+    '.retro-prompt-banner',
     'h1',
     'h2',
     'h3',
@@ -217,6 +241,18 @@
     '.metric-box',
     '.callout',
     '.math-block',
+    '.mz-col-card',
+    '.mz-left-stage',
+    '.mz-img-placeholder',
+    '.biz-card',
+    '.biz-kpi-card',
+    '.biz-takeaway',
+    '.retro-zone',
+    '.retro-sticky',
+    '.retro-photo-frame',
+    '.retro-priority-row',
+    '.retro-champion-card',
+    '.retro-prompt-banner',
     '.slide-header',
     '.slide-footer',
     'table',

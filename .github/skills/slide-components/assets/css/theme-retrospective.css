@@ -1,0 +1,500 @@
+/* slidecraft/assets/css/theme-retrospective.css
+   Retrospective & Checkpoint Style — Warm Whiteboard dot-grid, sticky notes,
+   flipchart Polaroids, dot-voting badges, champion cards & facilitation prompts */
+:root {
+  --bg-primary: #faf7f0;
+  --bg-dark: #1c1917;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f0e6;
+  --bg-surface: #efeadd;
+
+  --text-main: #1e293b;
+  --text-dim: #334155;
+  --text-muted: #57534e;
+  --text-on-dark: #fafaf9;
+
+  /* Workshop Sticky Palette */
+  --sticky-yellow: #fef08a;
+  --sticky-yellow-border: #eab308;
+  --sticky-green: #bbf7d0;
+  --sticky-green-border: #16a34a;
+  --sticky-pink: #fecdd3;
+  --sticky-pink-border: #e11d48;
+  --sticky-orange: #fed7aa;
+  --sticky-orange-border: #ea580c;
+  --sticky-blue: #bae6fd;
+  --sticky-blue-border: #0284c7;
+  --sticky-purple: #e9d5ff;
+  --sticky-purple-border: #9333ea;
+
+  --neon-cyan: #0284c7;
+  --neon-green: #15803d;
+  --neon-amber: #d97706;
+  --neon-magenta: #e11d48;
+
+  --font-display: 'Verdana', 'Segoe UI', 'Tahoma', sans-serif;
+  --font-body: 'Segoe UI', 'Verdana', 'Tahoma', sans-serif;
+  --font-tech: 'Tahoma', 'Segoe UI', sans-serif;
+  --font-mono: 'Consolas', 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: #171412;
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.38;
+}
+
+/* Warm Whiteboard Dot-Grid Canvas */
+.slide {
+  padding: 28px 56px 38px 56px;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(#d8d0c0 1.45px, transparent 1.45px);
+  background-size: 22px 22px;
+  color: var(--text-main);
+}
+
+/* Warm Chalkboard Cover, Divider & Open-Mic Prompt Slides */
+.slide.layout-title,
+.slide.layout-closing,
+.slide.layout-math-focus,
+.slide.slide-dark {
+  background-color: #1c1917;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.35px, transparent 1.35px);
+  background-size: 22px 22px;
+  color: #fafaf9;
+  --text-main: #fafaf9;
+  --text-dim: #e7e5e4;
+  --text-muted: #a8a29e;
+  --bg-card: #292524;
+}
+
+/* Protect white text inside dark badges/owners on light whiteboard slides */
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body .retro-owner,
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body .retro-votes,
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body .retro-prompt-banner {
+  color: #ffffff !important;
+}
+
+.slide-progress-bar {
+  height: 8px;
+  background: linear-gradient(90deg, #eab308 0%, #16a34a 55%, #0284c7 100%);
+}
+
+.slide-progress-pie {
+  display: none;
+}
+
+.slide-footer {
+  padding-top: 8px;
+  border-top: 1px dashed #c7beae;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.slide.layout-title .slide-footer,
+.slide.layout-closing .slide-footer,
+.slide.slide-dark .slide-footer {
+  border-top-color: #44403c;
+}
+
+.footer-counter {
+  padding-right: 0;
+}
+
+/* === Retrospective Stage & Header === */
+.retro-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 14px;
+}
+
+.retro-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 2px solid #e2dacb;
+  padding-bottom: 8px;
+}
+
+.retro-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.retro-kicker {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--sticky-yellow);
+  color: #1c1917 !important;
+  border: 2px solid #1c1917;
+  padding: 3px 10px;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #1c1917;
+}
+
+.retro-title {
+  font-family: var(--font-display);
+  font-size: 31px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.retro-marker {
+  background: linear-gradient(transparent 58%, #fef08a 58%);
+  padding: 0 4px;
+}
+
+.retro-subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* === Workshop Sticky Notes === */
+.retro-sticky-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: flex-start;
+}
+
+.retro-sticky {
+  background: var(--sticky-yellow);
+  border-bottom: 3px solid var(--sticky-yellow-border);
+  color: #1e293b !important;
+  padding: 10px 13px;
+  border-radius: 2px 2px 8px 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 2px 4px 10px rgba(28, 25, 23, 0.12);
+  position: relative;
+  flex: 1 1 180px;
+}
+
+.retro-sticky:nth-child(odd) {
+  transform: rotate(-0.45deg);
+}
+
+.retro-sticky:nth-child(even) {
+  transform: rotate(0.45deg);
+}
+
+.retro-sticky.green {
+  background: var(--sticky-green);
+  border-bottom-color: var(--sticky-green-border);
+}
+
+.retro-sticky.pink {
+  background: var(--sticky-pink);
+  border-bottom-color: var(--sticky-pink-border);
+}
+
+.retro-sticky.orange {
+  background: var(--sticky-orange);
+  border-bottom-color: var(--sticky-orange-border);
+}
+
+.retro-sticky.blue {
+  background: var(--sticky-blue);
+  border-bottom-color: var(--sticky-blue-border);
+}
+
+.retro-sticky.purple {
+  background: var(--sticky-purple);
+  border-bottom-color: var(--sticky-purple-border);
+}
+
+.retro-sticky strong {
+  color: #0f172a !important;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* === Sailboat 4-Quadrant Board === */
+.retro-sailboat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-zone {
+  background: rgba(255, 255, 255, 0.86);
+  border: 2px solid #d6cfc2;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 3px 10px rgba(28, 25, 23, 0.05);
+  overflow: hidden;
+}
+
+.retro-zone.sun { border-top: 5px solid #eab308; }
+.retro-zone.wind { border-top: 5px solid #16a34a; }
+.retro-zone.anchor { border-top: 5px solid #e11d48; }
+.retro-zone.iceberg { border-top: 5px solid #ea580c; }
+.retro-zone.blue { border-top: 5px solid #0284c7; }
+.retro-zone.purple { border-top: 5px solid #9333ea; }
+
+.retro-zone-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e293b !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* === Flipchart / Polaroid Photo Frame + Synthesis Split === */
+.retro-split-photo {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.retro-photo-frame {
+  background: #ffffff;
+  border: 2px solid #d6cfc2;
+  border-radius: 6px;
+  padding: 12px 12px 10px 12px;
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  transform: rotate(-0.6deg);
+  min-height: 0;
+}
+
+/* Translucent masking tape at top of Polaroid */
+.retro-photo-frame::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 110px;
+  height: 22px;
+  background: rgba(254, 240, 138, 0.78);
+  border: 1px solid rgba(202, 138, 4, 0.35);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  z-index: 3;
+}
+
+.retro-photo-frame img {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  image-orientation: from-image;
+  background: #f5f2eb;
+  border-radius: 3px;
+  display: block;
+}
+
+.retro-photo-caption {
+  font-family: var(--font-tech);
+  font-size: 13px;
+  font-weight: 700;
+  color: #44403c !important;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Manual rotation utilities if raw images lack EXIF orientation */
+.retro-rot-90 { transform: rotate(90deg); }
+.retro-rot-180 { transform: rotate(180deg); }
+.retro-rot-270 { transform: rotate(270deg); }
+
+/* === Dot-Voting Badges & Priority Rows === */
+.retro-votes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #15803d;
+  color: #ffffff !important;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.retro-votes.hot {
+  background: #dc2626;
+}
+
+.retro-votes.amber {
+  background: #d97706;
+}
+
+.retro-priority-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.retro-priority-row {
+  background: #ffffff;
+  border: 2px solid #d6cfc2;
+  border-left: 7px solid #16a34a;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 2px 6px rgba(28, 25, 23, 0.05);
+}
+
+.retro-priority-row.tier-top {
+  border-left-color: #dc2626;
+  background: #fffdf7;
+}
+
+.retro-priority-row.tier-mid {
+  border-left-color: #0284c7;
+}
+
+.retro-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.retro-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #16a34a;
+  display: inline-block;
+}
+
+.retro-dot.red {
+  background: #dc2626;
+}
+
+.retro-dot.gold {
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 32% 32%, #fef08a, #eab308 60%, #b45309 100%);
+  border: 1.5px solid #92400e;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.75);
+}
+
+/* === Working Groups & Champion Owner Cards === */
+.retro-champions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex: 1;
+  align-content: stretch;
+}
+
+.retro-champions-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.retro-champions-grid.cols-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.retro-champion-card {
+  background: #ffffff;
+  border: 2px solid #1e293b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 4px 4px 0 #d6cfc2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-champion-card.featured {
+  background: #fefce8;
+  box-shadow: 4px 4px 0 #eab308;
+}
+
+.retro-champion-card.open-slot {
+  border-style: dashed;
+  border-color: #dc2626;
+  background: #fff1f2;
+  box-shadow: 4px 4px 0 #fecdd3;
+}
+
+.retro-champion-topic {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a !important;
+  line-height: 1.2;
+}
+
+.retro-champion-scope {
+  font-size: 13.5px;
+  color: #475569 !important;
+  line-height: 1.32;
+}
+
+.retro-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  background: #1e293b;
+  color: #fef08a !important;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.retro-owner.volunteer {
+  background: #dc2626;
+  color: #ffffff !important;
+}
+
+/* === Room Facilitation Prompt Banner === */
+.retro-prompt-banner {
+  background: #1c1917;
+  color: #fafaf9 !important;
+  border-left: 6px solid #facc15;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.retro-prompt-banner span {
+  color: #facc15 !important;
+}

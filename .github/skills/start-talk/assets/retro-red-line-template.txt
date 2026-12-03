@@ -1,0 +1,26 @@
+# Checkpoint & Retrospective Storyboard (`red-line.md`)
+
+- **Checkpoint Title**: `<e.g., Engineering Guild Checkpoint — Look Back & Build Forward>`
+- **Talk Slug**: `<talk-name>`
+- **Deck Mode**: `retrospective`
+- **Theme / Style**: `retrospective` *(or `rbi` / `showman`)*
+- **Team / Guild & Date**: `<Guild / Team Name • Semester / Date>`
+- **Target Duration**: `<45–90> minutes` (`<9–12> facilitation slides + open discussion`)
+- **Source Workshop Artifacts**: `<e.g., Sailboat flipcharts, NEED board, Dot-Voting & Champions photos in bilder/>`
+- **Core Checkpoint Goal**: `<Celebrate wins, face anchors honestly, and leave with named Champions for top bets>`
+
+## Checkpoint Facilitation Arc
+
+1. **Act 1 — Opening & 6-Month Mirror** (`01-opening`): Welcome the room, honor everyone's flipchart input, and celebrate semester highlights.
+2. **Act 2 — Look Back: Sailboat & Flipcharts** (`02-look-back`): Walk through ☀️ *Feel Good*, 💨 *Wind in Sails*, ⚓ *Anchors*, and 🧊 *Icebergs* paired with real workshop flipchart photos.
+3. **Act 3 — Synthesize & Prioritize** (`03-prioritize`): Cluster *What We Need* and spotlight the room's **Dot-Voting Priorities**.
+4. **Act 4 — Look Ahead: Champions & Habits** (`04-look-ahead`): Confirm **Working Group Champions** (`👤 Owner`), recruit volunteers for open slots live in Presenter Change Mode (`E`), and agree on *Stop / Start / Continue*.
+5. **Act 5 — Open Mic & Commitment** (`05-closing`): Hand the floor to the room and align on how progress is tracked until the next Checkpoint.
+
+## Planned Slide-by-Slide Storyboard
+
+| # | Chapter Folder | Slide File | Retro Layout (1–11) | Key Stickies / Board Content | Workshop Photo (`bilder/...`) | Room Facilitation Cue (`<!-- note -->`) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 01 | `01-opening` | `01-cover.md` | Retro 01 (Checkpoint Cover) | `<Title + 3 Act Pills>` | `<Optional group/board pic>` | `<High-energy welcome>` | Pending |
+| 02 | `02-look-back` | `01-sailboat.md` | Retro 03 (Sailboat 4-Quad) | `<Sun, Wind, Anchors, Icebergs>` | `<bilder/sailboat.jpg>` | `<Ask what resonates most>` | Pending |
+| 03 | `04-look-ahead` | `01-champions.md` | Retro 09 (Champions Grid) | `<Topics + Named Owners>` | `<bilder/champions.jpg>` | `<Applause + live volunteer edit>` | Pending |

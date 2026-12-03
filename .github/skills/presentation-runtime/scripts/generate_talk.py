@@ -14,19 +14,33 @@ RT = os.path.join(ROOT, ".github", "skills", "presentation-runtime", "assets")
 SC = os.path.join(ROOT, ".github", "skills", "slide-components", "assets")
 
 THEMES = {
-    "matthias": {
-        "description": "Matthias Zax personal slide style (light + dark title/closing/math)",
-        "theme_css": ["theme-matthias.css"],
+    "showman": {
+        "description": "Showman keynote style — ultra-minimal words, big visual splits, light/dark switching",
+        "theme_css": ["theme-showman.css"],
         "extra_css": [],
         "section_class": "mz-custom-header",
         "line_numbers": False,
     },
-    "matthias-cyberpunk": {
-        "description": "Matthias layout with neon HUD brackets, grid background, and editor line numbers",
-        "theme_css": ["theme-matthias.css"],
+    "showman-cyberpunk": {
+        "description": "Showman layout with neon HUD brackets, grid background, and editor line numbers",
+        "theme_css": ["theme-showman.css"],
         "extra_css": ["theme-matthias-cyberpunk.css"],
         "section_class": "mz-custom-header slide-dark",
         "line_numbers": True,
+    },
+    "business": {
+        "description": "Business & executive style — action titles, structured evidence cards, KPI scorecards, and decision bars",
+        "theme_css": ["theme-showman.css"],
+        "extra_css": ["theme-business.css"],
+        "section_class": "mz-custom-header",
+        "line_numbers": False,
+    },
+    "retrospective": {
+        "description": "Retrospective & Checkpoint style — warm dot-grid whiteboard, sticky notes, flipchart Polaroids, dot votes & champions",
+        "theme_css": ["theme-showman.css"],
+        "extra_css": ["theme-retrospective.css"],
+        "section_class": "mz-custom-header",
+        "line_numbers": False,
     },
     "cyberpunk": {
         "description": "Pure SlideCraft Cyberpunk theme",
@@ -37,7 +51,7 @@ THEMES = {
     },
     "rbi": {
         "description": "Raiffeisen Bank International (RBI) corporate theme (Amalia, #225B45 cover, #FEE600 yellow, #F1EDE6 warm gray)",
-        "theme_css": ["theme-matthias.css"],
+        "theme_css": ["theme-showman.css"],
         "extra_css": ["theme-rbi.css"],
         "section_class": "mz-custom-header",
         "line_numbers": False,
@@ -45,9 +59,19 @@ THEMES = {
 }
 
 THEME_ALIASES = {
-    "matthias_personal_slide_style": "matthias",
+    "matthias": "showman",
+    "matthias_personal_slide_style": "showman",
+    "matthias-cyberpunk": "showman-cyberpunk",
+    "retro": "retrospective",
+    "checkpoint": "retrospective",
+    "business-talk": "business",
+    "showman-talk": "showman",
     "rbi-corporate": "rbi",
-    "default": "matthias",
+    "default": "showman",
+}
+
+SLUG_ALIASES = {
+    "_template": "_templates/showman-talk",
 }
 
 
@@ -105,7 +129,7 @@ def make_asset_inliner(talk_dir):
                 cache[path] = f"data:{mime};base64,{data}"
             return f'{m.group(1)}{cache[path]}"'
 
-        return re.sub(r'(src=")(assets/[^"]+)"', repl, markup)
+        return re.sub(r'(<(?:img|source|video)\b[^>]*?\bsrc=")((?:assets|bilder|media|images)/[^"]+)"', repl, markup)
 
     return inline_assets
 
@@ -136,26 +160,27 @@ def js_json(obj):
 
 
 def generate(slug, theme_override=None, out_override=None, no_brand=False):
-    talk_dir = os.path.join(ROOT, "talks", slug)
+    norm_slug = SLUG_ALIASES.get(slug.replace("\\", "/"), slug.replace("\\", "/"))
+    talk_dir = os.path.join(ROOT, "talks", *norm_slug.split("/"))
     if not os.path.isdir(talk_dir):
         raise SystemExit(f"Talk not found: {talk_dir}")
 
     talk_meta, _ = parse_frontmatter(read(os.path.join(talk_dir, "talk.md")))
     show_brand = (not no_brand) and (talk_meta.get("brand", True) is not False)
-    configured_key, _ = resolve_theme(talk_meta.get("theme", "matthias"))
+    configured_key, _ = resolve_theme(talk_meta.get("theme", "showman"))
     if theme_override:
         theme_key, theme_cfg = resolve_theme(theme_override)
     else:
         theme_key, theme_cfg = configured_key, THEMES[configured_key]
 
     if out_override:
-        out_slug = out_override
+        out_slug = out_override.replace("\\", "/")
     elif theme_override and theme_key != configured_key:
-        out_slug = f"{slug}-{theme_key}"
+        out_slug = f"{norm_slug}-{theme_key}"
     else:
-        out_slug = slug
+        out_slug = norm_slug
 
-    out_dir = os.path.join(ROOT, "dist", out_slug)
+    out_dir = os.path.join(ROOT, "dist", *out_slug.split("/"))
     inline_assets = make_asset_inliner(talk_dir)
 
     files = []
@@ -174,7 +199,7 @@ def generate(slug, theme_override=None, out_override=None, no_brand=False):
     for i, (chapter, fname) in enumerate(files):
         meta, body = parse_frontmatter(read(os.path.join(slides_dir, chapter, fname)))
         content, notes = split_notes(body)
-        rel = f"talks/{slug}/slides/{chapter}/{fname}"
+        rel = f"talks/{norm_slug}/slides/{chapter}/{fname}"
         sid = f"slide-{i + 1}"
         esc = html.escape
         pct = (i + 1) / n

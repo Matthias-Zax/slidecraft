@@ -2,3 +2,6 @@
 talks/michelin-AI-restaurant/assets/gordan_*.jpg
 talks/michelin-AI-restaurant/assets/gordon_*.jpg
 dist/michelin-AI-restaurant/
+talks/*/bilder/*
+talks/eng-guild-checkpoint-meeting/
+dist/eng-guild-checkpoint-meeting/

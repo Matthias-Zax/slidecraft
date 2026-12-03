@@ -1,25 +1,23 @@
 # Red Line & Storyboard Blueprint (`red-line.md`)
 
-- **Talk Title**: `<Catchy Provocative Story Title>`
+- **Talk Title**: `<Catchy Story, Executive Action, or Checkpoint Title>`
 - **Talk Slug**: `<talk-name>`
-- **Event / Audience**: `<Conference / Meetup / University>`
-- **Target Duration**: `<30> minutes` (`<14-18> slides`)
-- **Theme / Style**: `matthias_personal_slide_style`
-- **Core Metaphor / Story Hook**: `<e.g., Rudi the Carpenter questioning IT stability / Bud Spencer & Terence Hill Four Fists / Pizza Chef Order Board>`
-- **Golden Takeaway**: `<One sentence the audience will remember on Monday morning>`
+- **Deck Mode**: `<showman-talk | business-talk | retrospective>`
+- **Theme / Style**: `<showman | business | retrospective | rbi | cyberpunk | showman-cyberpunk>`
+- **Event / Audience**: `<Conference / Executive Steering / Engineering Guild Checkpoint>`
+- **Target Duration**: `<30> minutes` (`<10-18> slides`)
+- **Core Metaphor / Framing**: `<Story metaphor (Showman), Minto Thesis (Business), or Look-Back/Look-Ahead Arc (Retrospective)>`
+- **Golden Takeaway / Desired Outcome**: `<One sentence takeaway, leadership decision, or team commitment>`
 
 ## Red Line Narrative Arc
 
-1. **Act 1 — Hook & Personal Connection** (`01-hook`): Grab attention with a bold metaphor, introduce Matthias (`Who am I?`), and ask a provocative question that exposes the pain.
-2. **Act 2 — Deep Dive / The Mechanism** (`02-deep-dive`): Show what happens under the hood using visual metaphors and 1 crisp prompt/quote/formula.
-3. **Act 3 — Analysis / What Breaks** (`03-analysis`): Real-world case studies, shocking numbers, or the 3–4 failure modes.
-4. **Act 4 — Solutions / Four Fists in Action** (`04-solutions`): Actionable engineering habits (`Shift Left`, `CULTURE`, `=> Takeaway!`).
-5. **Act 5 — Takeaways & Closing** (`05-takeaways`): Top 3 Takeaways, callback to the opening story, and `Thank you very much! / Questions?`.
+- **Showman Talk (`showman-talk`)**: Hook & Bio (`01-hook`) → Mechanism (`02-deep-dive`) → Failure Modes (`03-analysis`) → Solutions (`04-solutions`) → Takeaways & Q&A (`05-takeaways`).
+- **Business Talk (`business-talk`)**: Context & Ask (`01-opening`) → Executive Summary & KPIs (`02-executive-summary`) → Options Matrix (`03-analysis-and-options`) → Architecture & Roadmap (`04-architecture-and-roadmap`) → Risks & Decision (`05-decisions-and-closing`).
+- **Retrospective / Checkpoint (`retrospective`)**: Opening & Pulse (`01-opening`) → Look Back Sailboat & Flipcharts (`02-look-back`) → Needs & Dot-Voting (`03-prioritize`) → Champions & Stop/Start/Continue (`04-look-ahead`) → Open Mic (`05-closing`).
 
 ## Planned Slide-by-Slide Storyboard
 
-| # | Chapter Folder | Slide File | Layout ID (1–14) | On-Slide Text (< 6–12 words) | Image Placeholder Concept & Emotion | Key Spoken Message (`<!-- note -->`) | Status |
+| # | Chapter Folder | Slide File | Layout Blueprint | On-Slide Content Summary | Visual / Flipchart / Component Concept | Key Spoken / Facilitation Cue (`<!-- note -->`) | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 01 | `01-hook` | `01-title.md` | Layout 01 (Header Cover) | `<Title + Subtitle>` | `<Full-bleed hero image>` | `<Opening greeting + story hook>` | Pending |
-| 02 | `01-hook` | `02-who-am-i.md` | Layout 02 (Who am I? Bio) | `Who am I?` + 5 bold lines | `5-photo personal collage (incl. BBQ)` | `<30s warm personal intro>` | Pending |
-| 03 | `01-hook` | `03-hook-question.md` | Layout 05 (Statement + Pic) | `<6-word provocative question>` | `<Shocked/humorous character>` | `<Audience show of hands + contrast>` | Pending |
+| 01 | `01-opening` | `01-cover.md` | Layout 01 (Cover) | `<Title + Subtitle>` | `<Hero visual, navy cover, or workshop board>` | `<Opening hook, goal, or warm room welcome>` | Pending |
+| 02 | `01-opening` | `02-context.md` | Layout 02 | `<Bio, Agenda, or Semester Numbers>` | `<Collage, scope box, or milestone strip>` | `<Personal intro, scope contract, or warm-up question>` | Pending |

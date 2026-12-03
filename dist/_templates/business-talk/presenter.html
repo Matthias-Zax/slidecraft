@@ -3,11 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matthias Slide Layout Catalog (_template) - Presenter Cockpit</title>
+  <title>Business Talk Layout Catalog (business-talk) - Presenter Cockpit</title>
   <style>
-    /* slidecraft/src/css/theme-matthias.css */
+    /* slidecraft/src/css/common.css
+   Shared structural foundation & SlideCraft brand mark for all themes.
+   Always loaded BEFORE any theme-*.css file. */
+
 :root {
-  /* Primary Surfaces & Text (Matthias Personal Style) */
+  --slide-width: 1280px;
+  --slide-height: 720px;
+  --slide-aspect: calc(16 / 9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Master Slide Canvas (1280x720 16:9) */
+.deck-container {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* Body & Content */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Footer */
+.slide-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Subtle "Created with SlideCraft" product mark */
+.slidecraft-brand {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.45;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.slidecraft-brand::after {
+  content: '•';
+  margin-left: 8px;
+  opacity: 0.6;
+}
+
+.deck-container.no-brand .slidecraft-brand {
+  display: none;
+}
+
+/* Blackout overlay for projector */
+.blackout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.blackout-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* slidecraft/assets/css/theme-showman.css
+   Showman Slide Style (formerly matthias_personal_slide_style) */
+:root {
+  /* Primary Surfaces & Text (Showman Style) */
   --bg-primary: #ffffff;
   --bg-dark: #000000;
   --bg-card: #f8f7f4;
@@ -21,13 +139,24 @@
   --text-on-dark: #ffffff;
 
   /* High-Contrast Semantic Accents (mapped to SlideCraft tokens) */
-  --neon-cyan: #0070c0;      /* Link / Reference Blue (#0070C0) */
-  --neon-green: #2e8540;     /* Readable Culture/Activity Green on white (#92D050 on dark) */
-  --neon-amber: #d97706;     /* Readable Trigger/Warning Amber on white (#FFC000 fill) */
-  --neon-magenta: #cc0000;   /* Alert / Vulnerability Red (#FF0000) */
-  --neon-purple: #6a4cad;    /* Secondary Purple (#6A4CAD) */
+  --neon-cyan: #0070c0;
+  --neon-green: #2e8540;
+  --neon-amber: #d97706;
+  --neon-magenta: #cc0000;
+  --neon-purple: #6a4cad;
 
-  /* Raw Matthias Palette Tokens */
+  /* Showman & Legacy Palette Tokens */
+  --showman-yellow: #ffff00;
+  --showman-rbi-yellow: #fee600;
+  --showman-amber: #ffc000;
+  --showman-green: #92d050;
+  --showman-bright-green: #00ff00;
+  --showman-teal: #67d0ab;
+  --showman-red: #ff0000;
+  --showman-blue: #0070c0;
+  --showman-progress: #a9a9a9;
+  --showman-progress-border: #d3d3d3;
+
   --matthias-yellow: #ffff00;
   --matthias-rbi-yellow: #fee600;
   --matthias-amber: #ffc000;
@@ -44,16 +173,6 @@
   --font-body: 'Verdana', 'Tahoma', Geneva, sans-serif;
   --font-tech: 'Tahoma', 'Verdana', Geneva, sans-serif;
   --font-mono: 'Consolas', 'JetBrains Mono', 'Fira Code', monospace;
-
-  --slide-width: 1280px;
-  --slide-height: 720px;
-  --slide-aspect: calc(16 / 9);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
@@ -62,36 +181,15 @@ body {
   font-family: var(--font-body);
   font-size: 22px;
   line-height: 1.35;
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
 }
 
-/* Master Slide Canvas (1280x720 16:9) */
 .deck-container {
-  width: var(--slide-width);
-  height: var(--slide-height);
-  position: relative;
-  overflow: hidden;
   background-color: var(--bg-primary);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Standard Light Slide */
 .slide {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   padding: 36px 88px 44px 88px;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease;
   transform: scale(0.99);
   background: var(--bg-primary);
@@ -105,7 +203,7 @@ body {
   transform: scale(1);
 }
 
-/* === Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides === */
+/* Full-Bleed Dark Hero / Cover / Closing / Math / Dark Statement Slides */
 .slide.layout-title,
 .slide.layout-closing,
 .slide.layout-math-focus,
@@ -122,7 +220,6 @@ body {
   --neon-magenta: #ff5252;
 }
 
-/* Header (Hidden when slide uses full-bleed custom visual split or hero) */
 .slide-header {
   margin-bottom: 16px;
   position: relative;
@@ -176,9 +273,7 @@ body {
   display: none;
 }
 
-/* === Matthias Visual-First Archetype Classes === */
-
-/* 1. Asymmetric Split: Left Statement (48-54pt) + Right Full-Height Bleed Image */
+/* === Showman Visual-First Archetype Classes === */
 .mz-split-bleed {
   display: grid;
   grid-template-columns: 520px 1fr;
@@ -196,29 +291,16 @@ body {
   color: var(--text-main);
 }
 
-.mz-statement .accent-green {
-  color: #92d050;
-}
-
-.mz-statement .accent-red {
-  color: #ff0000;
-}
-
+.mz-statement .accent-green { color: #92d050; }
+.mz-statement .accent-red { color: #ff0000; }
 .mz-statement .accent-yellow {
   color: #ffff00;
   background: #000000;
   padding: 0 10px;
 }
+.mz-statement .accent-teal { color: #67d0ab; }
+.mz-statement .accent-blue { color: #0070c0; }
 
-.mz-statement .accent-teal {
-  color: #67d0ab;
-}
-
-.mz-statement .accent-blue {
-  color: #0070c0;
-}
-
-/* 2. Giant Number / Incident Callout (66pt-96pt Verdana Bold) */
 .mz-mega-number {
   font-family: var(--font-display);
   font-size: 88px;
@@ -228,7 +310,6 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* 3. Short Keyword List (max 3-5 items, 28pt-34pt, no paragraphs) */
 .mz-keyword-list {
   list-style: none;
   display: flex;
@@ -267,7 +348,6 @@ body {
   content: '';
 }
 
-/* 4. Visual Stage Frame (Large emotional SVG/illustration container) */
 .mz-visual-frame {
   width: 100%;
   height: 440px;
@@ -287,7 +367,6 @@ body {
   display: block;
 }
 
-/* 5. Dark Prompt / Quote Banner with Sketchy White Underline */
 .mz-prompt-card {
   background: #000000;
   color: #e7e6e6;
@@ -311,24 +390,11 @@ body {
   margin: 28px auto 0 auto;
 }
 
-
-/* Body & Content */
-.slide-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-}
-
-/* Override inline white text inside light slides so existing slide bodies stay crisp black */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color: #ffffff"],
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body [style*="color:#ffffff"] {
   color: #000000 !important;
 }
 
-/* Card overrides inside light vs dark slides */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .card-cyber {
   background: #f8f7f4;
   border: 2px solid #d3d3d3;
@@ -360,7 +426,6 @@ body {
   box-shadow: none;
 }
 
-/* Dark slide cards */
 .slide.layout-title .card-cyber,
 .slide.layout-closing .card-cyber,
 .slide.layout-math-focus .card-cyber,
@@ -376,7 +441,6 @@ body {
   box-shadow: none;
 }
 
-/* Metric Value in Matthias Style */
 .slide .metric-value {
   font-family: var(--font-display);
   font-size: 64px;
@@ -389,7 +453,6 @@ body {
   color: #0070c0;
 }
 
-/* Bullet list in Tahoma/Verdana */
 .slide .bullet-list li {
   font-family: var(--font-tech);
   font-size: 20px;
@@ -408,7 +471,6 @@ body {
   color: #0070c0;
 }
 
-/* Callout / Takeaway Arrow Box (=> Conclusion!) */
 .slide .callout {
   font-family: var(--font-display);
   font-weight: 700;
@@ -438,14 +500,43 @@ body {
   color: #000000;
 }
 
-/* Inline code */
 .slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) code {
   background: #e7e6e6;
   color: #0070c0;
   font-weight: 600;
 }
 
-/* Dark Prompt / Math Block with Sketchy White Underline Rule */
+.slide pre.code-block code {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  padding: 0;
+  font-weight: 400;
+}
+
+.slide pre.code-block .code-hl {
+  display: inline-block;
+  background: rgba(254, 230, 0, 0.2);
+  color: #ffff00 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #ffff00;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-hl-green {
+  display: inline-block;
+  background: rgba(146, 208, 80, 0.2);
+  color: #92d050 !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-left: 3px solid #92d050;
+  border-radius: 2px;
+}
+
+.slide pre.code-block .code-dim {
+  color: #8896ab !important;
+}
+
 .slide .math-block {
   background: #000000;
   border: 2px solid #67d0ab;
@@ -456,7 +547,6 @@ body {
   box-shadow: none;
 }
 
-/* Comparison / Swimlane Tables (Matthias Pipeline Style) */
 .slide .table-cyber {
   font-family: var(--font-tech);
   font-size: 17px;
@@ -482,19 +572,12 @@ body {
   background: #f8f7f4;
 }
 
-/* Footer + POWER_USER_PROGRESS_BAR & POWER_USER_PROGRESS_PIE */
 .slide-footer {
-  margin-top: auto;
   padding-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   border-top: 1px solid #d3d3d3;
   font-family: var(--font-tech);
   font-size: 12px;
   color: var(--text-muted);
-  position: relative;
-  z-index: 2;
 }
 
 .slide.layout-title .slide-footer,
@@ -515,25 +598,20 @@ body {
 }
 
 .footer-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-weight: 700;
   padding-right: 36px;
 }
 
-/* Bottom Progress Bar (POWER_USER_PROGRESS_BAR @ y=704px, h=16px, fill=#A9A9A9) */
 .slide-progress-bar {
   position: absolute;
   left: 0;
   bottom: 0;
   height: 16px;
-  background: var(--matthias-progress);
+  background: var(--showman-progress);
   z-index: 4;
   transition: width 0.25s ease;
 }
 
-/* Bottom-Right Progress Pie (POWER_USER_PROGRESS_PIE @ x=1246.7, y=686.7, 33.3x33.3px) */
 .slide-progress-pie {
   position: absolute;
   right: 8px;
@@ -541,11 +619,11 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 2px solid var(--matthias-progress-border);
+  border: 2px solid var(--showman-progress-border);
   z-index: 5;
 }
 
-/* === Full-Bleed Visual Helper Classes for Matthias Personal Style === */
+/* Full-Bleed Visual Helper Classes */
 .mz-bg-image {
   position: absolute;
   top: 0;
@@ -553,6 +631,7 @@ body {
   width: 1280px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 0;
   pointer-events: none;
 }
@@ -575,6 +654,7 @@ body {
   width: 600px;
   height: 720px;
   object-fit: cover;
+  image-orientation: from-image;
   z-index: 1;
   pointer-events: none;
 }
@@ -630,12 +710,15 @@ body {
   margin-bottom: 12px;
 }
 
-/* Hide default header when slide body uses full-bleed custom stage */
 .slide.mz-custom-header .slide-header {
   display: none;
 }
 
-/* === Matthias Image Placeholder Spec Box === */
+.slide.mz-custom-header .slide-body {
+  position: static;
+}
+
+/* Image Placeholder Spec Box */
 .mz-img-placeholder {
   border: 3px dashed #0070c0;
   background: repeating-linear-gradient(
@@ -755,7 +838,7 @@ body {
   opacity: 0.85;
 }
 
-/* === Layout Catalog Grid Helpers (2-Col, 3-Col, 4-Col, Only-Pic, Chapter) === */
+/* Layout Catalog Grid Helpers */
 .mz-layout-header {
   font-family: var(--font-display);
   font-size: 38px;
@@ -804,21 +887,10 @@ body {
   gap: 12px;
 }
 
-.mz-col-card.green {
-  border-top-color: #92d050;
-}
-
-.mz-col-card.amber {
-  border-top-color: #ffc000;
-}
-
-.mz-col-card.teal {
-  border-top-color: #67d0ab;
-}
-
-.mz-col-card.red {
-  border-top-color: #ff0000;
-}
+.mz-col-card.green { border-top-color: #92d050; }
+.mz-col-card.amber { border-top-color: #ffc000; }
+.mz-col-card.teal { border-top-color: #67d0ab; }
+.mz-col-card.red { border-top-color: #ff0000; }
 
 .mz-col-title {
   font-family: var(--font-display);
@@ -826,25 +898,6 @@ body {
   font-weight: 700;
   color: var(--text-main);
   text-align: center;
-}
-
-/* Blackout overlay for projector */
-.blackout-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: #000000;
-  z-index: 9999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.blackout-overlay.active {
-  opacity: 1;
-  pointer-events: auto;
 }
 
     /* slidecraft/src/css/components.css */
@@ -1063,6 +1116,458 @@ pre.code-block {
 .table-cyber tr:hover td {
   background: rgba(255, 255, 255, 0.02);
 }
+
+/* === Cross-Theme Structural Fallbacks for Business & Retrospective Modes === */
+.biz-stage,
+.retro-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 14px;
+}
+
+.biz-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; flex: 1; }
+.biz-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+.biz-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.biz-card,
+.biz-kpi-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.biz-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.biz-takeaway {
+  background: var(--bg-card);
+  border-left: 5px solid var(--neon-cyan);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+.retro-sailboat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-zone {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.retro-sticky-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.retro-sticky {
+  background: #fef08a;
+  color: #1e293b;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  flex: 1 1 180px;
+}
+
+.retro-split-photo {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+}
+
+.retro-photo-frame {
+  background: #ffffff;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.retro-photo-frame img {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  image-orientation: from-image;
+}
+
+.retro-champions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  flex: 1;
+}
+
+.retro-champion-card {
+  background: var(--bg-card);
+  border: 2px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retro-priority-list { display: flex; flex-direction: column; gap: 9px; flex: 1; }
+.retro-priority-row {
+  background: var(--bg-card);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* slidecraft/assets/css/theme-business.css
+   Business Slide Style — Executive briefings, architecture reviews & decision decks */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-dark: #0f172a;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-surface: #e2e8f0;
+
+  --text-main: #0f172a;
+  --text-dim: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+
+  --biz-blue: #0284c7;
+  --biz-blue-soft: #e0f2fe;
+  --biz-navy: #0f172a;
+  --biz-teal: #0d9488;
+  --biz-teal-soft: #ccfbf1;
+  --biz-green: #16a34a;
+  --biz-green-soft: #dcfce7;
+  --biz-amber: #d97706;
+  --biz-amber-soft: #fef3c7;
+  --biz-red: #dc2626;
+  --biz-red-soft: #fee2e2;
+  --biz-border: #cbd5e1;
+
+  --neon-cyan: #0284c7;
+  --neon-green: #16a34a;
+  --neon-amber: #d97706;
+  --neon-magenta: #dc2626;
+
+  --font-display: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Calibri', sans-serif;
+  --font-body: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Calibri', sans-serif;
+  --font-tech: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: #0b1120;
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.slide {
+  padding: 34px 68px 42px 68px;
+  background: var(--bg-primary);
+  color: var(--text-main);
+}
+
+/* Executive Navy Cover, Divider & Closing Slides */
+.slide.layout-title,
+.slide.layout-closing,
+.slide.layout-math-focus,
+.slide.slide-dark {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #0c4a6e 100%);
+  color: #f8fafc;
+  --text-main: #f8fafc;
+  --text-dim: #cbd5e1;
+  --text-muted: #94a3b8;
+  --bg-card: rgba(30, 41, 59, 0.85);
+}
+
+/* Do not force inline white badges to black when inside colored pills on light slides */
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body .biz-pill[style*="color: #ffffff"],
+.slide:not(.layout-title):not(.layout-closing):not(.layout-math-focus):not(.slide-dark) .slide-body .biz-dark-box [style*="color: #ffffff"] {
+  color: #ffffff !important;
+}
+
+/* Progress Chrome */
+.slide-progress-bar {
+  height: 6px;
+  background: var(--biz-blue);
+}
+
+.slide-progress-pie {
+  display: none;
+}
+
+.slide-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--biz-border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-counter {
+  padding-right: 0;
+}
+
+/* Business Slide Frame & Action Title Header */
+.biz-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  gap: 16px;
+}
+
+.biz-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 12px;
+}
+
+.biz-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--biz-blue);
+  background: var(--biz-blue-soft);
+  border: 1px solid #bae6fd;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.slide.layout-title .biz-eyebrow,
+.slide.layout-closing .biz-eyebrow,
+.slide.slide-dark .biz-eyebrow {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.biz-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-main);
+  letter-spacing: -0.015em;
+}
+
+.biz-subtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Structured Cards & Grids */
+.biz-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.biz-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.biz-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.biz-card {
+  background: var(--bg-card);
+  border: 1px solid var(--biz-border);
+  border-top: 4px solid var(--biz-blue);
+  border-radius: 8px;
+  padding: 18px 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.biz-card.green { border-top-color: var(--biz-green); }
+.biz-card.amber { border-top-color: var(--biz-amber); }
+.biz-card.red { border-top-color: var(--biz-red); }
+.biz-card.teal { border-top-color: var(--biz-teal); }
+.biz-card.navy { border-top-color: var(--biz-navy); }
+
+.biz-card-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.biz-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.biz-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 16px;
+  line-height: 1.42;
+  color: var(--text-dim);
+}
+
+.biz-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--biz-blue);
+}
+
+.biz-card.green .biz-list li::before { background: var(--biz-green); }
+.biz-card.amber .biz-list li::before { background: var(--biz-amber); }
+.biz-card.red .biz-list li::before { background: var(--biz-red); }
+
+.biz-list li strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* KPI Scorecard Strip */
+.biz-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--biz-border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.biz-kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.biz-kpi-value {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--biz-navy);
+}
+
+.biz-kpi-delta {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--biz-green-soft);
+  color: var(--biz-green);
+}
+
+.biz-kpi-delta.amber {
+  background: var(--biz-amber-soft);
+  color: var(--biz-amber);
+}
+
+.biz-kpi-delta.blue {
+  background: var(--biz-blue-soft);
+  color: var(--biz-blue);
+}
+
+/* Executive Takeaway / Decision Synthesis Bar */
+.biz-takeaway {
+  background: #0f172a;
+  color: #f8fafc !important;
+  border-left: 6px solid #38bdf8;
+  border-radius: 6px;
+  padding: 12px 18px;
+  font-size: 16px;
+  line-height: 1.38;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.biz-takeaway strong {
+  color: #38bdf8 !important;
+  white-space: nowrap;
+}
+
+/* Executive Table Overrides */
+.slide .table-cyber {
+  border: 1px solid var(--biz-border);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.slide .table-cyber th {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 10px 14px;
+  border-bottom: none;
+}
+
+.slide .table-cyber td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  color: var(--text-dim);
+}
+
+.biz-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--biz-blue-soft);
+  color: var(--biz-blue);
+}
+
+.biz-badge.green { background: var(--biz-green-soft); color: var(--biz-green); }
+.biz-badge.amber { background: var(--biz-amber-soft); color: var(--biz-amber); }
+.biz-badge.red { background: var(--biz-red-soft); color: var(--biz-red); }
 
     /* slidecraft/src/css/presenter.css */
 *, *::before, *::after {
@@ -1947,498 +2452,536 @@ body.stage-maximized .notes-card {
 <body class="presenter-mode">
   <!-- Hidden Master Deck (Single DOM source of truth for previews & inline edits) -->
   <div id="slide-master" style="display: none;">
-          <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/01-header-title-slide.md">
+    <section class="slide layout-title mz-custom-header active" id="slide-1" data-index="0" data-chapter="1. Opening &amp; Context" data-source-file="talks/_templates/business-talk/slides/01-opening/01-executive-cover.md">
         <header class="slide-header">
-          <div class="slide-tag">1. Title &amp; Bio</div>
-          <h1 class="slide-title">[Layout 01] Header / Title Cover Slide</h1>
-          <div class="slide-subtitle">Full-bleed image + dark lower-third banner</div>
+          <div class="slide-tag">1. Opening &amp; Context</div>
+          <h1 class="slide-title">[Biz Layout 01] Executive Title Cover</h1>
+          <div class="slide-subtitle">Value-proposition subtitle, scope boundary &amp; stakeholder audience</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? LAYOUT 01: FULL-BLEED COVER IMAGE (1280?720)</span>
-  <div class="ph-title">Describe your cover hero image here (e.g., fiery fist breaking glass, carpenter vs. robot, or movie poster metaphor)</div>
-  <div class="ph-search">Search / Prompt: "dramatic wide-angle photo matching the talk's story metaphor, high contrast"</div>
-  <div class="ph-emotion">Target Emotion: Curiosity, excitement, immediate visual hook</div>
-</div>
-
-<div class="mz-lower-banner">
-  <div style="font-family: var(--font-display); font-size: 42px; font-weight: 700; font-style: italic; color: #ffffff; line-height: 1.15;">
-    Talk Title: <span style="color: #ffff00;">Catchy 5-Word Hook!</span>
+<div style="display: flex; flex-direction: column; justify-content: center; height: 100%; max-width: 960px; gap: 22px;">
+  <div>
+    <span class="biz-eyebrow">Q4 Architecture &amp; Strategy Review</span>
   </div>
-  <div style="font-family: var(--font-tech); font-size: 20px; font-weight: 700; color: #ffffff; margin-top: 14px;">
-    Date ? Conference Name ? ? by Matthias Zax
+  <h1 style="font-family: var(--font-display); font-size: 50px; font-weight: 800; line-height: 1.12; color: #ffffff;">
+    Scaling Automated Engineering Controls Across Product Teams
+  </h1>
+  <div style="font-size: 22px; color: #cbd5e1; line-height: 1.4; max-width: 820px;">
+    Reducing compliance lead time by 60% through standardized CI/CD guardrails, reusable SBOM skills, and federated guild ownership.
+  </div>
+  <div style="display: flex; gap: 28px; margin-top: 18px; padding-top: 20px; border-top: 1px solid rgba(148, 163, 184, 0.3); font-size: 15px; color: #94a3b8;">
+    <div><strong style="color: #38bdf8;">Presenter:</strong> Matthias Zax</div>
+    <div><strong style="color: #38bdf8;">Audience:</strong> Engineering Leadership &amp; IT Risk</div>
+    <div><strong style="color: #38bdf8;">Ask:</strong> Pilot Approval (Q3–Q4)</div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 01: Header / Title Cover] ? ? by Matthias Zax</span>
-          <span class="footer-counter">? Matthias Zax ? 1 / 14</span>
+          <span class="footer-quote">Confidential — Internal Architecture &amp; Strategy Briefing</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 1 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 7.1%;" title="Progress: 7.1%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 25.7deg, #ffffff 0deg);" title="Slide 1 of 14"></div>
+        <div class="slide-progress-bar" style="width: 10.0%;" title="Progress: 10.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 36.0deg, #ffffff 0deg);" title="Slide 1 of 10"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Title &amp; Bio" data-source-file="talks/_template/slides/01-title-cover/02-who-am-i-bio.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-2" data-index="1" data-chapter="1. Opening &amp; Context" data-source-file="talks/_templates/business-talk/slides/01-opening/02-agenda-and-objective.md">
         <header class="slide-header">
-          <div class="slide-tag">1. Title &amp; Bio</div>
-          <h1 class="slide-title">[Layout 02] Who am I? (Speaker Bio)</h1>
-          <div class="slide-subtitle">Left 5-photo collage + Right bold bio &amp; social handles</div>
+          <div class="slide-tag">1. Opening &amp; Context</div>
+          <h1 class="slide-title">[Biz Layout 02] Agenda &amp; Desired Meeting Outcome</h1>
+          <div class="slide-subtitle">Structured agenda paired with explicit decision scope</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder left-collage">
-  <span class="ph-badge">?? LAYOUT 02: 5-PHOTO BIO COLLAGE (640?720)</span>
-  <div class="ph-title">Col 1 (x=0, w=315): Portrait (top) + Outdoor/Action (bottom)<br>Col 2 (x=334, w=317): Stage talk (top) + Team/Work (mid) + BBQ Griller (bottom)</div>
-  <div class="ph-search">Plus small floating icons on right: Austria map silhouette + Company/CoP logo + LinkedIn/X icons</div>
-  <div class="ph-emotion">Target Emotion: Personal warmth, credibility, and shared hobbies (BBQ!)</div>
-</div>
-
-<div style="margin-left: 640px; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-left: 32px;">
-  <div class="mz-statement" style="font-size: 40px; margin-bottom: 18px;">
-    Who am I?
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Framing</span>
+    <h1 class="biz-title">Today's Agenda &amp; Desired Decision Outcome</h1>
+    <div class="biz-subtitle">30-minute structured review: 20 minutes walkthrough + 10 minutes alignment</div>
   </div>
-  <ul class="mz-keyword-list" style="gap: 12px;">
-    <li style="font-size: 24px;"><strong>Matthias Zax</strong></li>
-    <li style="font-size: 22px;"><strong>Agile Engineering Coach</strong></li>
-    <li style="font-size: 22px;"><strong>Guild / CoP Lead</strong></li>
-    <li style="font-size: 22px;"><strong>Passionate BBQ griller ??</strong></li>
-    <li style="font-size: 22px;"><strong>Conference Speaker &amp; Author</strong></li>
-  </ul>
-  <div style="margin-top: 24px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #0070c0;">
-    in &nbsp;matthias-zax-40520183<br>
-    ?? &nbsp;AgileEngineerByHeart
+
+  <div class="biz-grid-2">
+    <div class="biz-card">
+      <div class="biz-card-title"> Briefing Flow</div>
+      <ul class="biz-list">
+        <li><strong>1. Baseline &amp; Bottlenecks (5m):</strong> Where manual controls slow down delivery today.</li>
+        <li><strong>2. Target Architecture &amp; Options (8m):</strong> Why federated guardrails beat central gates.</li>
+        <li><strong>3. KPI Impact &amp; Roadmap (5m):</strong> Expected lead-time gains and Q3/Q4 milestones.</li>
+        <li><strong>4. Risks &amp; Decision Ask (12m):</strong> Open trade-offs and pilot sign-off.</li>
+      </ul>
+    </div>
+
+    <div class="biz-card navy">
+      <div class="biz-card-title">Desired Outcome Today <span class="biz-badge green">Decision</span></div>
+      <ul class="biz-list">
+        <li><strong>In Scope:</strong> Approve shared pipeline compliance checks for 3 pilot teams.</li>
+        <li><strong>Resource Ask:</strong> 1 day/sprint per Working Group Champion through Q4.</li>
+        <li><strong>Out of Scope:</strong> Legacy monolith migration (tracked separately).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="biz-takeaway">
+    <strong>Alignment Goal:</strong> Leave this room with an agreed pilot scope and named stakeholder sponsors.
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 02: Who am I? Bio] ? LinkedIn &amp; X/Twitter</span>
-          <span class="footer-counter">? Matthias Zax ? 2 / 14</span>
+          <span class="footer-quote">Agenda &amp; Decision Framing</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 2 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 14.3%;" title="Progress: 14.3%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 51.4deg, #ffffff 0deg);" title="Slide 2 of 14"></div>
+        <div class="slide-progress-bar" style="width: 20.0%;" title="Progress: 20.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 72.0deg, #ffffff 0deg);" title="Slide 2 of 10"></div>
       </section>
 
-      <section class="slide layout-title mz-custom-header" id="slide-3" data-index="2" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/01-chapter-lower-banner.md">
+      <section class="slide layout-3col mz-custom-header" id="slide-3" data-index="2" data-chapter="2. Executive Summary" data-source-file="talks/_templates/business-talk/slides/02-executive-summary/01-executive-summary-3col.md">
         <header class="slide-header">
-          <div class="slide-tag">2. Chapter Slides</div>
-          <h1 class="slide-title">[Layout 03] Chapter Slide (Warm Lower Banner)</h1>
-          <div class="slide-subtitle">Full-bleed illustration + warm #82766A lower-third band</div>
+          <div class="slide-tag">2. Executive Summary</div>
+          <h1 class="slide-title">[Biz Layout 03] Executive Summary (3 Pillars)</h1>
+          <div class="slide-subtitle">Situation, Strategic Shift, and Expected Outcome</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? LAYOUT 03: FULL-BLEED CHAPTER ILLUSTRATION (1280?720)</span>
-  <div class="ph-title">Wide atmospheric illustration introducing the new chapter (e.g., futuristic workshop, robot sketching, or city skyline)</div>
-  <div class="ph-search">Search / Prompt: "wide cinematic illustration representing [chapter topic], warm lighting"</div>
-  <div class="ph-emotion">Target Emotion: Visual breather and anticipation for the next act</div>
-</div>
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Executive Summary</span>
+    <h1 class="biz-title">Automated Controls Cut Release Overhead by 60% Without Adding Headcount</h1>
+    <div class="biz-subtitle">Shifting compliance verification from manual pre-release tickets to repeatable pipeline checks</div>
+  </div>
 
-<div class="mz-lower-banner warm">
-  <div style="font-family: var(--font-display); font-size: 40px; font-weight: 700; color: #000000; background: rgba(255,255,255,0.92); display: inline-block; padding: 10px 24px; border-radius: 4px; max-width: 760px;">
-    Chapter Title (3?4 Words)
+  <div class="biz-grid-3">
+    <div class="biz-card red">
+      <div class="biz-card-title">1. Current Bottleneck <span class="biz-badge red">Pain</span></div>
+      <ul class="biz-list">
+        <li><strong>8-Day Sign-Off Delay:</strong> Teams manually assemble screenshots and SBOM spreadsheets per release.</li>
+        <li><strong>Duplicated Effort:</strong> 14 product teams maintain slightly different check scripts.</li>
+        <li><strong>Late Surprises:</strong> Policy gaps surface days before production cutover.</li>
+      </ul>
+    </div>
+
+    <div class="biz-card teal">
+      <div class="biz-card-title">2. Proposed Approach <span class="biz-badge">Solution</span></div>
+      <ul class="biz-list">
+        <li><strong>Controls as Code:</strong> Reusable CI templates emit signed SBOM and security attestations.</li>
+        <li><strong>IT Risk Co-Design:</strong> Pre-approved automated evidence replaces manual ticket attachments.</li>
+        <li><strong>Guild Champions:</strong> Federated maintainers keep templates current.</li>
+      </ul>
+    </div>
+
+    <div class="biz-card green">
+      <div class="biz-card-title">3. Business Impact <span class="biz-badge green">Outcome</span></div>
+      <ul class="biz-list">
+        <li><strong>8 Days → &lt; 2 Hours:</strong> Compliant changes promote automatically with full audit trail.</li>
+        <li><strong>Day-1 Readiness:</strong> New services inherit baseline controls out of the box.</li>
+        <li><strong>Zero Extra Headcount:</strong> Delivered within existing guild capacity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="biz-takeaway">
+    <strong>Bottom Line:</strong> Standardizing once in the pipeline unlocks both faster product delivery and stronger audit traceability.
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 03: Chapter Slide ? Lower Banner]</span>
-          <span class="footer-counter">? Matthias Zax ? 3 / 14</span>
+          <span class="footer-quote">Executive Summary — Minto Pyramid Synthesis</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 3 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 21.4%;" title="Progress: 21.4%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 77.1deg, #ffffff 0deg);" title="Slide 3 of 14"></div>
+        <div class="slide-progress-bar" style="width: 30.0%;" title="Progress: 30.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 108.0deg, #ffffff 0deg);" title="Slide 3 of 10"></div>
       </section>
 
-      <section class="slide layout-math-focus mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Chapter Slides" data-source-file="talks/_template/slides/02-chapter-dividers/02-chapter-mega-dark.md">
+      <section class="slide layout-single mz-custom-header" id="slide-4" data-index="3" data-chapter="2. Executive Summary" data-source-file="talks/_templates/business-talk/slides/02-executive-summary/02-kpi-scorecard.md">
         <header class="slide-header">
-          <div class="slide-tag">2. Chapter Slides</div>
-          <h1 class="slide-title">[Layout 04] Chapter Slide (Dark Mega Hero)</h1>
-          <div class="slide-subtitle">Giant centered headline + short subtitle over dark background</div>
+          <div class="slide-tag">2. Executive Summary</div>
+          <h1 class="slide-title">[Biz Layout 04] KPI &amp; Impact Scorecard</h1>
+          <div class="slide-subtitle">Headline metric deltas paired with operational drivers</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? LAYOUT 04: DARK CHAPTER BACKDROP PHOTO (1280?720)</span>
-  <div class="ph-title">Dark dramatic photo behind a massive 1-to-3 word chapter title (like "The Hallelujah" or "Motivation &amp; Numbers")</div>
-  <div class="ph-search">Search / Prompt: "dark concert spotlight, glowing lightbulb in the dark, or dramatic storm clouds"</div>
-  <div class="ph-emotion">Target Emotion: High drama, energy peak, big transition moment</div>
-</div>
-
-<div class="mz-center-stage" style="margin-top: 130px;">
-  <div style="font-family: var(--font-display); font-size: 86px; font-weight: 700; color: #ffffff; line-height: 1.05; text-shadow: 0 6px 24px #000000;">
-    The <span style="color: #00ff00;">Big</span> Chapter
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Metrics &amp; Impact</span>
+    <h1 class="biz-title">Four Measurable KPIs Track Pilot Value Through Q4</h1>
+    <div class="biz-subtitle">Baseline measured across Q1–Q2 releases; targets validated with pilot tech leads</div>
   </div>
-  <div style="font-family: var(--font-display); font-size: 32px; color: #fee600; margin-top: 16px; font-weight: 700;">
-    Short 4-Word Subtitle
+
+  <div class="biz-grid-4">
+    <div class="biz-kpi-card">
+      <span class="biz-kpi-label">Compliance Lead Time</span>
+      <div class="biz-kpi-value">2 hrs</div>
+      <span class="biz-kpi-delta">▼ from 8.0 days (-96%)</span>
+    </div>
+    <div class="biz-kpi-card">
+      <span class="biz-kpi-label">Service Onboarding</span>
+      <div class="biz-kpi-value">2 days</div>
+      <span class="biz-kpi-delta">▼ from 3 weeks (-85%)</span>
+    </div>
+    <div class="biz-kpi-card">
+      <span class="biz-kpi-label">Automated Evidence</span>
+      <div class="biz-kpi-value">90%</div>
+      <span class="biz-kpi-delta blue">▲ from 25% coverage</span>
+    </div>
+    <div class="biz-kpi-card">
+      <span class="biz-kpi-label">Pilot Adoption</span>
+      <div class="biz-kpi-value">3 / 14</div>
+      <span class="biz-kpi-delta amber">Q3 Pilot → Q4 Scale</span>
+    </div>
+  </div>
+
+  <div class="biz-grid-2">
+    <div class="biz-card green">
+      <div class="biz-card-title">Primary Value Drivers</div>
+      <ul class="biz-list">
+        <li><strong>Automated SBOM &amp; Provenance:</strong> Eliminates manual spreadsheet reconciliation before release gates.</li>
+        <li><strong>Golden Base Images:</strong> Pre-hardened Docker images cut CVE triage volume by half.</li>
+      </ul>
+    </div>
+    <div class="biz-card amber">
+      <div class="biz-card-title">Measurement Guardrails</div>
+      <ul class="biz-list">
+        <li><strong>No Vanity Velocity:</strong> Track real lead-time-to-production and escaped policy exceptions.</li>
+        <li><strong>Bi-Weekly Telemetry:</strong> Review metrics openly at every Guild sync.</li>
+      </ul>
+    </div>
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 04: Chapter Slide ? Dark Mega Hero]</span>
-          <span class="footer-counter">? Matthias Zax ? 4 / 14</span>
+          <span class="footer-quote">Baseline vs. Q4 Target Metrics</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 4 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 28.6%;" title="Progress: 28.6%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 102.9deg, #ffffff 0deg);" title="Slide 4 of 14"></div>
+        <div class="slide-progress-bar" style="width: 40.0%;" title="Progress: 40.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 144.0deg, #ffffff 0deg);" title="Slide 4 of 10"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/01-statement-and-pic.md">
+      <section class="slide layout-split-2col mz-custom-header" id="slide-5" data-index="4" data-chapter="3. Analysis &amp; Options" data-source-file="talks/_templates/business-talk/slides/03-analysis-and-options/01-current-vs-target-state.md">
         <header class="slide-header">
-          <div class="slide-tag">3. Text &amp; Pic</div>
-          <h1 class="slide-title">[Layout 05] Text &amp; Pic: Big Statement + Right Pic</h1>
-          <div class="slide-subtitle">4?7 word 52pt statement on left + 600?720 right-bleed picture</div>
+          <div class="slide-tag">3. Analysis &amp; Options</div>
+          <h1 class="slide-title">[Biz Layout 05] Current Pain vs. Target Operating Model</h1>
+          <div class="slide-subtitle">Side-by-side structured comparison of operating states</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">?? LAYOUT 05: RIGHT-BLEED PICTURE (600?720)</span>
-  <div class="ph-title">Expressive person, character, or visual metaphor reacting to the big statement on the left</div>
-  <div class="ph-search">Search / Prompt: "surprised engineer looking at screen", "carpenter holding laptop", or "green tree of culture"</div>
-  <div class="ph-emotion">Target Emotion: Humor, empathy, instant visual punch</div>
-</div>
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Operating Model</span>
+    <h1 class="biz-title">Moving from Manual Gatekeeping to Self-Service Guardrails</h1>
+    <div class="biz-subtitle">Replacing late ticket handoffs with automated Day-1 engineering defaults</div>
+  </div>
 
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 52px;">
-    One Catchy<br><span class="accent-green">Statement</span> or<br>Question Here!
+  <div class="biz-grid-2">
+    <div class="biz-card red">
+      <div class="biz-card-title">Today: Manual Gatekeeping <span class="biz-badge red">Friction</span></div>
+      <ul class="biz-list">
+        <li><strong>Ticket-Driven Sign-Off:</strong> Engineers wait days for manual checklist review before release.</li>
+        <li><strong>Bespoke Pipelines:</strong> Every team solves logging, SBOM, and security scans from scratch.</li>
+        <li><strong>Tribal Knowledge:</strong> Architecture rules live in scattered Confluence pages.</li>
+        <li><strong>Unpredictable Audits:</strong> Evidence reconstruction pulls senior devs off sprint work.</li>
+      </ul>
+    </div>
+
+    <div class="biz-card green">
+      <div class="biz-card-title">Target: Automated Guardrails <span class="biz-badge green">Target State</span></div>
+      <ul class="biz-list">
+        <li><strong>Zero-Touch Evidence:</strong> Every green pipeline run archives signed compliance artifacts.</li>
+        <li><strong>Paved-Road Templates:</strong> Shared base images and CI skills maintained by the Guild.</li>
+        <li><strong>Executable ADRs:</strong> Common IT Ground decisions validated automatically in PRs.</li>
+        <li><strong>Continuous Auditability:</strong> Risk &amp; Security inspect live dashboards anytime.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="biz-takeaway">
+    <strong>Key Principle:</strong> Make the compliant path the easiest, fastest path for every developer.
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 05: Big Statement + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 5 / 14</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 35.7%;" title="Progress: 35.7%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 128.6deg, #ffffff 0deg);" title="Slide 5 of 14"></div>
-      </section>
-
-      <section class="slide layout-split-2col mz-custom-header" id="slide-6" data-index="5" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/02-keywords-and-pic.md">
-        <header class="slide-header">
-          <div class="slide-tag">3. Text &amp; Pic</div>
-          <h1 class="slide-title">[Layout 06] Text &amp; Pic: Short Keywords + =&gt; Arrow + Pic</h1>
-          <div class="slide-subtitle">Headline + 3?4 short keywords + bold red =&gt; takeaway + right-bleed picture</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">?? LAYOUT 06: RIGHT-BLEED TOPIC PICTURE (600?720)</span>
-  <div class="ph-title">Thematic photo or stacked tool logos on the right half of the slide</div>
-  <div class="ph-search">Search / Prompt: "hacker in hoodie with binary code", "cloud rocket launch", or "stacked tool logos"</div>
-  <div class="ph-emotion">Target Emotion: Clarity, structured progression, curiosity as each bullet clicks in</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-statement" style="font-size: 40px;">
-    Short Topic Headline
-  </div>
-  <ul class="mz-keyword-list" style="margin-top: 24px;">
-    <li>Keyword Point 1</li>
-    <li>Keyword Point 2</li>
-    <li>Keyword Point 3</li>
-    <li class="mz-arrow">=&gt; Punchy Takeaway!</li>
-  </ul>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">[Layout 06: Short Keywords + =&gt; Takeaway + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 6 / 14</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 42.9%;" title="Progress: 42.9%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 154.3deg, #ffffff 0deg);" title="Slide 6 of 14"></div>
-      </section>
-
-      <section class="slide layout-split-2col mz-custom-header" id="slide-7" data-index="6" data-chapter="3. Text &amp; Pic" data-source-file="talks/_template/slides/03-text-and-pic/03-mega-number-and-pic.md">
-        <header class="slide-header">
-          <div class="slide-tag">3. Text &amp; Pic</div>
-          <h1 class="slide-title">[Layout 07] Text &amp; Pic: Mega Number / Incident + Pic</h1>
-          <div class="slide-subtitle">Giant 66pt?88pt callout + 2?3 keywords + right-bleed picture</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder right-bleed">
-  <span class="ph-badge">?? LAYOUT 07: CASE STUDY / INCIDENT PHOTO (600?720)</span>
-  <div class="ph-title">Real-world photo of the incident or impact (e.g., airport blue screen of death, Minecraft screenshot, or shocked crowd)</div>
-  <div class="ph-search">Search / Prompt: "airport departure board blue screen error" or "dramatic chart spike photo"</div>
-  <div class="ph-emotion">Target Emotion: Shock, urgency ("Whoa, this really happened!")</div>
-</div>
-
-<div class="mz-left-stage">
-  <div class="mz-mega-number" style="color: #67d0ab;">
-    66pt Hero!
-  </div>
-  <div class="mz-statement" style="font-size: 38px; margin-top: 10px;">
-    Case Study / Metric
-  </div>
-  <ul class="mz-keyword-list" style="margin-top: 22px;">
-    <li>Short Fact 1</li>
-    <li>Short Fact 2</li>
-    <li class="mz-arrow">=&gt; Why It Matters!</li>
-  </ul>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">[Layout 07: Mega Number / Case Study + Right Pic]</span>
-          <span class="footer-counter">? Matthias Zax ? 7 / 14</span>
+          <span class="footer-quote">Operating Model Shift</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 5 / 10</span>
         </footer>
         <div class="slide-progress-bar" style="width: 50.0%;" title="Progress: 50.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 7 of 14"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 180.0deg, #ffffff 0deg);" title="Slide 5 of 10"></div>
       </section>
 
-      <section class="slide layout-split-2col mz-custom-header" id="slide-8" data-index="7" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/01-two-cols.md">
+      <section class="slide layout-table-focus mz-custom-header" id="slide-6" data-index="5" data-chapter="3. Analysis &amp; Options" data-source-file="talks/_templates/business-talk/slides/03-analysis-and-options/02-options-comparison-matrix.md">
         <header class="slide-header">
-          <div class="slide-tag">4. Multi-Column</div>
-          <h1 class="slide-title">[Layout 08] 2 Columns (2-Cols Visual Comparison)</h1>
-          <div class="slide-subtitle">Top title + 2 side-by-side visual placeholders with 2?3 word labels</div>
+          <div class="slide-tag">3. Analysis &amp; Options</div>
+          <h1 class="slide-title">[Biz Layout 06] Options &amp; Decision Matrix</h1>
+          <div class="slide-subtitle">Structured evaluation across feasibility, risk, and business impact</div>
         </header>
         <div class="slide-body">
-<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
-  <div class="mz-layout-header">
-    Two-Column Comparison Headline
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Options Analysis</span>
+    <h1 class="biz-title">Option C (Federated Guild Guardrails) Delivers Best Speed-to-Risk Ratio</h1>
+    <div class="biz-subtitle">Evaluating three architectural governance models against delivery speed and maintenance cost</div>
   </div>
 
-  <div class="mz-cols-2">
-    <div class="mz-col-card">
-      <div class="mz-col-title" style="color: #cc0000;">? Before / Expectation</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">?? LEFT COLUMN IMAGE (500?380)</span>
-        <div class="ph-title" style="font-size: 18px;">Picture or screenshot showing the problem / old way</div>
-        <div class="ph-search">Search / Prompt: "messy tangled cables or chaotic kitchen ticket board"</div>
-      </div>
-    </div>
+  <table class="table-cyber" style="margin: 0; flex: 1;">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Evaluation Criteria</th>
+        <th style="width: 24%;">Option A: Status Quo</th>
+        <th style="width: 25%;">Option B: Central Gate Team</th>
+        <th style="width: 29%;">Option C: Federated Guardrails ★</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Release Lead Time</strong></td>
+        <td>8+ days manual review</td>
+        <td>5–10 days queue bottleneck</td>
+        <td><strong>&lt; 2 hours automated check</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Headcount Needed</strong></td>
+        <td>0 FTE (high hidden toil)</td>
+        <td>+3 dedicated central FTEs</td>
+        <td><strong>0 new FTE (Guild Champions)</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Team Autonomy</strong></td>
+        <td>High, but fragmented</td>
+        <td>Low — external handoffs</td>
+        <td><strong>High — self-service templates</strong></td>
+      </tr>
+      <tr>
+        <td><strong>Audit Consistency</strong></td>
+        <td><span class="biz-badge red">Low</span> Manual variance</td>
+        <td><span class="biz-badge amber">Medium</span> Point-in-time</td>
+        <td><span class="biz-badge green">High</span> Continuous &amp; signed</td>
+      </tr>
+    </tbody>
+  </table>
 
-    <div class="mz-col-card green">
-      <div class="mz-col-title" style="color: #2e8540;">? After / Reality</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 16px;">
-        <span class="ph-badge">?? RIGHT COLUMN IMAGE (500?380)</span>
-        <div class="ph-title" style="font-size: 18px;">Picture or screenshot showing the clean solution / new way</div>
-        <div class="ph-search">Search / Prompt: "clean organized workbench or 3 neat sticky notes"</div>
-      </div>
-    </div>
+  <div class="biz-takeaway">
+    <strong>Recommendation:</strong> Select Option C — avoids central-team bottlenecks while eliminating manual release toil.
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 08: 2 Columns ? Side-by-Side Comparison]</span>
-          <span class="footer-counter">? Matthias Zax ? 8 / 14</span>
+          <span class="footer-quote">Strategic Option Evaluation</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 6 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 57.1%;" title="Progress: 57.1%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 205.7deg, #ffffff 0deg);" title="Slide 8 of 14"></div>
+        <div class="slide-progress-bar" style="width: 60.0%;" title="Progress: 60.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 216.0deg, #ffffff 0deg);" title="Slide 6 of 10"></div>
       </section>
 
-      <section class="slide layout-3col mz-custom-header" id="slide-9" data-index="8" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/02-three-cols.md">
+      <section class="slide layout-single mz-custom-header" id="slide-7" data-index="6" data-chapter="4. Architecture &amp; Roadmap" data-source-file="talks/_templates/business-talk/slides/04-architecture-and-roadmap/01-architecture-layers.md">
         <header class="slide-header">
-          <div class="slide-tag">4. Multi-Column</div>
-          <h1 class="slide-title">[Layout 09] 3 Columns (3-Cols Visual Pillars)</h1>
-          <div class="slide-subtitle">Top title + 3 equal columns with image placeholder and short bold label</div>
+          <div class="slide-tag">4. Architecture &amp; Roadmap</div>
+          <h1 class="slide-title">[Biz Layout 07] Architecture &amp; Capability Layers</h1>
+          <div class="slide-subtitle">End-to-end platform stack and ownership boundaries</div>
         </header>
         <div class="slide-body">
-<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
-  <div class="mz-layout-header">
-    Three Visual Pillars / Tools
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Target Architecture</span>
+    <h1 class="biz-title">Three-Layer Architecture Separates Policy Rules from Team Workflows</h1>
+    <div class="biz-subtitle">Clear contracts between IT Risk policy, Guild reusable tooling, and product repositories</div>
   </div>
 
-  <div class="mz-cols-3">
-    <div class="mz-col-card">
-      <div class="mz-col-title">1. First Pillar</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
-        <span class="ph-badge">?? COL 1 PIC / LOGO</span>
-        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #1</div>
-        <div class="ph-search">Search: "icon / photo 1"</div>
+  <div style="display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center;">
+    <div class="biz-card navy" style="padding: 14px 20px;">
+      <div class="biz-card-title">Layer 1: Product Delivery Teams (14 Squads) <span class="biz-badge">Consumers</span></div>
+      <div style="font-size: 15.5px; color: var(--text-dim);">
+        Import versioned pipeline workflows &amp; AI skills in 10 lines of YAML; retain full control over service code and release cadence.
       </div>
     </div>
 
-    <div class="mz-col-card amber">
-      <div class="mz-col-title">2. Second Pillar</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
-        <span class="ph-badge">?? COL 2 PIC / LOGO</span>
-        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #2</div>
-        <div class="ph-search">Search: "icon / photo 2"</div>
+    <div class="biz-card teal" style="padding: 14px 20px;">
+      <div class="biz-card-title">Layer 2: Engineering Guild Shared Harness <span class="biz-badge green">Enablers</span></div>
+      <div style="font-size: 15.5px; color: var(--text-dim);">
+        <strong>Golden Docker Base</strong> • <strong>PDLC SBOM &amp; Security Skills</strong> • <strong>ASA Operator</strong> • <strong>Automated Evidence Emitter</strong>
       </div>
     </div>
 
-    <div class="mz-col-card green">
-      <div class="mz-col-title">3. Third Pillar</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 14px;">
-        <span class="ph-badge">?? COL 3 PIC / LOGO</span>
-        <div class="ph-title" style="font-size: 16px;">Icon, tool logo, or metaphor photo #3</div>
-        <div class="ph-search">Search: "icon / photo 3"</div>
+    <div class="biz-card amber" style="padding: 14px 20px;">
+      <div class="biz-card-title">Layer 3: Governance, Security &amp; Common IT Ground <span class="biz-badge amber">Policy</span></div>
+      <div style="font-size: 15.5px; color: var(--text-dim);">
+        Define machine-readable ADRs, control thresholds, and audit retention schemas — zero manual PR micromanagement.
       </div>
     </div>
+  </div>
+
+  <div class="biz-takeaway">
+    <strong>Architectural Decoupling:</strong> Policy updates propagate via versioned templates rather than 14 separate team rewrites.
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 09: 3 Columns ? Three Visual Pillars / Icons]</span>
-          <span class="footer-counter">? Matthias Zax ? 9 / 14</span>
+          <span class="footer-quote">Reference Architecture Stack</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 7 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 64.3%;" title="Progress: 64.3%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 231.4deg, #ffffff 0deg);" title="Slide 9 of 14"></div>
+        <div class="slide-progress-bar" style="width: 70.0%;" title="Progress: 70.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 252.0deg, #ffffff 0deg);" title="Slide 7 of 10"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-10" data-index="9" data-chapter="4. Multi-Column" data-source-file="talks/_template/slides/04-columns/03-four-cols.md">
+      <section class="slide layout-3col mz-custom-header" id="slide-8" data-index="7" data-chapter="4. Architecture &amp; Roadmap" data-source-file="talks/_templates/business-talk/slides/04-architecture-and-roadmap/02-roadmap-timeline.md">
         <header class="slide-header">
-          <div class="slide-tag">4. Multi-Column</div>
-          <h1 class="slide-title">[Layout 10] 4 Columns (4-Cols / Four Fists)</h1>
-          <div class="slide-subtitle">Red provocative question + 4 side-by-side visual pillar cards</div>
+          <div class="slide-tag">4. Architecture &amp; Roadmap</div>
+          <h1 class="slide-title">[Biz Layout 08] Phased Delivery Roadmap (Now / Next / Later)</h1>
+          <div class="slide-subtitle">Incremental milestones, deliverables, and exit criteria</div>
         </header>
         <div class="slide-body">
-<div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
-  <div class="mz-layout-header" style="color: #ff0000; text-align: center; font-size: 40px;">
-    How can we solve this problem?
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Execution Roadmap</span>
+    <h1 class="biz-title">Phased Rollout De-Risks Adoption Before Organization-Wide Scale</h1>
+    <div class="biz-subtitle">Clear exit gates between Foundation, 3-Team Pilot, and Full Guild Scale</div>
   </div>
 
-  <div class="mz-cols-4">
-    <div class="mz-col-card">
-      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 1</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
-        <span class="ph-badge">?? PIC 1</span>
-        <div class="ph-title" style="font-size: 15px;">Visual / Icon #1</div>
-        <div class="ph-search">Prompt: "item 1"</div>
-      </div>
+  <div class="biz-grid-3">
+    <div class="biz-card">
+      <div class="biz-card-title">Phase 1: Foundation <span class="biz-badge">Weeks 1–4</span></div>
+      <ul class="biz-list">
+        <li><strong>Control Mapping:</strong> Agree top 5 automated checks with IT Risk.</li>
+        <li><strong>SBOM &amp; Base Image:</strong> Publish v1 reusable workflow + Docker base.</li>
+        <li><strong>Exit Gate:</strong> Signed off on 1 reference repo end-to-end.</li>
+      </ul>
     </div>
 
-    <div class="mz-col-card green">
-      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 2</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
-        <span class="ph-badge">?? PIC 2</span>
-        <div class="ph-title" style="font-size: 15px;">Visual / Icon #2</div>
-        <div class="ph-search">Prompt: "item 2"</div>
-      </div>
+    <div class="biz-card teal">
+      <div class="biz-card-title">Phase 2: Pilot Squads <span class="biz-badge green">Weeks 5–10</span></div>
+      <ul class="biz-list">
+        <li><strong>3 Pilot Teams:</strong> Onboard diverse stacks (Java, Python, Node).</li>
+        <li><strong>Shadow Audit:</strong> Run automated evidence alongside legacy process once.</li>
+        <li><strong>Exit Gate:</strong> Manual ticket step retired for pilot squads.</li>
+      </ul>
     </div>
 
-    <div class="mz-col-card amber">
-      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 3</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
-        <span class="ph-badge">?? PIC 3</span>
-        <div class="ph-title" style="font-size: 15px;">Visual / Icon #3</div>
-        <div class="ph-search">Prompt: "item 3"</div>
-      </div>
-    </div>
-
-    <div class="mz-col-card teal">
-      <div class="mz-col-title" style="font-size: 32px;">?? ITEM 4</div>
-      <div class="mz-img-placeholder" style="flex: 1; padding: 10px;">
-        <span class="ph-badge">?? PIC 4</span>
-        <div class="ph-title" style="font-size: 15px;">Visual / Icon #4</div>
-        <div class="ph-search">Prompt: "item 4"</div>
-      </div>
+    <div class="biz-card navy">
+      <div class="biz-card-title">Phase 3: Org Scale <span class="biz-badge amber">Q4 Rollout</span></div>
+      <ul class="biz-list">
+        <li><strong>Self-Service Docs:</strong> Quickie demos + 30-minute migration guide.</li>
+        <li><strong>14-Team Rollout:</strong> Track adoption on Guild KPI dashboard.</li>
+        <li><strong>Exit Gate:</strong> &gt;80% of active services on automated controls.</li>
+      </ul>
     </div>
   </div>
+
+  <div class="biz-takeaway">
+    <strong>Built-In Safety Valve:</strong> Phase 2 shadow run proves audit equivalence before retiring any existing check.
+  </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 10: 4 Columns ? Four Fists / Timeline Strip]</span>
-          <span class="footer-counter">? Matthias Zax ? 10 / 14</span>
+          <span class="footer-quote">Delivery Roadmap &amp; Exit Criteria</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 8 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 71.4%;" title="Progress: 71.4%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 257.1deg, #ffffff 0deg);" title="Slide 10 of 14"></div>
+        <div class="slide-progress-bar" style="width: 80.0%;" title="Progress: 80.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 288.0deg, #ffffff 0deg);" title="Slide 8 of 10"></div>
       </section>
 
-      <section class="slide layout-title mz-custom-header" id="slide-11" data-index="10" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/01-only-pic-fullbleed.md">
+      <section class="slide layout-table-focus mz-custom-header" id="slide-9" data-index="8" data-chapter="5. Decisions &amp; Next Steps" data-source-file="talks/_templates/business-talk/slides/05-decisions-and-closing/01-risks-and-mitigations.md">
         <header class="slide-header">
-          <div class="slide-tag">5. Visual &amp; Quote</div>
-          <h1 class="slide-title">[Layout 11] Only Pic (Full-Bleed 1280?720)</h1>
-          <div class="slide-subtitle">Zero on-slide text ? 100% visual emotion + spoken storytelling</div>
+          <div class="slide-tag">5. Decisions &amp; Next Steps</div>
+          <h1 class="slide-title">[Biz Layout 09] Key Risks, Dependencies &amp; Mitigations</h1>
+          <div class="slide-subtitle">Proactive risk management across capacity, tooling, and governance</div>
         </header>
         <div class="slide-body">
-<div class="mz-img-placeholder full-bleed" style="justify-content: center; padding-top: 0;">
-  <span class="ph-badge">?? LAYOUT 11: ONLY PIC ? FULL-BLEED (1280?720, ZERO TEXT ON SLIDE)</span>
-  <div class="ph-title" style="font-size: 28px;">Full-screen high-impact photograph, comic, meme, or hand-drawn sketch that fills 100% of the projector</div>
-  <div class="ph-search" style="font-size: 16px; margin-top: 8px;">Search / Prompt: "full-screen funny/emotional photo, napkin architecture sketch, or full-screen tool screenshot"</div>
-  <div class="ph-emotion" style="font-size: 18px; margin-top: 12px;">Target Emotion: Pure visual storytelling?every eye in the room is on the picture and on YOU!</div>
+<div class="biz-stage">
+  <div class="biz-header">
+    <span class="biz-eyebrow">Risk Management</span>
+    <h1 class="biz-title">Four Known Risks Have Concrete Engineering &amp; Sponsor Mitigations</h1>
+    <div class="biz-subtitle">Transparently addressing capacity, platform constraints, and governance sign-off</div>
+  </div>
+
+  <table class="table-cyber" style="margin: 0; flex: 1;">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Risk / Dependency</th>
+        <th style="width: 12%;">Severity</th>
+        <th style="width: 44%;">Concrete Mitigation</th>
+        <th style="width: 20%;">Owner</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Champion Sprint Capacity</strong></td>
+        <td><span class="biz-badge red">High</span></td>
+        <td>Ring-fence 1 day/sprint with explicit Product &amp; Line Management commitment.</td>
+        <td>Eng Leadership</td>
+      </tr>
+      <tr>
+        <td><strong>Over-Standardization</strong></td>
+        <td><span class="biz-badge amber">Medium</span></td>
+        <td>Standardize outputs (signed SBOM/logs), never force a single app framework.</td>
+        <td>Guild Architects</td>
+      </tr>
+      <tr>
+        <td><strong>Platform / Runner Restrictions</strong></td>
+        <td><span class="biz-badge amber">Medium</span></td>
+        <td>Validate workflow containers on restricted enterprise runners in Week 2.</td>
+        <td>Workplace Lead</td>
+      </tr>
+      <tr>
+        <td><strong>Audit Acceptance Lag</strong></td>
+        <td><span class="biz-badge green">Managed</span></td>
+        <td>Embed IT Risk reviewer directly in Phase 1 schema definition.</td>
+        <td>Compliance Lead</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="biz-takeaway">
+    <strong>Top Dependency:</strong> Ring-fenced Champion capacity is the #1 prerequisite for hitting Phase 1 dates.
+  </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 11: Only Pic ? Full-Bleed 1280?720]</span>
-          <span class="footer-counter">? Matthias Zax ? 11 / 14</span>
+          <span class="footer-quote">Risk Register &amp; Mitigation Controls</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 9 / 10</span>
         </footer>
-        <div class="slide-progress-bar" style="width: 78.6%;" title="Progress: 78.6%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 282.9deg, #ffffff 0deg);" title="Slide 11 of 14"></div>
+        <div class="slide-progress-bar" style="width: 90.0%;" title="Progress: 90.0%"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 324.0deg, #ffffff 0deg);" title="Slide 9 of 10"></div>
       </section>
 
-      <section class="slide layout-single mz-custom-header" id="slide-12" data-index="11" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/02-only-pic-framed.md">
+      <section class="slide layout-closing mz-custom-header" id="slide-10" data-index="9" data-chapter="5. Decisions &amp; Next Steps" data-source-file="talks/_templates/business-talk/slides/05-decisions-and-closing/02-decision-and-next-steps.md">
         <header class="slide-header">
-          <div class="slide-tag">5. Visual &amp; Quote</div>
-          <h1 class="slide-title">[Layout 12] Only Pic + Short Top Headline</h1>
-          <div class="slide-subtitle">Single 36pt?48pt title at top + large centered screenshot or diagram</div>
+          <div class="slide-tag">5. Decisions &amp; Next Steps</div>
+          <h1 class="slide-title">[Biz Layout 10] Decision Ask &amp; Immediate Next Steps</h1>
+          <div class="slide-subtitle">Explicit leadership sign-off and 30-day execution owners</div>
         </header>
         <div class="slide-body">
-<div style="display: flex; flex-direction: column; height: 100%; width: 100%; align-items: center;">
-  <div class="mz-layout-header" style="font-size: 44px; text-align: center; margin-bottom: 14px;">
-    Short 2?4 Word Title (e.g., <span style="color: #0070c0;">Shift left</span>)
+<div class="biz-stage" style="justify-content: space-between;">
+  <div>
+    <span class="biz-eyebrow">Decision &amp; Next Steps</span>
+    <h1 style="font-family: var(--font-display); font-size: 38px; font-weight: 800; color: #ffffff; margin-top: 6px;">
+      Approval Requested: Launch 3-Team Pilot &amp; Ring-Fence Champion Time
+    </h1>
   </div>
 
-  <div class="mz-img-placeholder" style="width: 100%; flex: 1;">
-    <span class="ph-badge">?? LAYOUT 12: CENTERED DIAGRAM / SCREENSHOT (1104?480)</span>
-    <div class="ph-title">Large centered diagram, architecture graphic, or live-demo fallback screenshot</div>
-    <div class="ph-search">Search / Prompt: "clean horizontal diagram, OWASP / CVE screenshot, or GitHub Dependabot alert"</div>
-    <div class="ph-emotion">Target Emotion: "Aha!" moment?visual proof of what you just explained</div>
+  <div class="biz-grid-2">
+    <div class="biz-card" style="background: rgba(15, 23, 42, 0.78); border-color: #38bdf8; border-top-width: 4px;">
+      <div class="biz-card-title" style="color: #ffffff;">Decisions Needed Today</div>
+      <ul class="biz-list">
+        <li style="color: #e2e8f0;"><strong style="color: #38bdf8;">1. Approve Scope:</strong> Greenlight Phase 1–2 Automated Compliance pilot.</li>
+        <li style="color: #e2e8f0;"><strong style="color: #38bdf8;">2. Protect Capacity:</strong> Confirm 1 day/sprint for named Working Group Champions.</li>
+        <li style="color: #e2e8f0;"><strong style="color: #38bdf8;">3. Nominate Reviewer:</strong> Assign IT Risk partner for Week-2 schema sign-off.</li>
+      </ul>
+    </div>
+
+    <div class="biz-card green" style="background: rgba(15, 23, 42, 0.78); border-color: #22c55e; border-top-width: 4px;">
+      <div class="biz-card-title" style="color: #ffffff;">Next 30 Days Upon Approval</div>
+      <ul class="biz-list">
+        <li style="color: #e2e8f0;"><strong style="color: #4ade80;">Week 1:</strong> Kickoff with 3 pilot tech leads &amp; baseline lead-time capture.</li>
+        <li style="color: #e2e8f0;"><strong style="color: #4ade80;">Week 2:</strong> Freeze v1 SBOM + control attestation schema.</li>
+        <li style="color: #e2e8f0;"><strong style="color: #4ade80;">Week 4:</strong> Live demo of end-to-end reference pipeline at Checkpoint sync.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="biz-takeaway" style="background: rgba(56, 189, 248, 0.14); border-left-color: #facc15;">
+    <strong style="color: #facc15 !important;">Open Floor:</strong> Questions, trade-offs, or adjustments needed to confirm sign-off today?
   </div>
 </div>
         </div>
         <footer class="slide-footer">
-          <span class="footer-quote">[Layout 12: Short Headline + Centered Pic / Diagram]</span>
-          <span class="footer-counter">? Matthias Zax ? 12 / 14</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 85.7%;" title="Progress: 85.7%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 308.6deg, #ffffff 0deg);" title="Slide 12 of 14"></div>
-      </section>
-
-      <section class="slide layout-math-focus mz-custom-header" id="slide-13" data-index="12" data-chapter="5. Visual &amp; Quote" data-source-file="talks/_template/slides/05-visual-and-quotes/03-dark-prompt-or-quote.md">
-        <header class="slide-header">
-          <div class="slide-tag">5. Visual &amp; Quote</div>
-          <h1 class="slide-title">[Layout 13] Dark Prompt / Quote / Formula Card</h1>
-          <div class="slide-subtitle">Dark backdrop + bold centered quote/prompt + white underline rule + yellow takeaway</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder full-bleed">
-  <span class="ph-badge">?? LAYOUT 13: DARK MOODY BACKDROP IMAGE (1280?720)</span>
-  <div class="ph-title">Subtle dark background photo behind the central quote, LLM prompt, or single formula</div>
-  <div class="ph-search">Search / Prompt: "dark blackboard texture, subtle glowing particles, or dark theater stage"</div>
-</div>
-
-<div class="mz-center-stage" style="margin-top: 120px;">
-  <div class="mz-prompt-card" style="background: rgba(0, 0, 0, 0.88); border: 2px solid #67d0ab;">
-    ?AI won?t replace humans,<br>BUT humans using AI will.?
-  </div>
-  <div style="font-family: var(--font-display); font-size: 46px; font-weight: 700; color: #ffff00; margin-top: 26px;">
-    Good Prompt =&gt; Better Output!
-  </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">[Layout 13: Dark Prompt / Quote Card]</span>
-          <span class="footer-counter">? Matthias Zax ? 13 / 14</span>
-        </footer>
-        <div class="slide-progress-bar" style="width: 92.9%;" title="Progress: 92.9%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 334.3deg, #ffffff 0deg);" title="Slide 13 of 14"></div>
-      </section>
-
-      <section class="slide layout-closing mz-custom-header" id="slide-14" data-index="13" data-chapter="6. Closing" data-source-file="talks/_template/slides/06-closing/01-closing-thank-you.md">
-        <header class="slide-header">
-          <div class="slide-tag">6. Closing</div>
-          <h1 class="slide-title">[Layout 14] Closing / Thank You &amp; Q&amp;A</h1>
-          <div class="slide-subtitle">Huge yellow Thank You + Questions? + QR code / social links + right character pic</div>
-        </header>
-        <div class="slide-body">
-<div class="mz-img-placeholder right-bleed" style="background: repeating-linear-gradient(-45deg, #161922, #161922 14px, #202430 14px, #202430 28px); color: #ffffff; border-left-color: #fee600;">
-  <span class="ph-badge">?? LAYOUT 14: CLOSING CHARACTER + QR CODE (560?720)</span>
-  <div class="ph-title" style="color: #ffffff;">Friendly robot waving goodbye or funny dog raising its paw ("Questions?") + QR code to your GitHub repo</div>
-  <div class="ph-search" style="color: #fee600; background: rgba(255,255,255,0.12);">Search / Prompt: "cute robot waving thank you" or "funny dog with glasses raising paw" + QR code</div>
-  <div class="ph-emotion">Target Emotion: Applause, warm gratitude, and lively Q&amp;A</div>
-</div>
-
-<div class="mz-left-stage" style="max-width: 600px;">
-  <div style="font-family: var(--font-display); font-size: 62px; font-weight: 700; color: #ffff00; line-height: 1.08;">
-    Thank you<br>very much!
-  </div>
-  <div style="font-family: var(--font-display); font-size: 36px; font-weight: 700; color: #ffffff; margin-top: 22px;">
-    Questions?
-  </div>
-  <div style="font-family: var(--font-tech); font-size: 22px; color: #e7e6e6; line-height: 1.7; margin-top: 22px;">
-    <strong>GitHub:</strong> Matthias-Zax<br>
-    <strong>LinkedIn:</strong> matthias-zax-40520183<br>
-    <strong>X / Twitter:</strong> @AgileEngineerByHeart
-  </div>
-</div>
-        </div>
-        <footer class="slide-footer">
-          <span class="footer-quote">[Layout 14: Closing &amp; Q&amp;A] ? LinkedIn: matthias-zax-40520183 ? X: @AgileEngineerByHeart</span>
-          <span class="footer-counter">? Matthias Zax ? 14 / 14</span>
+          <span class="footer-quote">Decision Summary &amp; Action Owners</span>
+          <span class="footer-counter"><span class="slidecraft-brand">Created with SlideCraft</span>© Matthias Zax • 10 / 10</span>
         </footer>
         <div class="slide-progress-bar" style="width: 100.0%;" title="Progress: 100.0%"></div>
-        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 14 of 14"></div>
+        <div class="slide-progress-pie" style="background: conic-gradient(#a9a9a9 360.0deg, #ffffff 0deg);" title="Slide 10 of 10"></div>
       </section>
+
   </div>
 
   <!-- Top Control Bar -->
@@ -2449,7 +2992,7 @@ body.stage-maximized .notes-card {
       </div>
       <span class="badge-live">Live</span>
       <div class="current-mod-tag" id="top-mod-tag">
-        <span id="top-mod-label">Matthias Slide Layout Catalog (_template)</span>
+        <span id="top-mod-label">Business Talk Layout Catalog (business-talk)</span>
       </div>
     </div>
 
@@ -2645,13 +3188,13 @@ body.stage-maximized .notes-card {
   <div class="save-toast" id="save-toast">Saved</div>
 
   <script>
-    window.SLIDECRAFT_CHANNEL = 'slidecraft:_template';
+    window.SLIDECRAFT_CHANNEL = 'slidecraft:_templates/business-talk';
     window.SLIDECRAFT_TALK_META = {
-  "slug": "_template",
-  "title": "Matthias Slide Layout Catalog (_template)",
-  "subtitle": "Individual Slide Blueprints: Cover, Bio, Chapter, Text & Pic, 2/3/4 Cols, Only Pic, Dark Quote & Closing",
+  "slug": "_templates/business-talk",
+  "title": "Business Talk Layout Catalog (business-talk)",
+  "subtitle": "10 Structured Executive & Architecture Slide Blueprints with Action Titles, KPIs, Matrices & Decision Asks",
   "speaker": "Matthias Zax",
-  "theme": "matthias_personal_slide_style",
+  "theme": "business",
   "targetMinutes": 30
 };
     window.SLIDECRAFT_DATA = [
@@ -2659,253 +3202,178 @@ body.stage-maximized .notes-card {
     "index": 0,
     "id": "slide-1",
     "meta": {
-      "title": "[Layout 01] Header / Title Cover Slide",
-      "subtitle": "Full-bleed image + dark lower-third banner",
+      "title": "[Biz Layout 01] Executive Title Cover",
+      "subtitle": "Value-proposition subtitle, scope boundary & stakeholder audience",
       "layout": "title",
-      "chapter": "1. Title & Bio",
-      "footer": "[Layout 01: Header / Title Cover] ? ? by Matthias Zax",
+      "chapter": "1. Opening & Context",
+      "footer": "Confidential — Internal Architecture & Strategy Briefing",
       "tags": [
-        "layout",
-        "header",
-        "title-cover"
+        "business",
+        "cover"
       ]
     },
-    "notes": "[STAGE: Walk to center stage, smile, pause 3 seconds before speaking]\nUse this layout for Slide 1 of your talk.\nOn the slide: A full-screen emotional image + the dark lower-third banner with your title and name.\nIn your voice: Greet the audience warmly and launch straight into your opening story!",
-    "filePath": "talks/_template/slides/01-title-cover/01-header-title-slide.md"
+    "notes": "[STAGE: Stand beside the screen, establish calm eye contact, and state the meeting goal in the first 20 seconds.]\nWelcome everyone. Today we are looking at a concrete proposal to cut release compliance friction by 60% while strengthening audit evidence across our product teams. By the end of these 30 minutes, we want alignment on launching our three-team pilot next quarter.",
+    "filePath": "talks/_templates/business-talk/slides/01-opening/01-executive-cover.md"
   },
   {
     "index": 1,
     "id": "slide-2",
     "meta": {
-      "title": "[Layout 02] Who am I? (Speaker Bio)",
-      "subtitle": "Left 5-photo collage + Right bold bio & social handles",
+      "title": "[Biz Layout 02] Agenda & Desired Meeting Outcome",
+      "subtitle": "Structured agenda paired with explicit decision scope",
       "layout": "split-2col",
-      "chapter": "1. Title & Bio",
-      "footer": "[Layout 02: Who am I? Bio] ? LinkedIn & X/Twitter",
+      "chapter": "1. Opening & Context",
+      "footer": "Agenda & Decision Framing",
       "tags": [
-        "layout",
-        "bio",
-        "who-am-i"
+        "business",
+        "agenda"
       ]
     },
-    "notes": "[STAGE: Gesture toward the photo collage on the left, smiling at the BBQ photo]\nUse this layout for your signature \"Who am I?\" introduction slide.\nKeep the text to short bold role titles and let the 5 personal photos tell the story.",
-    "filePath": "talks/_template/slides/01-title-cover/02-who-am-i-bio.md"
+    "notes": "[STAGE: Gesture to the right card to confirm scope boundaries early.]\nBefore we dive into numbers, let's confirm our contract for the next 30 minutes. On the left is our flow; on the right is the exact decision we need today—and equally important, what is explicitly out of scope so we stay focused. Any additions before we jump in?",
+    "filePath": "talks/_templates/business-talk/slides/01-opening/02-agenda-and-objective.md"
   },
   {
     "index": 2,
     "id": "slide-3",
     "meta": {
-      "title": "[Layout 03] Chapter Slide (Warm Lower Banner)",
-      "subtitle": "Full-bleed illustration + warm #82766A lower-third band",
-      "layout": "title",
-      "chapter": "2. Chapter Slides",
-      "footer": "[Layout 03: Chapter Slide ? Lower Banner]",
+      "title": "[Biz Layout 03] Executive Summary (3 Pillars)",
+      "subtitle": "Situation, Strategic Shift, and Expected Outcome",
+      "layout": "3col",
+      "chapter": "2. Executive Summary",
+      "footer": "Executive Summary — Minto Pyramid Synthesis",
       "tags": [
-        "layout",
-        "chapter",
-        "lower-banner"
+        "business",
+        "executive-summary"
       ]
     },
-    "notes": "[STAGE: Take a breath, walk to the other side of the stage to signal a new chapter]\nUse this layout to open a new section (just like \"AI for prototyping\", \"AI for design & development\", \"Let's test it\", and \"Let's deploy it\" in your AI & Carpentry deck).\nOnly 3?4 words on the lower band!",
-    "filePath": "talks/_template/slides/02-chapter-dividers/01-chapter-lower-banner.md"
+    "notes": "[STAGE: Deliver the headline first, pause 2 seconds, then scan left-to-right across the three columns.]\nIf you remember one slide from today, make it this one. Today our teams lose up to eight days per release assembling compliance evidence by hand. By codifying those checks directly into shared CI templates—co-designed with IT Risk—we cut verification under two hours while giving auditors stronger, tamper-proof evidence.",
+    "filePath": "talks/_templates/business-talk/slides/02-executive-summary/01-executive-summary-3col.md"
   },
   {
     "index": 3,
     "id": "slide-4",
     "meta": {
-      "title": "[Layout 04] Chapter Slide (Dark Mega Hero)",
-      "subtitle": "Giant centered headline + short subtitle over dark background",
-      "layout": "math-focus",
-      "chapter": "2. Chapter Slides",
-      "footer": "[Layout 04: Chapter Slide ? Dark Mega Hero]",
+      "title": "[Biz Layout 04] KPI & Impact Scorecard",
+      "subtitle": "Headline metric deltas paired with operational drivers",
+      "layout": "single",
+      "chapter": "2. Executive Summary",
+      "footer": "Baseline vs. Q4 Target Metrics",
       "tags": [
-        "layout",
-        "chapter",
-        "mega-hero"
+        "business",
+        "kpi",
+        "metrics"
       ]
     },
-    "notes": "[STAGE: Pause 2 seconds in the center of the stage, raise vocal energy]\nUse this layout for big dramatic transitions (like Slide 47 \"The Hallelujah / DevSecOps ? Four fists in action\" or Slide 26 \"What is (continuous) security testing?\").\nHighlight one key word in bright `#00FF00` green or `#FEE600` yellow!",
-    "filePath": "talks/_template/slides/02-chapter-dividers/02-chapter-mega-dark.md"
+    "notes": "[STAGE: Point to the top-left KPI card first, then contrast with the right-hand pilot adoption card.]\nHow will we know this actually works rather than just feeling busy? We track four concrete numbers: compliance lead time, service onboarding time, percentage of controls verified automatically, and team adoption. Notice we deliberately start with 3 out of 14 teams in Q3 to prove the metrics before scaling.",
+    "filePath": "talks/_templates/business-talk/slides/02-executive-summary/02-kpi-scorecard.md"
   },
   {
     "index": 4,
     "id": "slide-5",
     "meta": {
-      "title": "[Layout 05] Text & Pic: Big Statement + Right Pic",
-      "subtitle": "4?7 word 52pt statement on left + 600?720 right-bleed picture",
+      "title": "[Biz Layout 05] Current Pain vs. Target Operating Model",
+      "subtitle": "Side-by-side structured comparison of operating states",
       "layout": "split-2col",
-      "chapter": "3. Text & Pic",
-      "footer": "[Layout 05: Big Statement + Right Pic]",
+      "chapter": "3. Analysis & Options",
+      "footer": "Operating Model Shift",
       "tags": [
-        "layout",
-        "text-and-pic",
-        "statement"
+        "business",
+        "comparison",
+        "target-state"
       ]
     },
-    "notes": "[STAGE: Stand on the left side of the screen, look at the picture on the right, then ask the audience]\nThis is your #1 most-used layout across both PPTX decks (e.g., \"Should Rudi switch his job now?\", \"Come here AI 'Show me your tricks'\", \"Surprisingly, the Unit tests were missing!\", \"The most important competence is CULTURE\").\nKeep the left text to 4?8 words at 48pt?54pt. Zero bullets!",
-    "filePath": "talks/_template/slides/03-text-and-pic/01-statement-and-pic.md"
+    "notes": "[STAGE: Contrast the left column with open-palm tension, then step right as you describe the paved road.]\nHere is the shift in plain terms. On the left, compliance happens at the very end via tickets and spreadsheets—which frustrates both developers and reviewers. On the right, compliance is baked into the paved road so doing the right thing takes zero extra effort.",
+    "filePath": "talks/_templates/business-talk/slides/03-analysis-and-options/01-current-vs-target-state.md"
   },
   {
     "index": 5,
     "id": "slide-6",
     "meta": {
-      "title": "[Layout 06] Text & Pic: Short Keywords + => Arrow + Pic",
-      "subtitle": "Headline + 3?4 short keywords + bold red => takeaway + right-bleed picture",
-      "layout": "split-2col",
-      "chapter": "3. Text & Pic",
-      "footer": "[Layout 06: Short Keywords + => Takeaway + Right Pic]",
+      "title": "[Biz Layout 06] Options & Decision Matrix",
+      "subtitle": "Structured evaluation across feasibility, risk, and business impact",
+      "layout": "table-focus",
+      "chapter": "3. Analysis & Options",
+      "footer": "Strategic Option Evaluation",
       "tags": [
-        "layout",
-        "text-and-pic",
-        "keywords"
+        "business",
+        "matrix",
+        "options"
       ]
     },
-    "notes": "[STAGE: Reveal each keyword one by one, gesturing with your hand]\nUse this layout when you want 3?4 short anchor keywords on the left and a large vertical photo on the right (like your \"Motivation\", \"SAST\", \"DAST\", \"IAST\", \"RASP\", and \"Deploy it to AWS\" slides).\nCLICK: Keyword 1 (2?4 words max?explain the details with your voice!).\nCLICK: Keyword 2.\nCLICK: Keyword 3.\nCLICK: Finish with the bold red `=>` conclusion arrow!",
-    "filePath": "talks/_template/slides/03-text-and-pic/02-keywords-and-pic.md"
+    "notes": "[STAGE: Briefly rule out Options A and B, then focus discussion on Option C in the right column.]\nStakeholders rightly ask: why not just hire a central compliance team? Option B shows why—central gate teams quickly become a queue bottleneck and require three new FTEs. Option C gives us uniform automated evidence while keeping ownership inside the product teams.",
+    "filePath": "talks/_templates/business-talk/slides/03-analysis-and-options/02-options-comparison-matrix.md"
   },
   {
     "index": 6,
     "id": "slide-7",
     "meta": {
-      "title": "[Layout 07] Text & Pic: Mega Number / Incident + Pic",
-      "subtitle": "Giant 66pt?88pt callout + 2?3 keywords + right-bleed picture",
-      "layout": "split-2col",
-      "chapter": "3. Text & Pic",
-      "footer": "[Layout 07: Mega Number / Case Study + Right Pic]",
+      "title": "[Biz Layout 07] Architecture & Capability Layers",
+      "subtitle": "End-to-end platform stack and ownership boundaries",
+      "layout": "single",
+      "chapter": "4. Architecture & Roadmap",
+      "footer": "Reference Architecture Stack",
       "tags": [
-        "layout",
-        "text-and-pic",
-        "mega-number"
+        "business",
+        "architecture",
+        "layers"
       ]
     },
-    "notes": "[STAGE: Point at the giant teal/red headline on the left, pause for effect, then tell the real-world war story]\nUse this layout for big case studies or shocking statistics (like your `66pt` \"Crowdstrike\" and \"log4j\" slides).",
-    "filePath": "talks/_template/slides/03-text-and-pic/03-mega-number-and-pic.md"
+    "notes": "[STAGE: Trace from bottom Layer 3 up to Layer 1 with your hand.]\nNotice how cleanly responsibilities separate across three layers. Risk and Architecture define the \"what\" at the bottom; the Engineering Guild packages the \"how\" as reusable base images and skills in the middle; and product squads consume them in minutes at the top.",
+    "filePath": "talks/_templates/business-talk/slides/04-architecture-and-roadmap/01-architecture-layers.md"
   },
   {
     "index": 7,
     "id": "slide-8",
     "meta": {
-      "title": "[Layout 08] 2 Columns (2-Cols Visual Comparison)",
-      "subtitle": "Top title + 2 side-by-side visual placeholders with 2?3 word labels",
-      "layout": "split-2col",
-      "chapter": "4. Multi-Column",
-      "footer": "[Layout 08: 2 Columns ? Side-by-Side Comparison]",
+      "title": "[Biz Layout 08] Phased Delivery Roadmap (Now / Next / Later)",
+      "subtitle": "Incremental milestones, deliverables, and exit criteria",
+      "layout": "3col",
+      "chapter": "4. Architecture & Roadmap",
+      "footer": "Delivery Roadmap & Exit Criteria",
       "tags": [
-        "layout",
-        "2-cols",
-        "comparison"
+        "business",
+        "roadmap",
+        "timeline"
       ]
     },
-    "notes": "[STAGE: Walk from the left column to the right column as you contrast the two pictures]\nUse this 2-column layout (like Slide 20 \"Develop the Password Service\" in your AI deck) when comparing two visual artifacts, Before vs. After, or Input vs. Output side by side.\nKeep text to just a 2?3 word title above each picture!",
-    "filePath": "talks/_template/slides/04-columns/01-two-cols.md"
+    "notes": "[STAGE: Highlight Phase 2's Shadow Audit bullet — this reassures risk-conscious stakeholders immediately.]\nWe are not flipping a risky big-bang switch. In Weeks 1 to 4 we prove one reference repo. In Phase 2 we run a parallel shadow audit with three real squads so IT Risk can verify 1-to-1 equivalence before we retire a single manual ticket.",
+    "filePath": "talks/_templates/business-talk/slides/04-architecture-and-roadmap/02-roadmap-timeline.md"
   },
   {
     "index": 8,
     "id": "slide-9",
     "meta": {
-      "title": "[Layout 09] 3 Columns (3-Cols Visual Pillars)",
-      "subtitle": "Top title + 3 equal columns with image placeholder and short bold label",
-      "layout": "3col",
-      "chapter": "4. Multi-Column",
-      "footer": "[Layout 09: 3 Columns ? Three Visual Pillars / Icons]",
+      "title": "[Biz Layout 09] Key Risks, Dependencies & Mitigations",
+      "subtitle": "Proactive risk management across capacity, tooling, and governance",
+      "layout": "table-focus",
+      "chapter": "5. Decisions & Next Steps",
+      "footer": "Risk Register & Mitigation Controls",
       "tags": [
-        "layout",
-        "3-cols",
-        "pillars"
+        "business",
+        "risks",
+        "governance"
       ]
     },
-    "notes": "[STAGE: Count 1, 2, 3 across the stage, pausing in front of each column]\nUse this 3-column layout (like Slide 03 in your AI deck with the DALL-E, Midjourney, and GitHub logos) when showcasing 3 tools, 3 steps, or 3 symptoms visually without long text descriptions.",
-    "filePath": "talks/_template/slides/04-columns/02-three-cols.md"
+    "notes": "[STAGE: Pause on Row 1 and look directly at management sponsors in the room.]\nLet's be candid about what could derail this. It isn't the technology—it's capacity. If Champions have to build shared guardrails at 9 PM after sprint work, momentum dies. Ring-fencing one day per sprint is our single highest-leverage mitigation.",
+    "filePath": "talks/_templates/business-talk/slides/05-decisions-and-closing/01-risks-and-mitigations.md"
   },
   {
     "index": 9,
     "id": "slide-10",
     "meta": {
-      "title": "[Layout 10] 4 Columns (4-Cols / Four Fists)",
-      "subtitle": "Red provocative question + 4 side-by-side visual pillar cards",
-      "layout": "single",
-      "chapter": "4. Multi-Column",
-      "footer": "[Layout 10: 4 Columns ? Four Fists / Timeline Strip]",
-      "tags": [
-        "layout",
-        "4-cols",
-        "four-fists"
-      ]
-    },
-    "notes": "[STAGE: Raise four fingers, then punch each column in the air: 1, 2, 3, 4!]\nUse this 4-column layout for your \"Four Fists\" overview (like `SAST / DAST / IAST / RASP` on Slide 33 of DevSecOps, or your multi-era timeline cards on Slide 04 of the AI talk).\nEach column has only a 1?2 word title (`32pt?48pt`) and an image/icon!",
-    "filePath": "talks/_template/slides/04-columns/03-four-cols.md"
-  },
-  {
-    "index": 10,
-    "id": "slide-11",
-    "meta": {
-      "title": "[Layout 11] Only Pic (Full-Bleed 1280?720)",
-      "subtitle": "Zero on-slide text ? 100% visual emotion + spoken storytelling",
-      "layout": "title",
-      "chapter": "5. Visual & Quote",
-      "footer": "[Layout 11: Only Pic ? Full-Bleed 1280?720]",
-      "tags": [
-        "layout",
-        "only-pic",
-        "full-bleed"
-      ]
-    },
-    "notes": "[STAGE: Step away from the podium right to the front edge of the stage?no text on screen means 100% of the audience's attention is on your story]\nYou use this \"Only Pic\" layout frequently in both decks (e.g., Slides 09, 10, 11, 15 in AI; Slides 05, 10, 20?24, 37, 45, 54, 55 in DevSecOps).\nZero words on the slide?let the picture trigger the emotion while your voice delivers the punchline!",
-    "filePath": "talks/_template/slides/05-visual-and-quotes/01-only-pic-fullbleed.md"
-  },
-  {
-    "index": 11,
-    "id": "slide-12",
-    "meta": {
-      "title": "[Layout 12] Only Pic + Short Top Headline",
-      "subtitle": "Single 36pt?48pt title at top + large centered screenshot or diagram",
-      "layout": "single",
-      "chapter": "5. Visual & Quote",
-      "footer": "[Layout 12: Short Headline + Centered Pic / Diagram]",
-      "tags": [
-        "layout",
-        "only-pic",
-        "framed-pic"
-      ]
-    },
-    "notes": "[STAGE: Walk over to the screen and point directly to the key part of the diagram/screenshot]\nUse this layout (like Slide 25 \"Shift left\", Slide 29 \"OWASP\", Slide 30 \"CVE\", or Slide 36 \"GitHub - Dependabot\") when you want one short headline at the top and a big clean visual in the middle.",
-    "filePath": "talks/_template/slides/05-visual-and-quotes/02-only-pic-framed.md"
-  },
-  {
-    "index": 12,
-    "id": "slide-13",
-    "meta": {
-      "title": "[Layout 13] Dark Prompt / Quote / Formula Card",
-      "subtitle": "Dark backdrop + bold centered quote/prompt + white underline rule + yellow takeaway",
-      "layout": "math-focus",
-      "chapter": "5. Visual & Quote",
-      "footer": "[Layout 13: Dark Prompt / Quote Card]",
-      "tags": [
-        "layout",
-        "dark-quote",
-        "prompt"
-      ]
-    },
-    "notes": "[STAGE: Pause 2 seconds to let the audience read the quote, then repeat the yellow punchline with emphasis]\nUse this layout (like Slides 12, 18, 22, and 30 in your AI deck) whenever you want to spotlight an exact prompt, a famous quote (like Li Fei-Fei), or a single core formula on a dark canvas with the signature white horizontal rule underneath.",
-    "filePath": "talks/_template/slides/05-visual-and-quotes/03-dark-prompt-or-quote.md"
-  },
-  {
-    "index": 13,
-    "id": "slide-14",
-    "meta": {
-      "title": "[Layout 14] Closing / Thank You & Q&A",
-      "subtitle": "Huge yellow Thank You + Questions? + QR code / social links + right character pic",
+      "title": "[Biz Layout 10] Decision Ask & Immediate Next Steps",
+      "subtitle": "Explicit leadership sign-off and 30-day execution owners",
       "layout": "closing",
-      "chapter": "6. Closing",
-      "footer": "[Layout 14: Closing & Q&A] ? LinkedIn: matthias-zax-40520183 ? X: @AgileEngineerByHeart",
+      "chapter": "5. Decisions & Next Steps",
+      "footer": "Decision Summary & Action Owners",
       "tags": [
-        "layout",
-        "closing",
-        "qa"
+        "business",
+        "decision",
+        "closing"
       ]
     },
-    "notes": "[STAGE: Open both arms wide, step toward the audience, smile, and invite the first question]\nUse this layout for the final slide of your talk.",
-    "filePath": "talks/_template/slides/06-closing/01-closing-thank-you.md"
+    "notes": "[STAGE: Stop speaking after asking the closing question and count silently to 5 so stakeholders have space to respond.]\nThat brings us to our ask. Three clear decisions on the left, and what happens in the very next 30 days on the right. Where do you see concerns or adjustments before we lock this in?",
+    "filePath": "talks/_templates/business-talk/slides/05-decisions-and-closing/02-decision-and-next-steps.md"
   }
 ];
   </script>
@@ -3180,7 +3648,7 @@ if (typeof module !== 'undefined' && module.exports) {
   function extractKeyBulletsFromSlide(slideEl) {
     if (!slideEl) return [];
     const bullets = [];
-    slideEl.querySelectorAll('li, h3, .metric-label, .callout').forEach(el => {
+    slideEl.querySelectorAll('li, h3, .metric-label, .callout, .mz-statement, .biz-card-title, .retro-sticky, .retro-champion-topic').forEach(el => {
       const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (txt && txt.length > 4 && bullets.length < 4) {
         bullets.push(txt.slice(0, 120));
@@ -3203,6 +3671,30 @@ if (typeof module !== 'undefined' && module.exports) {
     '.metric-label',
     '.metric-desc',
     '.callout',
+    '.mz-statement',
+    '.mz-layout-header',
+    '.mz-col-title',
+    '.mz-mega-number',
+    '.mz-prompt-card',
+    '.biz-eyebrow',
+    '.biz-title',
+    '.biz-subtitle',
+    '.biz-card-title',
+    '.biz-kpi-value',
+    '.biz-kpi-label',
+    '.biz-kpi-delta',
+    '.biz-takeaway',
+    '.retro-kicker',
+    '.retro-title',
+    '.retro-subtitle',
+    '.retro-zone-title',
+    '.retro-sticky',
+    '.retro-photo-caption',
+    '.retro-champion-topic',
+    '.retro-champion-scope',
+    '.retro-owner',
+    '.retro-votes',
+    '.retro-prompt-banner',
     'h1',
     'h2',
     'h3',
@@ -3218,6 +3710,18 @@ if (typeof module !== 'undefined' && module.exports) {
     '.metric-box',
     '.callout',
     '.math-block',
+    '.mz-col-card',
+    '.mz-left-stage',
+    '.mz-img-placeholder',
+    '.biz-card',
+    '.biz-kpi-card',
+    '.biz-takeaway',
+    '.retro-zone',
+    '.retro-sticky',
+    '.retro-photo-frame',
+    '.retro-priority-row',
+    '.retro-champion-card',
+    '.retro-prompt-banner',
     '.slide-header',
     '.slide-footer',
     'table',

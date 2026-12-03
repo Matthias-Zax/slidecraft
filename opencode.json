@@ -15,12 +15,17 @@
   },
   "command": {
     "start-talk": {
-      "description": "Start a new talk interactively from reference documents: align on the Red Line first, then co-design slide by slide.",
+      "description": "Start a new deck interactively: select Mode (showman-talk, business-talk, retrospective) & Style, align on the Red Line, then co-design slide by slide.",
       "agent": "slide-architect",
       "template": "{file:./.github/prompts/start-talk.prompt.md}"
     },
+    "start-retro": {
+      "description": "Start a biannual IT Checkpoint Meeting or team retrospective from workshop flipcharts/notes: align on Sailboat, Priorities & Champions, then co-design slide by slide.",
+      "agent": "slide-architect",
+      "template": "{file:./.github/prompts/start-retro.prompt.md}"
+    },
     "create-slide": {
-      "description": "Scaffold a new conference slide in SlideCraft with frontmatter, Cyberpunk layout, and stage-ready speaker cues.",
+      "description": "Scaffold a new slide in SlideCraft matching the deck's Mode and Style with stage or facilitation cues.",
       "agent": "slide-architect",
       "template": "{file:./.github/prompts/create-slide.prompt.md}"
     },

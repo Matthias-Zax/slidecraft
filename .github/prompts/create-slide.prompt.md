@@ -1,21 +1,21 @@
 ---
 name: create-slide
-description: Scaffold a new conference slide in SlideCraft with frontmatter, Cyberpunk layout, and stage-ready speaker cues.
+description: Scaffold a new slide in SlideCraft matching the talk's Mode (showman-talk, business-talk, retrospective) and Style, with stage or facilitation notes.
 agent: slide-architect
 model: Gemini 4 Neon (copilot)
 ---
 
-Help me create a new slide for the current talk.
+Help me create a new slide for the current deck.
 
-Read the talk's `talk.md` and load the [slide-components skill](../skills/slide-components/SKILL.md) and [speaker-coach skill](../skills/speaker-coach/SKILL.md). Write the slide directly under `talks/<talk-name>/slides/<chapter>/` following the layout templates in [01-header-title-slide.md](../../talks/_template/slides/01-title-cover/01-header-title-slide.md) and [01-statement-and-pic.md](../../talks/_template/slides/03-text-and-pic/01-statement-and-pic.md); do not generate HTML unless requested.
+Read the deck's `talk.md` (`mode:` and `theme:`) and load the [slide-components skill](../skills/slide-components/SKILL.md) and [speaker-coach skill](../skills/speaker-coach/SKILL.md). Pick the matching layout blueprint from [showman-talk](../../talks/_templates/showman-talk/talk.md), [business-talk](../../talks/_templates/business-talk/talk.md), or [retrospective](../../talks/_templates/retrospective/talk.md) and write the slide under `talks/<talk-name>/slides/<chapter>/`; do not generate HTML unless requested.
 
 Please provide:
 
-1. **Title & Subtitle**: High-impact phrasing, scannable from distance.
-2. **Layout**: One of `split-2col`, `3col`, `metric-focus`, `math-focus`, `table-focus`, `closing`.
-3. **Slide Body**: Concise bullets or HTML component templates from `.github/skills/slide-components/assets/components/`. Bold the keyword, dim the rest.
-4. **Speaker Notes (`<!-- note -->`)**:
-   - `[STAGE: ...]` physical cues
-   - Conversational, spoken words (no robotic bullets)
-   - Anticipated delivery time (e.g. 90 seconds)
+1. **Title, Subtitle & Chapter**: Matched to the deck's mode (ultra-minimal punchline for `showman-talk`, crisp action title for `business-talk`, or workshop board header for `retrospective`).
+2. **Layout**: One of `title`, `single`, `split-2col`, `3col`, `math-focus`, `table-focus`, `closing`.
+3. **Slide Body**: Built from the mode's layout templates and `.github/skills/slide-components/assets/components/` (`.mz-*` for Showman, `.biz-*` for Business, `.retro-*` for Retrospective).
+4. **Speaker / Facilitation Notes (`<!-- note -->`)**:
+   - `[STAGE: ...]` physical or room-facilitation cues
+   - Conversational spoken narrative or open-floor discussion prompt
+   - Target slide pacing
 
