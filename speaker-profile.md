@@ -10,25 +10,35 @@ CFP-ready speaker profile for conference submissions (Sessionize-compatible).
 
 > EngineerByHeart | AI Methodology & Transformation at RBI | Bringing AI Engineering to the World
 
-### Short Bio *(~65 words — website card / MC intro)*
+### Short Bio *(website card / MC intro)*
 
-> Matthias Zax is an **EngineerByHeart** working in the **AI Methodology and Transformation Team** at Raiffeisen Bank International in Austria. In a rapidly evolving AI world, he sees engineering as the new tool for real transformation—bringing practical AI methodology into organizations and out into the world. A conference speaker and tech magazine author (*iX*, *SQ Magazin*), Matthias is a proud family person and passionate BBQ griller—because what brings people together better than BBQ?
+> Matthias Zax is an **EngineerByHeart** in the **AI Methodology and Transformation Team** at Raiffeisen Bank International in Austria. In the AI world, he sees engineering as the new tool for real transformation—bringing practical AI methodology into companies and out into the world. A regular speaker at major tech conferences and author for IT magazines, Matthias is a family person and passionate BBQ griller, because what brings people together better than BBQ?
 
-### Full Bio *(~145 words — standard CFP form)*
+### Full Bio *(standard CFP form)*
 
-> Matthias Zax is an **EngineerByHeart** driving AI transformation as part of the **AI Methodology and Transformation Team** at Raiffeisen Bank International in Austria. With deep roots in software engineering, test automation, and DevSecOps, he believes that in the age of AI, **engineering itself is the new tool**—the craft that turns AI hype and solo experiments into real, sustainable transformation.
+> Matthias Zax is an **EngineerByHeart** working in the **AI Methodology and Transformation Team** at Raiffeisen Bank International in Austria. With roots in software engineering, test automation, and DevSecOps, he sees engineering as the new tool in today's AI transformation—the craft that turns solo experiments into real team and product impact.
 >
-> His mission is to bring this new AI methodology into organizations and out into the world: through Context Engineering, shared Git-owned harnesses, and hands-on enablement programs that actually work at enterprise scale.
+> His focus is bringing this new AI methodology into organizations and out into the world: through Context Engineering, a versioned harness built around real domain knowledge, and hands-on training programs that work in regulated enterprise environments.
 >
-> Matthias loves sharing honest, zero-hype insights from the field on international conference stages and in tech magazines like *iX* and *SQ Magazin*. Away from keyboards and keynotes, he is a dedicated family person and passionate BBQ griller—because what brings people together better than good BBQ?
+> Matthias regularly shares his experience on big conference stages and in IT magazines. Outside of work, he is a family person and passionate BBQ griller—because what brings people together better than good BBQ?
+
+### Speaker Pitch *(For CFP Reviewers — 1st Person)*
+
+**Standard Version**
+
+> I'm excited about this topic because almost every company is handing out AI licenses right now, yet teams still aren't shipping faster. I see that gap firsthand every single day, and the fix isn't waiting for the next model—it's engineering discipline. As an EngineerByHeart working in our AI Methodology and Transformation Team at Raiffeisen Bank International, I don't just talk about Context Engineering in theory. I help build a versioned harness around real domain knowledge (instructions, custom agents, skills, and hooks) and run our hands-on Belt training program across a large, regulated banking organization.
+>
+> I'm the right person to present this because I bring real enterprise experience together with energetic, visual storytelling and relatable analogies. No sales pitch, no slides full of bullet points—just practical patterns engineers can actually try on Monday. I regularly speak at major tech conferences and write for IT magazines, and I'd love to bring that energy—and a well-run AI kitchen—to your stage!
+
+**Short Version**
+
+> I'm excited about this topic because almost every company is buying AI licenses right now, yet teams still aren't shipping faster—and the fix isn't a new model, it's engineering discipline. As an EngineerByHeart in the AI Methodology and Transformation Team at Raiffeisen Bank International, I help build a versioned harness around real domain knowledge and run our Belt training program in a regulated enterprise environment. I regularly speak at major tech conferences and write for IT magazines—no sales pitch, just an energetic, visual talk with practical takeaways for Monday.
 
 ### Track Record / Notes to Organizers
 
-- **Selected Past Talks**:
-  - *QA Global Summit '22 (Geekle)* — "SAST / DAST / IAST / RASP putting DevSecOps on steroids – Four fists and a Hallelujah"
-  - *TestBustersDay 2023* — "Back to the roots, because AI will replace the IT-Engineering job!"
-  - *FH St. Pölten (2025)* — "DevSecOps: Dev, Sec, & Ops Walk into a Bar"
-- **Publications**: Author in *iX Magazin* and *SQ Magazin* (*"Self-Healing Testautomation mit Healenium"*)
+- Regular speaker at major international tech conferences and universities
+- Published author in IT magazines on software engineering, DevSecOps, test automation, and AI engineering
+- Hands-on trainer driving enterprise AI enablement in a regulated banking environment
 
 ### CFP Metadata
 
@@ -44,12 +54,12 @@ CFP-ready speaker profile for conference submissions (Sessionize-compatible).
 
 ## Deutsch (DACH-CFPs)
 
-### Kurz-Bio *(~55 Wörter)*
+### Kurz-Bio
 
-> **Matthias Zax** ist **EngineerByHeart** im **AI Methodology and Transformation Team** der Raiffeisen Bank International in Österreich. Für ihn ist Engineering das neue Werkzeug der KI-Transformation — und seine Mission, diese neue AI-Methodik in Unternehmen und in die Welt hinauszutragen, auf Konferenzen wie in Fachmagazinen (*iX*, *SQ Magazin*). Privat ist er Familienmensch und leidenschaftlicher BBQ-Griller — denn was bringt Menschen besser zusammen als BBQ?
+> **Matthias Zax** ist **EngineerByHeart** im **AI Methodology and Transformation Team** der Raiffeisen Bank International in Österreich. Für ihn ist Engineering das neue Werkzeug der KI-Transformation — und seine Mission, diese neue AI-Methodik in Unternehmen und in die Welt hinauszutragen, auf großen Konferenzen und in IT-Magazinen. Privat ist er Familienmensch und leidenschaftlicher BBQ-Griller — denn was bringt Menschen besser zusammen als BBQ?
 
-### Vollständige Bio *(~125 Wörter)*
+### Vollständige Bio
 
-> **Matthias Zax** ist **EngineerByHeart** und heute Teil des **AI Methodology and Transformation Teams** bei der Raiffeisen Bank International in Österreich. Mit starken Wurzeln in Software Engineering, Testautomatisierung und DevSecOps sieht er sich mitten in der KI-Transformation — mit einer klaren Überzeugung: In der AI-Welt ist **Engineering das neue Werkzeug**, um aus Hype echte Veränderung zu machen.
+> **Matthias Zax** ist **EngineerByHeart** und heute Teil des **AI Methodology and Transformation Teams** bei der Raiffeisen Bank International in Österreich. Mit starken Wurzeln in Software Engineering, Testautomatisierung und DevSecOps sieht er in der AI-Welt **Engineering als das neue Werkzeug**, um aus einzelnen Experimenten echten Team- und Produkt-Impact zu machen.
 >
-> Seine Mission ist es, diese neue AI-Methodik in die Unternehmen und in die Welt hinauszutragen — praxisnah, ohne Buzzwords, auf internationalen Konferenzbühnen und in Fachmagazinen wie *iX* und *SQ Magazin*. Privat ist Matthias vor allem Familienmensch und leidenschaftlicher BBQ-Griller — denn was bringt Menschen besser zusammen als ein gutes BBQ?
+> Seine Mission ist es, diese neue AI-Methodik in die Unternehmen und in die Welt hinauszutragen — praxisnah, ohne Buzzwords, auf großen Konferenzen und in IT-Magazinen. Privat ist Matthias Familienmensch und leidenschaftlicher BBQ-Griller — denn was bringt Menschen besser zusammen als ein gutes BBQ?
