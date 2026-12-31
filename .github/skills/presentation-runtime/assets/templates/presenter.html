@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TALK_TITLE}} - Presenter Cockpit</title>
+  <style>
+    /* {{THEME_CSS}} */
+    /* {{COMPONENTS_CSS}} */
+    /* {{PRESENTER_CSS}} */
+  </style>
+</head>
+<body class="presenter-mode">
+  <!-- Hidden Master Deck (Single DOM source of truth for previews & inline edits) -->
+  <div id="slide-master" style="display: none;">
+    <!-- {{SLIDES_HTML}} -->
+  </div>
+
+  <!-- Top Control Bar -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <div class="brand-title">
+        <span>⚡ SLIDECRAFT COCKPIT</span>
+      </div>
+      <span class="badge-live">Live</span>
+      <div class="current-mod-tag" id="top-mod-tag">
+        <span id="top-mod-label">{{TALK_TITLE}}</span>
+      </div>
+    </div>
+
+    <div class="metrics-group">
+      <div class="metric-pill">
+        <span>Clock:</span>
+        <span class="metric-pill-value" id="clock-display">00:00:00</span>
+      </div>
+      <div class="metric-pill">
+        <span>Elapsed:</span>
+        <span class="metric-pill-value timer" id="timerDisplay" title="Click or press 'T' to Pause/Resume, 'R' or double-click to Reset">00:00</span>
+      </div>
+      <div class="metric-pill">
+        <span>Slide:</span>
+        <span class="metric-pill-value" id="slideCounter">1 / --</span>
+      </div>
+    </div>
+
+    <div class="actions-group">
+      <div class="wake-lock-indicator" id="wake-indicator" onclick="toggleWakeLock()" title="Screen Stay-Awake Active: Prevents display sleep during talks (Click to toggle)">
+        <span>☀️</span>
+        <span id="wake-text">Awake</span>
+      </div>
+      <button class="btn" id="btn-maximize" onclick="toggleMaximize()" title="Maximize the current slide to fill the cockpit for editing and commenting (M)">
+        <span id="maximize-label">⛶ Maximize (M)</span>
+      </button>
+      <button class="btn" id="btn-edit-mode" onclick="toggleEditMode()" title="Toggle inline text editing on the current slide (E)">
+        <span id="edit-mode-label">✏️ Edit Text (E)</span>
+      </button>
+      <button class="btn" id="btn-comment-mode" onclick="toggleCommentMode()" title="Click any section/card on the current slide to leave a change comment (C)">
+        <span id="comment-mode-label">💬 Comment Section (C)</span>
+      </button>
+      <button class="btn" id="btn-slide-comment" onclick="openWholeSlideCommentModal()" title="Leave a general change comment for the whole slide (G)">
+        <span>📝 Comment Slide (G)</span>
+      </button>
+      <button class="btn" id="btn-save-html" onclick="saveUpdatedHtmlFile()" title="Save updated Presenter HTML directly (Ctrl+S)">
+        <span>💾 Save HTML</span>
+      </button>
+      <button class="btn" id="btn-export-md" onclick="exportEditsMarkdown()" title="Export slide-edits-YYYY-MM-DD_HH-MM-SS.md changelog for /apply-slide-edits">
+        <span>📤 Export .md</span>
+        <span class="edit-count-badge zero" id="edit-count-badge">0</span>
+      </button>
+      <button class="btn btn-primary" onclick="openAudienceWindow()" title="Open clean audience view on 2nd monitor">
+        <span>↗ Open Audience</span>
+      </button>
+      <button class="btn" id="btn-blank" onclick="toggleBlank()" title="Toggle black screen on audience view (B)">
+        <span>👁️‍🗨️ Blank (B)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Stage -->
+  <div class="main-stage">
+    <!-- COLUMN 1: Chapter Browser -->
+    <div class="chapter-col">
+      <div class="card-panel" style="height: 100%;">
+        <div class="card-header">
+          <span>CHAPTER BROWSER</span>
+          <span class="tag-badge" id="chapter-slide-count-badge">0 Slides</span>
+        </div>
+        <div class="chapter-header-box">
+          <select class="chapter-select" id="chapter-select" onchange="onChapterSelect(this.value)"></select>
+          <div>
+            <div class="chapter-progress-strip">
+              <span id="chapter-progress-text">Slide 1 of 1</span>
+              <span id="chapter-progress-pct">100%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="chapter-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="chapter-slide-list" id="chapter-slide-list"></div>
+        <div style="padding: 8px 10px; background: #141923; border-top: 1px solid #1e2638; display: flex; gap: 6px;">
+          <button class="btn" style="flex: 1; justify-content: center;" onclick="jumpChapter(-1)">⏮ Prev Chapter</button>
+          <button class="btn" style="flex: 1; justify-content: center;" onclick="jumpChapter(1)">Next Chapter ⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 2: Current Slide (Large View) & Speaker Notes -->
+    <div class="center-col">
+      <div class="card-panel current-slide-card" id="current-slide-card">
+        <div class="card-header">
+          <span id="current-card-header-label">LIVE ON PROJECTOR (Current Slide)</span>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span class="tag-badge" id="current-source-tag" title="Source Markdown file">talks/...</span>
+            <button class="btn" id="btn-revert-slide" onclick="revertCurrentSlide()" style="display: none; padding: 2px 8px; font-size: 11px;" title="Revert all edits on this slide">
+              ↺ Revert Slide
+            </button>
+            <span class="tag-badge active-cyan" id="current-id-tag">#slide-1</span>
+          </div>
+        </div>
+        <div class="slide-viewport" id="current-viewport">
+          <div class="preview-deck" id="deck-current"></div>
+          <!-- Section / Whole-Slide Comment Popover -->
+          <div class="section-comment-popover" id="section-comment-popover">
+            <div class="section-comment-header">
+              <span id="section-comment-header-title">💬 Comment on Selected Section</span>
+              <button class="btn" onclick="closeSectionCommentModal()" style="padding: 2px 7px; font-size: 11px;">Esc</button>
+            </div>
+            <div class="section-comment-target" id="section-comment-target-preview">Target section...</div>
+            <textarea class="section-comment-textarea" id="section-comment-textarea" placeholder="Describe what should be changed (Ctrl+Enter to save)..."></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <button class="btn btn-danger" id="btn-delete-section-comment" onclick="deleteActiveSectionComment()" style="padding: 4px 10px; font-size: 11px; display: none;">
+                🗑 Remove Comment
+              </button>
+              <div style="display: flex; gap: 6px; margin-left: auto;">
+                <button class="btn" onclick="closeSectionCommentModal()" style="padding: 4px 10px; font-size: 11px;">Cancel</button>
+                <button class="btn btn-primary" onclick="saveActiveSectionComment()" style="padding: 4px 12px; font-size: 11px;">
+                  ✓ Save Comment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="trainer-note-box" id="trainer-note-box">
+          <span style="font-size: 11.5px; font-weight: 700; color: #ffb700; white-space: nowrap;">📝 Slide Comment:</span>
+          <input type="text" class="trainer-note-input" id="trainer-note-input" placeholder="Leave a general change request for this whole slide (or press G for multi-line editor)..." oninput="onTrainerNoteInput(this.value)" />
+          <button class="btn" onclick="openWholeSlideCommentModal()" style="padding: 4px 8px; font-size: 11px;" title="Open multi-line comment editor for the whole slide (G)">Expand</button>
+          <button class="btn" onclick="clearAllEdits()" style="padding: 4px 8px; font-size: 11px;" title="Clear all recorded edits & comments across all slides">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Speaker Notes & Stage Cues -->
+      <div class="card-panel notes-card">
+        <div class="card-header">
+          <span>SPEAKER DELIVERY NOTES & STAGE CUES</span>
+          <span class="tag-badge" id="notes-chapter-badge">Chapter</span>
+        </div>
+        <div class="notes-body">
+          <div class="notes-spoken" id="notesContent">Loading speaker notes...</div>
+          <div id="slide-comments-container" style="display: none;">
+            <div class="notes-heading" style="color: #ffb700; margin-top: 12px;">💬 Recorded Change Comments</div>
+            <div class="slide-comments-list" id="slide-comments-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN 3: Next Slide Preview, Upcoming Points & Controls -->
+    <div class="right-col">
+      <div class="card-panel next-slide-card">
+        <div class="card-header">
+          <span>UP NEXT</span>
+          <span class="tag-badge" id="next-id-tag">#slide-2</span>
+        </div>
+        <div class="slide-viewport" id="next-viewport">
+          <div class="preview-deck" id="deck-next"></div>
+        </div>
+      </div>
+
+      <div class="card-panel next-notes-card">
+        <div class="card-header">
+          <span>UPCOMING TRANSITION & TALKING POINTS</span>
+          <span class="tag-badge">Cue</span>
+        </div>
+        <div class="next-notes-body">
+          <div class="next-title" id="next-note-title">Next Slide Title</div>
+          <div class="next-subtitle" id="next-note-subtitle">Subtitle</div>
+          <div class="notes-heading">Upcoming Highlights</div>
+          <ul class="notes-bullets" id="next-note-bullets"></ul>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <div class="nav-buttons-row">
+          <button class="btn big-nav-btn" onclick="navigate(-1)">← Previous</button>
+          <button class="btn btn-primary big-nav-btn" onclick="navigate(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Shortcut Bar -->
+  <footer class="bottom-bar">
+    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+      <span><span class="kbd">Space</span> / <span class="kbd">→</span> Next</span>
+      <span><span class="kbd">←</span> Prev</span>
+      <span><span class="kbd">M</span> Maximize</span>
+      <span><span class="kbd">E</span> Edit Text</span>
+      <span><span class="kbd">C</span> Comment Section</span>
+      <span><span class="kbd">G</span> Comment Slide</span>
+      <span><span class="kbd">Ctrl+S</span> Save HTML</span>
+      <span><span class="kbd">B</span> Blank</span>
+      <span><span class="kbd">T</span> Pause Timer</span>
+      <span><span class="kbd">R</span> Reset Timer</span>
+    </div>
+    <div>
+      <span id="bottom-status-text">SlideCraft Presenter Cockpit • Dual-Screen Sync Ready</span>
+    </div>
+  </footer>
+  <div class="save-toast" id="save-toast">Saved</div>
+
+  <script>
+    window.SLIDECRAFT_CHANNEL = '{{CHANNEL_NAME}}';
+    window.SLIDECRAFT_TALK_META = /* {{TALK_META_JSON}} */;
+    window.SLIDECRAFT_DATA = /* {{SLIDES_DATA_JSON}} */;
+  </script>
+  <script>
+    /* {{SYNC_ENGINE_JS}} */
+  </script>
+  <script>
+    /* {{PRESENTER_CONTROLLER_JS}} */
+  </script>
+</body>
+</html>

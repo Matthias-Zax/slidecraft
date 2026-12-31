@@ -1,0 +1,23 @@
+# Red Line & Storyboard Blueprint (`red-line.md`)
+
+- **Talk Title**: `<Catchy Story, Executive Action, or Checkpoint Title>`
+- **Talk Slug**: `<talk-name>`
+- **Deck Mode**: `<showman-talk | business-talk | retrospective>`
+- **Theme / Style**: `<showman | business | retrospective | cyberpunk | showman-cyberpunk>`
+- **Event / Audience**: `<Conference / Executive Steering / Engineering Guild Checkpoint>`
+- **Target Duration**: `<30> minutes` (`<10-18> slides`)
+- **Core Metaphor / Framing**: `<Story metaphor (Showman), Minto Thesis (Business), or Look-Back/Look-Ahead Arc (Retrospective)>`
+- **Golden Takeaway / Desired Outcome**: `<One sentence takeaway, leadership decision, or team commitment>`
+
+## Red Line Narrative Arc
+
+- **Showman Talk (`showman-talk`)**: Hook & Bio (`01-hook`) → Mechanism (`02-deep-dive`) → Failure Modes (`03-analysis`) → Solutions (`04-solutions`) → Takeaways & Q&A (`05-takeaways`).
+- **Business Talk (`business-talk`)**: Context & Ask (`01-opening`) → Executive Summary & KPIs (`02-executive-summary`) → Options Matrix (`03-analysis-and-options`) → Architecture & Roadmap (`04-architecture-and-roadmap`) → Risks & Decision (`05-decisions-and-closing`).
+- **Retrospective / Checkpoint (`retrospective`)**: Opening & Pulse (`01-opening`) → Look Back Sailboat & Flipcharts (`02-look-back`) → Needs & Dot-Voting (`03-prioritize`) → Champions & Stop/Start/Continue (`04-look-ahead`) → Open Mic (`05-closing`).
+
+## Planned Slide-by-Slide Storyboard
+
+| # | Chapter Folder | Slide File | Layout Blueprint | On-Slide Content Summary | Visual / Flipchart / Component Concept | Key Spoken / Facilitation Cue (`<!-- note -->`) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 01 | `01-opening` | `01-cover.md` | Layout 01 (Cover) | `<Title + Subtitle>` | `<Hero visual, navy cover, or workshop board>` | `<Opening hook, goal, or warm room welcome>` | Pending |
+| 02 | `01-opening` | `02-context.md` | Layout 02 | `<Bio, Agenda, or Semester Numbers>` | `<Collage, scope box, or milestone strip>` | `<Personal intro, scope contract, or warm-up question>` | Pending |

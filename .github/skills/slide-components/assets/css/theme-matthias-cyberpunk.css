@@ -1,0 +1,364 @@
+/* slidecraft theme-matthias-cyberpunk.css
+   Neon dark-mode overlay for Matthias-style talks.
+   Load AFTER theme-matthias.css and components.css, and add the `slide-dark` class to every `.slide`
+   so the light-mode-only rules in theme-matthias.css (`:not(.slide-dark)`) are skipped. */
+
+:root {
+  --cp-bg: #07090d;
+  --cp-card: rgba(16, 20, 30, 0.88);
+  --cp-cyan: #00f0ff;
+  --cp-green: #00ff88;
+  --cp-magenta: #ff2d75;
+  --cp-amber: #ffb700;
+  --cp-purple: #a855f7;
+  --cp-text: #e2e8f0;
+  --cp-muted: #94a3b8;
+
+  --font-display: 'Bahnschrift', 'Segoe UI', 'Inter', sans-serif;
+  --font-body: 'Bahnschrift', 'Segoe UI', 'Inter', sans-serif;
+  --font-tech: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', monospace;
+  --font-mono: 'Cascadia Mono', 'Consolas', 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: #030405;
+}
+
+.deck-container {
+  background-color: var(--cp-bg);
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.25), 0 0 60px rgba(0, 240, 255, 0.12);
+}
+
+/* === Canvas: neon grid + glows + scanlines === */
+.slide.slide-dark {
+  --text-main: var(--cp-text);
+  --text-dim: #cbd5e1;
+  --text-muted: var(--cp-muted);
+  --bg-card: var(--cp-card);
+  --neon-cyan: var(--cp-cyan);
+  --neon-green: var(--cp-green);
+  --neon-amber: var(--cp-amber);
+  --neon-magenta: var(--cp-magenta);
+  color: var(--cp-text);
+  background:
+    linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 88% 0%, rgba(255, 45, 117, 0.16), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(0, 240, 255, 0.14), transparent 45%),
+    var(--cp-bg);
+}
+
+.slide.slide-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* === Typography === */
+.slide.slide-dark .slide-tag {
+  font-family: var(--font-mono);
+  background: rgba(0, 240, 255, 0.12);
+  color: var(--cp-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.slide.slide-dark .mz-layout-header,
+.slide.slide-dark .mz-statement,
+.slide.slide-dark .mz-col-title {
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+}
+
+.slide.slide-dark .mz-statement .accent-green { color: var(--cp-green); text-shadow: 0 0 16px rgba(0, 255, 136, 0.55); }
+.slide.slide-dark .mz-statement .accent-red { color: var(--cp-magenta); text-shadow: 0 0 16px rgba(255, 45, 117, 0.6); }
+.slide.slide-dark .mz-statement .accent-blue,
+.slide.slide-dark .mz-statement .accent-teal { color: var(--cp-cyan); text-shadow: 0 0 16px rgba(0, 240, 255, 0.55); }
+
+.slide.slide-dark .mz-keyword-list li {
+  color: var(--cp-text);
+}
+
+.slide.slide-dark .mz-keyword-list li::before {
+  content: '▸';
+  color: var(--cp-cyan);
+  text-shadow: 0 0 8px var(--cp-cyan);
+}
+
+.slide.slide-dark .mz-keyword-list li.mz-arrow {
+  color: var(--cp-magenta);
+  text-shadow: 0 0 14px rgba(255, 45, 117, 0.6);
+}
+
+.slide.slide-dark .mz-keyword-list li.mz-arrow::before {
+  content: '';
+}
+
+.slide.slide-dark code {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--cp-cyan);
+  border-radius: 3px;
+}
+
+/* === Cards: HUD corner brackets (no boxes) === */
+.slide.slide-dark .mz-col-card { --acc: var(--cp-cyan); --acc-rgb: 0, 240, 255; }
+.slide.slide-dark .mz-col-card.green { --acc: var(--cp-green); --acc-rgb: 0, 255, 136; }
+.slide.slide-dark .mz-col-card.red { --acc: var(--cp-magenta); --acc-rgb: 255, 45, 117; }
+.slide.slide-dark .mz-col-card.amber { --acc: var(--cp-amber); --acc-rgb: 255, 183, 0; }
+.slide.slide-dark .mz-col-card.teal { --acc: var(--cp-purple); --acc-rgb: 168, 85, 247; }
+
+.slide.slide-dark .mz-col-card {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 26px 30px;
+  background:
+    linear-gradient(var(--acc), var(--acc)) top left / 34px 3px,
+    linear-gradient(var(--acc), var(--acc)) top left / 3px 34px,
+    linear-gradient(var(--acc), var(--acc)) top right / 34px 3px,
+    linear-gradient(var(--acc), var(--acc)) top right / 3px 34px,
+    linear-gradient(var(--acc), var(--acc)) bottom left / 34px 3px,
+    linear-gradient(var(--acc), var(--acc)) bottom left / 3px 34px,
+    linear-gradient(var(--acc), var(--acc)) bottom right / 34px 3px,
+    linear-gradient(var(--acc), var(--acc)) bottom right / 3px 34px;
+  background-repeat: no-repeat;
+}
+
+.slide.slide-dark .mz-col-card .mz-col-title {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85em;
+  color: var(--acc);
+  text-shadow: 0 0 12px rgba(var(--acc-rgb), 0.6);
+}
+
+.slide.slide-dark .mz-col-card .mz-col-title::before {
+  content: '// ';
+  opacity: 0.6;
+}
+
+.slide.slide-dark .mz-col-card [style*="background: #"],
+.slide.slide-dark .mz-col-card [style*="border:"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* === 4-Step Timeline Nodes (no fists, connected 01–04 rail, no boxes) === */
+.slide.slide-dark .mz-fist-badge {
+  display: none !important;
+}
+
+.slide.slide-dark .mz-cols-4 {
+  position: relative !important;
+  gap: 24px !important;
+  padding-top: 28px !important;
+  counter-reset: step-num;
+}
+
+.slide.slide-dark .mz-cols-4::before {
+  content: '';
+  position: absolute;
+  top: 66px;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cp-cyan), var(--cp-green), var(--cp-amber), var(--cp-magenta));
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+  z-index: 0;
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 80px 10px 16px !important;
+  counter-increment: step-num;
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card::before {
+  content: "0" counter(step-num);
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--acc);
+  background: #070a10;
+  border: 2px solid var(--acc);
+  box-shadow: 0 0 18px rgba(var(--acc-rgb), 0.55);
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card > div:nth-child(2) {
+  font-size: 28px !important;
+  margin-bottom: 6px;
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card > div:nth-child(3) {
+  font-size: 56px !important;
+  margin: 14px 0 !important;
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card .mz-col-title {
+  font-size: 16.5px !important;
+  white-space: nowrap;
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card .mz-col-title::before {
+  content: '';
+}
+
+.slide.slide-dark .mz-cols-4 .mz-col-card > div:nth-child(5) {
+  font-size: 18px !important;
+  color: var(--cp-muted) !important;
+  margin-top: 10px !important;
+}
+
+.slide.slide-dark .mz-prompt-card {
+  background: rgba(7, 9, 13, 0.92) !important;
+  border: 2px solid var(--cp-cyan) !important;
+  color: #ffffff;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.35), inset 0 0 24px rgba(0, 240, 255, 0.08);
+}
+
+.slide.slide-dark .mz-prompt-card::after {
+  background: linear-gradient(90deg, var(--cp-cyan), var(--cp-magenta));
+  box-shadow: 0 0 10px var(--cp-magenta);
+}
+
+/* === Code: borderless editor with line-number gutter (generator wraps lines in .cp-ln) === */
+.slide.slide-dark pre.code-block {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 4px 0;
+}
+
+.slide.slide-dark pre.code-block code {
+  counter-reset: cp-ln;
+  background: transparent;
+  color: var(--cp-text);
+}
+
+.slide.slide-dark pre.code-block .cp-ln::before {
+  counter-increment: cp-ln;
+  content: counter(cp-ln);
+  display: inline-block;
+  width: 2em;
+  margin-right: 0.9em;
+  padding-right: 0.6em;
+  text-align: right;
+  color: rgba(var(--acc-rgb, 0, 240, 255), 0.45);
+  border-right: 1px solid rgba(var(--acc-rgb, 0, 240, 255), 0.3);
+  user-select: none;
+}
+
+/* === Images, banners, placeholders === */
+.slide.slide-dark .mz-right-bleed-img,
+.slide.slide-dark .slide-body img[style*="height: 720px"] {
+  filter: contrast(1.08) saturate(1.25);
+  box-shadow: -8px 0 30px rgba(255, 45, 117, 0.25);
+}
+
+.slide.slide-dark .mz-lower-banner {
+  background: rgba(5, 7, 10, 0.9);
+  border-top: 4px solid var(--cp-magenta);
+  box-shadow: 0 -6px 30px rgba(255, 45, 117, 0.35);
+}
+
+.slide.slide-dark .mz-img-placeholder {
+  background: repeating-linear-gradient(-45deg, #0b0e14, #0b0e14 14px, #10141c 14px, #10141c 28px);
+  color: var(--cp-text);
+  box-shadow: inset 0 0 0 2px rgba(0, 240, 255, 0.15);
+}
+
+.slide.slide-dark .mz-img-placeholder.right-bleed {
+  border-left: 4px dashed var(--cp-cyan);
+}
+
+.slide.slide-dark .mz-img-placeholder .ph-badge {
+  background: var(--cp-magenta);
+  color: #ffffff;
+  border-color: var(--cp-magenta);
+  box-shadow: 0 0 14px rgba(255, 45, 117, 0.6);
+}
+
+.slide.slide-dark .mz-img-placeholder .ph-search {
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--cp-cyan);
+}
+
+/* === Footer & progress === */
+.slide.slide-dark .slide-footer {
+  border-top: 1px solid rgba(0, 240, 255, 0.25);
+  font-family: var(--font-mono);
+}
+
+.slide.slide-dark .footer-quote,
+.slide.slide-dark .footer-counter {
+  color: var(--cp-muted);
+}
+
+.slide.slide-dark .slide-progress-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--cp-cyan), var(--cp-magenta));
+  box-shadow: 0 0 10px var(--cp-magenta);
+}
+
+.slide.slide-dark .slide-progress-pie {
+  border-color: var(--cp-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+/* === Remap light-mode inline colors from slide Markdown to neon equivalents === */
+.slide.slide-dark .slide-body [style*="color: #0f172a"],
+.slide.slide-dark .slide-body [style*="color: #1e293b"],
+.slide.slide-dark .slide-body [style*="color: #000000"] { color: var(--cp-text) !important; }
+
+.slide.slide-dark .slide-body [style*="color: #2e8540"],
+.slide.slide-dark .slide-body [style*="color: #14532d"] { color: var(--cp-green) !important; }
+
+.slide.slide-dark .slide-body [style*="color: #cc0000"] { color: var(--cp-magenta) !important; }
+.slide.slide-dark .slide-body [style*="color: #0070c0"] { color: var(--cp-cyan) !important; }
+
+.slide.slide-dark .slide-body [style*="color: #d97706"],
+.slide.slide-dark .slide-body [style*="color: #b45309"],
+.slide.slide-dark .slide-body [style*="color: #92400e"] { color: var(--cp-amber) !important; }
+
+.slide.slide-dark .slide-body [style*="color: #475569"] { color: var(--cp-muted) !important; }
+
+.slide.slide-dark .slide-body [style*="background: #ffffff"],
+.slide.slide-dark .slide-body [style*="background: #f1f5f9"] { background: rgba(16, 20, 30, 0.9) !important; }
+
+.slide.slide-dark .slide-body [style*="background: #fffbeb"],
+.slide.slide-dark .slide-body [style*="background: #fef3c7"] { background: rgba(255, 183, 0, 0.08) !important; border-color: var(--cp-amber) !important; }
+
+.slide.slide-dark .slide-body [style*="background: #f2fbf5"],
+.slide.slide-dark .slide-body [style*="background: #dcfce7"] { background: rgba(0, 255, 136, 0.07) !important; border-color: var(--cp-green) !important; }
+
+.slide.slide-dark .slide-body [style*="border: 2px solid #94a3b8"] { border-color: var(--cp-purple) !important; }
+.slide.slide-dark .slide-body [style*="border: 1.5px solid #86efac"] { border-color: rgba(0, 255, 136, 0.5) !important; }
+
+.slide.slide-dark .slide-body [style*="solid #cc0000"] { border-color: var(--cp-magenta) !important; }
+.slide.slide-dark .slide-body [style*="solid #fee600"] { border-color: var(--cp-cyan) !important; }
+
+.slide.slide-dark .slide-body [style*="background: #fee600"] {
+  background: var(--cp-cyan) !important;
+  color: #000000 !important;
+  border-color: var(--cp-cyan) !important;
+}
