@@ -1,6 +1,6 @@
 ---
 title: "Thank You & Questions?"
-subtitle: "Everyone Can Cook Now—Build the Kitchen First! — Continuous Delivery Automation Summit"
+subtitle: "Everyone Can Cook Now: Time to Build the Kitchen — Continuous Delivery Automation Summit"
 layout: closing
 chapter: "5. Lessons Learned"
 footer: "Thank You! • LinkedIn: matthias-zax-40520183 • X: @AgileEngineerByHeart"

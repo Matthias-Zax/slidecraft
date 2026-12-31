@@ -1,6 +1,6 @@
 # Red Line & Storyboard Blueprint (`red-line.md`)
 
-- **Talk Title**: `Everyone Can Cook Now—Build the Kitchen First: Scaling AI with Context Engineering`
+- **Talk Title**: `Everyone Can Cook Now: Time to Build the Kitchen — Scaling AI for Team Impact`
 - **Talk Slug**: `ai-restaurant-franchise`
 - **Event / Audience**: `Continuous Delivery Automation Summit`
 - **Target Duration**: `20 minutes` (`17 slides`, including interactive warm-up)

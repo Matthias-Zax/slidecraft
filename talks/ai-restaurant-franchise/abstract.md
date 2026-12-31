@@ -1,6 +1,6 @@
 # Conference Abstract
 
-- **Talk Title**: Everyone Can Cook Now—Build the Kitchen First: Scaling AI with Context Engineering
+- **Talk Title**: Everyone Can Cook Now: Time to Build the Kitchen — Scaling AI for Team Impact
 - **Speaker**: Matthias Zax
 - **Event**: Continuous Delivery Automation Summit
 - **Format / Duration**: 20-minute talk

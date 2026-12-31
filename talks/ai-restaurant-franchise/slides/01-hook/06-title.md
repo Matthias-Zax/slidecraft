@@ -1,6 +1,6 @@
 ---
-title: "Everyone Can Cook Now—Build the Kitchen First"
-subtitle: "Scaling AI with Context Engineering"
+title: "Everyone Can Cook Now: Time to Build the Kitchen"
+subtitle: "Scaling AI for Team Impact"
 layout: title
 chapter: "1. Hook"
 footer: "Continuous Delivery Automation Summit"
@@ -14,15 +14,15 @@ tags: ["hook", "title-cover", "kitchen-nightmares"]
 
 <div class="mz-lower-banner" style="padding: 26px 88px 68px 88px;">
   <div style="font-family: var(--font-display); font-size: 34px; font-weight: 700; font-style: italic; color: #ffffff; line-height: 1.15;">
-    Everyone Can Cook Now—<span style="color: #ffff00;">Build the Kitchen First!</span>
+    Everyone Can Cook Now: <span style="color: #ffff00;">Time to Build the Kitchen</span>
   </div>
   <div style="font-family: var(--font-tech); font-size: 22px; font-weight: 700; color: #e2e8f0; margin-top: 10px;">
-    Scaling AI with Context Engineering
+    Scaling AI for Team Impact
   </div>
 </div>
 
 <!-- note -->
 [STAGE: Shift from playful warm-up to crisp keynote energy as the real title slide appears]
-Here is what we are actually talking about today: **Everyone Can Cook Now—Build the Kitchen First!**
-Everyone has AI on their laptop now, so everyone can cook. The real question is: how do we scale AI with **Context Engineering** so it actually creates impact for our teams and products? Let's start cooking.
+Here is what we are actually talking about today: **Everyone Can Cook Now: Time to Build the Kitchen!**
+Everyone has AI on their laptop now, so everyone can cook. The real question is: how do we scale AI for real **team impact**? Let's start cooking.
 <!-- endnote -->
